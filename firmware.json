@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "bebux",
+  "name": "bebux",
+  "author": "Ari",
+  "license": "GPL-3.0-only",
+  "tagline": "a groovebox firmware for sketching whole songs on the FM-1",
+  "description": "Bebux: five tracks, sections, an arrangement and a recorder, to sketch whole songs on the FM-1 away from the computer.",
+  "tags": ["synth", "utility"],
+  "source": "https://github.com/OWNER/bebux",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["usb-audio-in", "usb-audio-out", "velocity", "pressure", "screen-reader", "companion"]
+  },
+  "credits": "Built on fm1-base (Charles Vestal) and felucca-bsp (Hügelton Instruments)."
+}

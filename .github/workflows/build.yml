@@ -1,0 +1,69 @@
+# Bebux: on every push, build the firmware package for the FM-1 and the simulator's screenshots.
+# The firmware uses JieLi's toolchain and three AC79 SDK files, fetched and hash-checked by fm1-base's
+# tools/setup_toolchain.sh (base/tools/toolchain.lock).
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  firmware:
+    name: Firmware + screenshots
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: recursive          # base (fm1-base) and its bsp (felucca-bsp)
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Python packages (fm1-base's uv.lock, hash-checked)
+        run: uv sync --frozen --project base
+
+      - uses: actions/cache@v4
+        with:
+          path: base/.toolchain/downloads
+          key: tools-${{ runner.os }}-${{ hashFiles('base/tools/toolchain.lock') }}
+
+      - name: JieLi toolchain and SDK files (pinned)
+        run: base/tools/setup_toolchain.sh --only jieli,ac79-sdk
+
+      - name: Simulator
+        run: base/.venv/bin/python base/tools/build.py app --host
+
+      - name: Screenshots of every screen
+        run: |
+          mkdir -p build/screens
+          for s in app/tests/screens*.txt; do
+            app/build/host/bebux_host "$s" build/screens
+          done
+
+      - name: Firmware package
+        run: base/.venv/bin/python base/tools/build.py app --no-ble
+
+      - name: Collect
+        run: |
+          mkdir -p build/out
+          cp app/build/*.fwsc build/out/
+          cp app/build/firmware.json build/out/ 2>/dev/null || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bebux-firmware
+          path: build/out/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bebux-screens
+          path: build/screens/*.png
