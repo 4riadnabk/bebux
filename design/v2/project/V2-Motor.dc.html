@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Circuito v2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#A79BC9}a:hover{color:#FFFFFF}
+</style>
+</helmet>
+<div style="width: 560px; height: 820px; box-sizing: border-box; padding: 40px; background: #111111; color: #EDEDED; font-family: 'Inter', sans-serif; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: #A79BC9">SONIDO · EDIT</p>
+<h1 style="margin: 0; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; color: #FFFFFF">Circuito</h1>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #A3A3A3">El sonido por dentro: todos sus parámetros, en páginas de 4 perillas.</p>
+</div>
+<div style="position: relative; width: 480px; height: 480px; box-sizing: border-box; background: #000000; border-radius: 6px; overflow: hidden; outline: 1px solid #2A2A2A">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 48px; padding: 0 16px"><span style="font-size: 24px; font-weight: 600; letter-spacing: 0.02em; color: #FFFFFF">CIRCUITO</span><span style="display: flex; gap: 8px"><span style="display: inline-flex; align-items: center; height: 36px; box-sizing: border-box; padding: 0 14px; border: 2px solid #FFFFFF; border-radius: 999px; font-size: 20px; font-weight: 500; white-space: nowrap; color: #FFFFFF">P1</span><span style="display: inline-flex; align-items: center; height: 36px; box-sizing: border-box; padding: 0 14px; border: 2px solid #FFFFFF; border-radius: 999px; font-size: 20px; font-weight: 500; white-space: nowrap; color: #FFFFFF">▶ 29.3</span></span></div><div style="margin: 0 8px; height: 424px; box-sizing: border-box; border-radius: 24px; background: #A79BC9; color: #000000; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span style="display: inline-flex; align-items: center; height: 36px; box-sizing: border-box; padding: 0 14px; border: 2px solid #000000; border-radius: 999px; font-size: 24px; font-weight: 500; white-space: nowrap; color: #000000">Circuito</span><span style="display: inline-flex; align-items: center; gap: 2px; height: 36px; box-sizing: border-box; padding: 0 4px; border-radius: 999px; background: #000000"><span style="padding: 0 10px; height: 28px; display: inline-flex; align-items: center; border-radius: 999px; font-size: 20px; font-weight: 600; background: #A79BC9; color: #000000">OSC</span><span style="padding: 0 10px; height: 28px; display: inline-flex; align-items: center; border-radius: 999px; font-size: 20px; font-weight: 600; color: #FFFFFF">TONE</span><span style="padding: 0 10px; height: 28px; display: inline-flex; align-items: center; border-radius: 999px; font-size: 20px; font-weight: 600; color: #FFFFFF">MIX</span></span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span style="font-size: 30px; font-weight: 400; white-space: nowrap; ">P1 · ANALOG</span><span style="font-size: 20px; font-weight: 600; white-space: nowrap; ">SAW → SQUARE</span></div>
+<svg width="424" height="100" viewBox="0 0 424 100" aria-hidden="true" style="display: block"><line x1="0" y1="99" x2="424" y2="99" stroke="rgba(0,0,0,0.35)" stroke-width="2"></line><polyline points="0,96 100,12 100,96 106,96 206,12 206,96 212,96 312,12 312,96 318,96 418,12 418,96 424,96" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"></polyline></svg>
+<div style="margin-top: auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; color: #000000"><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 20px; font-weight: 600; white-space: nowrap">SHAPE</span><span style="font-size: 30px; font-weight: 400; white-space: nowrap; margin-bottom: 4px">62</span><span style="position: relative; display: block; height: 6px"><span style="position: absolute; left: 0; right: 0; top: 2px; height: 2px; background: rgba(0,0,0,0.35)"></span><span style="position: absolute; left: 0; top: 0; height: 6px; width: 62%; background: #000000"></span></span></div><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 20px; font-weight: 600; white-space: nowrap">DETUNE</span><span style="font-size: 30px; font-weight: 400; white-space: nowrap; margin-bottom: 4px">12</span><span style="position: relative; display: block; height: 6px"><span style="position: absolute; left: 0; right: 0; top: 2px; height: 2px; background: rgba(0,0,0,0.35)"></span><span style="position: absolute; left: 0; top: 0; height: 6px; width: 12%; background: #000000"></span></span></div><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 20px; font-weight: 600; white-space: nowrap">SUB</span><span style="font-size: 30px; font-weight: 400; white-space: nowrap; margin-bottom: 4px">40</span><span style="position: relative; display: block; height: 6px"><span style="position: absolute; left: 0; right: 0; top: 2px; height: 2px; background: rgba(0,0,0,0.35)"></span><span style="position: absolute; left: 0; top: 0; height: 6px; width: 40%; background: #000000"></span></span></div><div style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 20px; font-weight: 600; white-space: nowrap">NOISE</span><span style="font-size: 30px; font-weight: 400; white-space: nowrap; margin-bottom: 4px">8</span><span style="position: relative; display: block; height: 6px"><span style="position: absolute; left: 0; right: 0; top: 2px; height: 2px; background: rgba(0,0,0,0.35)"></span><span style="position: absolute; left: 0; top: 0; height: 6px; width: 8%; background: #000000"></span></span></div></div></div>
+</div>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.45; color: #C9C9C9">
+<li style="margin: 0 0 6px">EDIT recorre Circuito → Filtro → Voz; OCT± cambia de página.</li>
+<li style="margin: 0 0 6px">Con FM6 o DRUM, el Circuito es el editor FM6 o el Kit.</li>
+</ul>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":560,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

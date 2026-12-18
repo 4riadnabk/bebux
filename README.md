@@ -4,7 +4,7 @@ Firmware para el **M-VAVE FM-1**, pensado para armar temas enteros en el aparato
 secciones, arreglo, grabación y una interfaz liviana para que la mayor parte del chip quede para la música.
 
 **Estado:** esqueleto. Por ahora es la plantilla de fm1-base con el nombre BEBUX; las pantallas del diseño se
-construyen encima.
+construyen encima. Habrá dos versiones: **bebux-es** (español) y **bebux-en** (inglés).
 
 ## Cómo está armado
 
@@ -12,8 +12,8 @@ construyen encima.
 | --- | --- |
 | `app/` | El firmware de Bebux: `app.c`, `app.h`, `fm1.toml` (nombre, identidad, opciones) |
 | `base/` | [fm1-base](https://github.com/charlesvestal/fm1-base) como submódulo: la plataforma del FM-1 (pantalla, teclas, audio, MIDI, memoria, actualización), el simulador y las herramientas de compilación |
-| `design/` | El diseño de las 24 pantallas (`mockups/`) y los scripts que lo generan |
-| `docs/` | Plan del firmware: pantallas, botones y reglas de dibujo |
+| `design/` | `v2/`: el diseño actual, 32 pantallas en `project/` y los scripts que las generan (`gen5.py`). `v1/`: la primera versión |
+| `docs/` | Plan del firmware: idiomas, pantallas, botones y atajos, reglas de dibujo, estabilidad |
 
 ## Compilar
 
@@ -24,7 +24,7 @@ Cada push a GitHub compila solo (Actions, `.github/workflows/build.yml`) y deja 
 
 En una compu con Linux o macOS:
 
-    git clone --recursive https://github.com/OWNER/bebux
+    git clone --recursive https://github.com/4riadnabk/bebux
     cd bebux
     ./build.sh --host                                   # simulador: app/build/host/bebux_host
     base/tools/setup_toolchain.sh --only jieli,ac79-sdk  # compilador de JieLi (una vez)
@@ -48,3 +48,4 @@ GPL-3.0-only (ver `LICENSE`), porque Bebux va a usar motores de sonido y el secu
 
 - [fm1-base](https://github.com/charlesvestal/fm1-base), de Charles Vestal.
 - [felucca-bsp](https://github.com/hugelton/felucca-bsp) y [Felucca](https://github.com/hugelton/Felucca), de Hügelton Instruments.
+- [h1](https://github.com/jakehandy/h1), de Jake Handy (MIT): referencia de estabilidad y de los Pedales.
