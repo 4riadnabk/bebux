@@ -974,7 +974,7 @@ static void list_set(list_t *l, int sel)
 }
 static float list_pos(list_t *l, int *moving)   /* the window's top, animated over 170 ms, easing out */
 {
-    float target = (float)clamp(l->sel - LROWS(l) / 2, 0, l->n > LROWS(l) ? l->n - LROWS(l) : 0), t;
+    float target = (float)(l->sel - LROWS(l) / 2), t;   /* the chosen row always in the middle */
     uint32_t dt = plat_ms() - l->t0;
     if (dt >= 170u || l->from == target) {
         l->shown = target;
@@ -1004,7 +1004,7 @@ static int list_draw(list_t *l, int32_t y0, item_fn item, uint16_t valc)
         int32_t cy0 = cv_y0, cy1 = cv_y1;
         cv_y0 = band_y0 - canvas_top;
         cv_y1 = band_y1 - canvas_top;
-        for (i = (int)top - 1; i <= (int)top + LROWS(l) + 1; i++) {
+        for (i = (int)fm_floorf(top) - 1; i <= (int)fm_floorf(top) + LROWS(l) + 1; i++) {
             char lab[40], val[24];
             int d;
             int32_t y;
@@ -2114,9 +2114,9 @@ static void list_sync(int s)             /* a list opens on what the track has *
         l->sel = song.pedal[t] ? song.pedal[t] - 1 : 0;
         break;
     default:
-        return;
+        break;
     }
-    l->shown = l->from = (float)clamp(l->sel - LROWS(l) / 2, 0, l->n > LROWS(l) ? l->n - LROWS(l) : 0);
+    l->shown = l->from = (float)(l->sel - LROWS(l) / 2);
 }
 
 static void ui_go(int s)
@@ -2338,7 +2338,7 @@ static void oct_button(int d)            /* OCT- / OCT+: pages, lists, confirm; 
         ui.page[S_INSTR] = (uint8_t)(d > 0);
         lists[S_INSTR].n = d > 0 ? NPEDAL : NCIRC;
         lists[S_INSTR].sel = 0;
-        lists[S_INSTR].shown = lists[S_INSTR].from = 0.0f;
+        lists[S_INSTR].shown = lists[S_INSTR].from = -2.0f;
         ui_dirty_all();
         return;
     }
