@@ -635,7 +635,7 @@ static inline void px_blend(int32_t x, int32_t y, uint16_t c, int a)   /* a 0..2
 }
 
 /* a rounded rectangle, filled (t = 0) or outlined t pixels wide; anti-aliased by its signed distance */
-static void rrect(float x, float y, float w, float h, float r, uint16_t c, float t)
+static void g_rrect(float x, float y, float w, float h, float r, uint16_t c, float t)
 {
     int32_t y0 = (int32_t)y, y1 = (int32_t)(y + h + 1.0f), x0 = (int32_t)x, x1 = (int32_t)(x + w + 1.0f), i, j;
     float cx = x + w * 0.5f, cy = y + h * 0.5f, hw = w * 0.5f - r, hh = h * 0.5f - r;
@@ -663,11 +663,11 @@ static void rrect(float x, float y, float w, float h, float r, uint16_t c, float
         }
     }
 }
-static void disc(float cx, float cy, float r, uint16_t c) { rrect(cx - r, cy - r, 2 * r, 2 * r, r, c, 0.0f); }
-static void ring(float cx, float cy, float r, uint16_t c, float t) { rrect(cx - r, cy - r, 2 * r, 2 * r, r, c, t); }
+static void g_disc(float cx, float cy, float r, uint16_t c) { g_rrect(cx - r, cy - r, 2 * r, 2 * r, r, c, 0.0f); }
+static void g_ring(float cx, float cy, float r, uint16_t c, float t) { g_rrect(cx - r, cy - r, 2 * r, 2 * r, r, c, t); }
 
 /* a line t pixels wide, with round ends */
-static void line(float ax, float ay, float bx, float by, float t, uint16_t c)
+static void g_line(float ax, float ay, float bx, float by, float t, uint16_t c)
 {
     int32_t x0 = (int32_t)fm_minf(ax, bx) - (int32_t)t - 1, x1 = (int32_t)fm_maxf(ax, bx) + (int32_t)t + 2;
     int32_t y0 = (int32_t)fm_minf(ay, by) - (int32_t)t - 1, y1 = (int32_t)fm_maxf(ay, by) + (int32_t)t + 2, i, j;
@@ -815,14 +815,14 @@ static int32_t tx(int32_t x, int32_t y, const felucca_font_t *f, const char *s, 
             float cx = (float)x + (float)w * 0.5f, cy = (float)y + ((float)met[fi].cap + (float)f->h * 0.72f) * 0.5f;
             float r = (float)f->h * 0.24f;
             if (m == 3)
-                disc(cx, cy, fm_maxf(1.0f, sc), c);
+                g_disc(cx, cy, fm_maxf(1.0f, sc), c);
             else if (m == 4) {
-                line(cx - r * 0.6f, cy - r * 0.6f, cx + r * 0.6f, cy + r * 0.6f, fm_maxf(1.2f, sc), c);
-                line(cx - r * 0.6f, cy + r * 0.6f, cx + r * 0.6f, cy - r * 0.6f, fm_maxf(1.2f, sc), c);
+                g_line(cx - r * 0.6f, cy - r * 0.6f, cx + r * 0.6f, cy + r * 0.6f, fm_maxf(1.2f, sc), c);
+                g_line(cx - r * 0.6f, cy + r * 0.6f, cx + r * 0.6f, cy - r * 0.6f, fm_maxf(1.2f, sc), c);
             } else if (m == 5) {
-                line(cx - r, cy, cx + r, cy, fm_maxf(1.2f, sc), c);
-                line(cx + r * 0.2f, cy - r * 0.7f, cx + r, cy, fm_maxf(1.2f, sc), c);
-                line(cx + r * 0.2f, cy + r * 0.7f, cx + r, cy, fm_maxf(1.2f, sc), c);
+                g_line(cx - r, cy, cx + r, cy, fm_maxf(1.2f, sc), c);
+                g_line(cx + r * 0.2f, cy - r * 0.7f, cx + r, cy, fm_maxf(1.2f, sc), c);
+                g_line(cx + r * 0.2f, cy + r * 0.7f, cx + r, cy, fm_maxf(1.2f, sc), c);
             } else if (m == 6) {
                 int32_t j;
                 for (j = (int32_t)(cy - r); j <= (int32_t)(cy + r); j++) {
@@ -831,7 +831,7 @@ static int32_t tx(int32_t x, int32_t y, const felucca_font_t *f, const char *s, 
                         cv_rect((int32_t)(cx - r * 0.55f), j, (int32_t)(half * 1.6f) + 1, 1, c);
                 }
             } else
-                disc(cx, cy, r * 0.85f, c);
+                g_disc(cx, cy, r * 0.85f, c);
         } else {
             one[0] = b;
             cv_text(x, y, f, one, c);
@@ -840,14 +840,14 @@ static int32_t tx(int32_t x, int32_t y, const felucca_font_t *f, const char *s, 
                 float top = (float)y + (up ? met[fi].cap : met[fi].x), cx = (float)x + (float)w * 0.5f - 0.5f;
                 float lw = fm_maxf(1.1f, sc * 1.1f);
                 if (m == 1)
-                    line(cx - 0.5f * sc, top - 1.5f * sc, cx + 1.6f * sc, top - 3.6f * sc - (up ? 0.0f : 0.5f), lw, c);
+                    g_line(cx - 0.5f * sc, top - 1.5f * sc, cx + 1.6f * sc, top - 3.6f * sc - (up ? 0.0f : 0.5f), lw, c);
                 else if (m == 2) {
-                    line(cx - 2.2f * sc, top - 1.8f * sc, cx - 0.6f * sc, top - 3.0f * sc, lw, c);
-                    line(cx - 0.6f * sc, top - 3.0f * sc, cx + 0.8f * sc, top - 1.8f * sc, lw, c);
-                    line(cx + 0.8f * sc, top - 1.8f * sc, cx + 2.3f * sc, top - 3.0f * sc, lw, c);
+                    g_line(cx - 2.2f * sc, top - 1.8f * sc, cx - 0.6f * sc, top - 3.0f * sc, lw, c);
+                    g_line(cx - 0.6f * sc, top - 3.0f * sc, cx + 0.8f * sc, top - 1.8f * sc, lw, c);
+                    g_line(cx + 0.8f * sc, top - 1.8f * sc, cx + 2.3f * sc, top - 3.0f * sc, lw, c);
                 } else {
-                    disc(cx - 1.6f * sc, top - 2.2f * sc, 0.9f * sc, c);
-                    disc(cx + 1.6f * sc, top - 2.2f * sc, 0.9f * sc, c);
+                    g_disc(cx - 1.6f * sc, top - 2.2f * sc, 0.9f * sc, c);
+                    g_disc(cx + 1.6f * sc, top - 2.2f * sc, 0.9f * sc, c);
                 }
             }
         }
@@ -903,31 +903,31 @@ static void note_text(int note, char *b)
 #define CARD_H 210
 #define PAD 12
 
-static void pill(int32_t x, int32_t y, const char *s, uint16_t ink, uint16_t fill, const felucca_font_t *f)
+static void g_pill(int32_t x, int32_t y, const char *s, uint16_t ink, uint16_t fill, const felucca_font_t *f)
 {
     int32_t w = tw(f, s) + 20, h = (int32_t)f->h + 7;
     if (fill != 0x0001u)
-        rrect((float)x, (float)y, (float)w, (float)h, (float)h * 0.5f, fill, 0.0f);
+        g_rrect((float)x, (float)y, (float)w, (float)h, (float)h * 0.5f, fill, 0.0f);
     else
-        rrect((float)x, (float)y, (float)w, (float)h, (float)h * 0.5f, ink, 1.5f);
+        g_rrect((float)x, (float)y, (float)w, (float)h, (float)h * 0.5f, ink, 1.5f);
     tx(x + 10, y + 4, f, s, fill != 0x0001u ? (fill == ink ? C_WHITE : ink) : ink);
 }
 #define NOFILL 0x0001u
-static int32_t pill_w(const char *s, const felucca_font_t *f) { return tw(f, s) + 20; }
+static int32_t g_pill_w(const char *s, const felucca_font_t *f) { return tw(f, s) + 20; }
 
 /* a row of segments, the current one filled; right-aligned at xr */
-static void toggle(int32_t xr, int32_t y, const char *const *items, int n, int cur, uint16_t ink, uint16_t bg)
+static void g_toggle(int32_t xr, int32_t y, const char *const *items, int n, int cur, uint16_t ink, uint16_t bg)
 {
     int32_t w = 8, i, x, h = 22;
     for (i = 0; i < n; i++)
         w += tw(&FONT_XS, items[i]) + 14;
     x = xr - w;
-    rrect((float)x, (float)y, (float)w, (float)h, 11.0f, ink, 1.5f);
+    g_rrect((float)x, (float)y, (float)w, (float)h, 11.0f, ink, 1.5f);
     x += 4;
     for (i = 0; i < n; i++) {
         int32_t iw = tw(&FONT_XS, items[i]) + 14;
         if (i == cur)
-            rrect((float)x, (float)y + 3.0f, (float)iw, (float)h - 6.0f, 8.0f, ink, 0.0f);
+            g_rrect((float)x, (float)y + 3.0f, (float)iw, (float)h - 6.0f, 8.0f, ink, 0.0f);
         txc(x + iw / 2, y + 5, &FONT_XS, items[i], i == cur ? bg : ink);
         x += iw;
     }
@@ -1084,7 +1084,7 @@ static struct {
 } ui;
 static list_t lists[NS];
 
-static void dirty(int32_t y0, int32_t y1)
+static void ui_dirty(int32_t y0, int32_t y1)
 {
     if (ui.dirty0 >= ui.dirty1) {
         ui.dirty0 = y0;
@@ -1096,14 +1096,14 @@ static void dirty(int32_t y0, int32_t y1)
             ui.dirty1 = y1;
     }
 }
-static void dirty_all(void) { dirty(0, 240); }
+static void ui_dirty_all(void) { ui_dirty(0, 240); }
 
 void app_say(const char *a, const char *b)
 {
     stxt(ui.msg[0], a, 28);
     stxt(ui.msg[1], b, 28);
     ui.msg_until = plat_ms() + 1300u;
-    dirty(0, 24);
+    ui_dirty(0, 24);
     if (ann_on()) {
         char t[60];
         stxt(t, a, 60);
@@ -1338,7 +1338,7 @@ static void status_draw(void)
     {
         int32_t w = tw(&FONT_XS, t) + 12;
         x -= w + 8;
-        rrect((float)x, 3.0f, (float)w, 17.0f, 8.5f, GREY(90), 1.2f);
+        g_rrect((float)x, 3.0f, (float)w, 17.0f, 8.5f, GREY(90), 1.2f);
         tx(x + 6, 5, &FONT_XS, t, C_WHITE);
     }
     if (song.arp_on)
@@ -1348,14 +1348,14 @@ static void status_draw(void)
 static void card_begin(uint16_t *bg)
 {
     *bg = famc(SCR[ui.scr].fam);
-    rrect(CARD_X, CARD_Y, CARD_W, CARD_H, 14.0f, *bg, 0.0f);
+    g_rrect(CARD_X, CARD_Y, CARD_W, CARD_H, 14.0f, *bg, 0.0f);
 }
 static void card_head(const char *title, uint16_t bg)
 {
-    pill(CARD_X + PAD, CARD_Y + PAD, title, C_INK, NOFILL, &FONT_S);
+    g_pill(CARD_X + PAD, CARD_Y + PAD, title, C_INK, NOFILL, &FONT_S);
     if (SCR[ui.scr].np) {
         int cur = ui.page[ui.scr];
-        toggle(CARD_X + CARD_W - PAD, CARD_Y + PAD, SCR[ui.scr].pages, SCR[ui.scr].np, cur, C_INK, bg);
+        g_toggle(CARD_X + CARD_W - PAD, CARD_Y + PAD, SCR[ui.scr].pages, SCR[ui.scr].np, cur, C_INK, bg);
     }
 }
 static void card_knobs(uint16_t bg)
@@ -1367,7 +1367,7 @@ static void card_knobs(uint16_t bg)
     knobs_draw(CARD_Y + CARD_H - 52, c, C_INK, mix565(bg, C_INK, 70));
 }
 /* the big readout: the knob touched last */
-static void hero(int32_t y, uint16_t ink)
+static void g_hero(int32_t y, uint16_t ink)
 {
     knob_t k[4];
     char v[16];
@@ -1385,8 +1385,8 @@ static void hero(int32_t y, uint16_t ink)
 static void head_card(const char *l1, const char *r1, const char *l2, const char *r2)
 {
     uint16_t bg = famc(SCR[ui.scr].fam);
-    rrect(CARD_X, CARD_Y, CARD_W, 56, 14.0f, bg, 0.0f);
-    pill(CARD_X + PAD, CARD_Y + 8, l1, C_INK, NOFILL, &FONT_S);
+    g_rrect(CARD_X, CARD_Y, CARD_W, 56, 14.0f, bg, 0.0f);
+    g_pill(CARD_X + PAD, CARD_Y + 8, l1, C_INK, NOFILL, &FONT_S);
     if (r1 && *r1)
         txr(CARD_X + CARD_W - PAD, CARD_Y + 12, &FONT_XS, r1, C_INK);
     if (l2 && *l2)
@@ -1394,7 +1394,7 @@ static void head_card(const char *l1, const char *r1, const char *l2, const char
     if (r2 && *r2)
         txr(CARD_X + CARD_W - PAD, CARD_Y + 37, &FONT_XS, r2, C_INK);
 }
-static void hints(const char *a, const char *b)
+static void g_hints(const char *a, const char *b)
 {
     tx(PAD + 4, 224, &FONT_T, a, GREY(110));
     txr(240 - PAD - 4, 224, &FONT_T, b, GREY(110));
@@ -1408,8 +1408,8 @@ static void draw_tema(void)
     int t;
     char b[24];
     card_begin(&bg);
-    pill(CARD_X + PAD, CARD_Y + PAD, TR("Tema", "Song"), C_INK, NOFILL, &FONT_S);
-    toggle(CARD_X + CARD_W - PAD, CARD_Y + PAD, SEC, 4, song.sec, C_INK, bg);
+    g_pill(CARD_X + PAD, CARD_Y + PAD, TR("Tema", "Song"), C_INK, NOFILL, &FONT_S);
+    g_toggle(CARD_X + CARD_W - PAD, CARD_Y + PAD, SEC, 4, song.sec, C_INK, bg);
     itos(song.bpm, b);
     {
         int32_t x = tx(CARD_X + PAD, CARD_Y + 42, &FONT_L, b, C_INK);
@@ -1433,16 +1433,16 @@ static void draw_tema(void)
             if (i >= song.len[song.sec])
                 break;
             if (p->note)
-                disc(cx, cy, 2.6f, C_INK);
+                g_disc(cx, cy, 2.6f, C_INK);
             else
-                disc(cx, cy, 1.0f, mix565(bg, C_INK, 110));
+                g_disc(cx, cy, 1.0f, mix565(bg, C_INK, 110));
             if (sq.playing && i == sq.step && t == 0)
                 (void)0;
         }
     }
     if (sq.playing) {
         float x = (float)(CARD_X + 92 + sq.step * 8);
-        rrect(x - 3.5f, CARD_Y + 80, 7, 75, 3.5f, C_INK, 1.2f);
+        g_rrect(x - 3.5f, CARD_Y + 80, 7, 75, 3.5f, C_INK, 1.2f);
     }
     card_knobs(bg);
 }
@@ -1454,23 +1454,23 @@ static void draw_seccion(void)
     char t[24];
     int i;
     card_begin(&bg);
-    pill(CARD_X + PAD, CARD_Y + PAD, TR("Sección", "Section"), C_INK, NOFILL, &FONT_S);
-    toggle(CARD_X + CARD_W - PAD, CARD_Y + PAD, SEC, 4, song.sec, C_INK, bg);
+    g_pill(CARD_X + PAD, CARD_Y + PAD, TR("Sección", "Section"), C_INK, NOFILL, &FONT_S);
+    g_toggle(CARD_X + CARD_W - PAD, CARD_Y + PAD, SEC, 4, song.sec, C_INK, bg);
     for (i = 0; i < NSTEP; i++) {         /* the sixteen steps of the track: big, two rows of eight */
         const step_t *p = step_at(i);
         float cx = (float)(CARD_X + PAD + 12 + (i % 8) * 26), cy = (float)(CARD_Y + 60 + (i / 8) * 40);
         int on = p->note != 0, here = sq.playing && i == sq.step, out = i >= song.len[song.sec];
         uint16_t c = out ? mix565(bg, C_INK, 60) : C_INK;
         if (on)
-            disc(cx, cy, 9.0f, c);
+            g_disc(cx, cy, 9.0f, c);
         else
-            ring(cx, cy, 9.0f, mix565(bg, C_INK, out ? 50 : 120), 1.5f);
+            g_ring(cx, cy, 9.0f, mix565(bg, C_INK, out ? 50 : 120), 1.5f);
         if (i == ui.cur)
-            ring(cx, cy, 12.5f, C_INK, 1.5f);
+            g_ring(cx, cy, 12.5f, C_INK, 1.5f);
         if (here)
-            disc(cx, cy, 3.5f, on ? bg : C_INK);
+            g_disc(cx, cy, 3.5f, on ? bg : C_INK);
         if (p->flags & SF_ACCENT && on)
-            disc(cx + 8.0f, cy - 8.0f, 2.5f, C_INK);
+            g_disc(cx + 8.0f, cy - 8.0f, 2.5f, C_INK);
     }
     {
         const step_t *p = step_at(ui.cur);
@@ -1497,17 +1497,17 @@ static void draw_paso(void)
     stxt(t, TR("Paso ", "Step "), 24);
     itos(ui.cur + 1, n);
     scat(t, n, 24);
-    pill(CARD_X + PAD, CARD_Y + PAD, t, C_INK, NOFILL, &FONT_S);
-    toggle(CARD_X + CARD_W - PAD, CARD_Y + PAD, SCR[S_PASO].pages, 3, ui.page[S_PASO], C_INK, bg);
+    g_pill(CARD_X + PAD, CARD_Y + PAD, t, C_INK, NOFILL, &FONT_S);
+    g_toggle(CARD_X + CARD_W - PAD, CARD_Y + PAD, SCR[S_PASO].pages, 3, ui.page[S_PASO], C_INK, bg);
     for (i = 0; i < NSTEP; i++) {
         const step_t *q = step_at(i);
         float cx = (float)(CARD_X + PAD + 6 + i * 13), cy = (float)(CARD_Y + 48);
         if (i == ui.cur)
-            ring(cx, cy, 5.5f, C_INK, 1.6f);
+            g_ring(cx, cy, 5.5f, C_INK, 1.6f);
         else if (q->note)
-            disc(cx, cy, 3.5f, C_INK);
+            g_disc(cx, cy, 3.5f, C_INK);
         else
-            ring(cx, cy, 3.5f, mix565(bg, C_INK, 110), 1.0f);
+            g_ring(cx, cy, 3.5f, mix565(bg, C_INK, 110), 1.0f);
     }
     if (p->note)
         note_text(p->note, n);
@@ -1531,8 +1531,8 @@ static void draw_paso(void)
         static const char *const F[3] = {"ACCENT", "SLIDE", "TIE"};
         static const uint8_t B[3] = {SF_ACCENT, SF_SLIDE, SF_TIE};
         for (i = 0; i < 3; i++) {
-            int32_t w = pill_w(F[i], &FONT_XS);
-            pill(x - w, y + i * 22, F[i], C_INK, (p->flags & B[i]) ? C_INK : NOFILL, &FONT_XS);
+            int32_t w = g_pill_w(F[i], &FONT_XS);
+            g_pill(x - w, y + i * 22, F[i], C_INK, (p->flags & B[i]) ? C_INK : NOFILL, &FONT_XS);
         }
     }
     card_knobs(bg);
@@ -1563,17 +1563,17 @@ static void draw_escala(void)
     for (i = 0; i < 7; i++) {            /* an octave: the scale's notes filled, the root ringed */
         int pc = WHITE[i], in = (SCALE_MASK[song.scale] >> ((pc - song.root + 12) % 12)) & 1;
         float x = (float)(CARD_X + PAD + i * 29);
-        rrect(x, CARD_Y + 76, 26, 62, 6.0f, in ? C_INK : mix565(bg, C_INK, 60), in ? 0.0f : 1.5f);
+        g_rrect(x, CARD_Y + 76, 26, 62, 6.0f, in ? C_INK : mix565(bg, C_INK, 60), in ? 0.0f : 1.5f);
         if (pc == song.root)
-            disc(x + 13.0f, CARD_Y + 126, 4.0f, bg);
+            g_disc(x + 13.0f, CARD_Y + 126, 4.0f, bg);
     }
     for (i = 0; i < 5; i++) {
         int pc = BLACK[i], in = (SCALE_MASK[song.scale] >> ((pc - song.root + 12) % 12)) & 1;
         float x = (float)(CARD_X + PAD + BX[i] * 29 + 18);
-        rrect(x, CARD_Y + 76, 18, 36, 5.0f, bg, 0.0f);
-        rrect(x + 1, CARD_Y + 76, 16, 34, 5.0f, in ? C_INK : mix565(bg, C_INK, 60), in ? 0.0f : 1.5f);
+        g_rrect(x, CARD_Y + 76, 18, 36, 5.0f, bg, 0.0f);
+        g_rrect(x + 1, CARD_Y + 76, 16, 34, 5.0f, in ? C_INK : mix565(bg, C_INK, 60), in ? 0.0f : 1.5f);
         if (pc == song.root)
-            disc(x + 9.0f, CARD_Y + 102, 3.0f, bg);
+            g_disc(x + 9.0f, CARD_Y + 102, 3.0f, bg);
     }
     card_knobs(bg);
 }
@@ -1590,7 +1590,7 @@ static void draw_arp(void)
         static const int8_t UP[8] = {0, 1, 2, 3, 0, 1, 2, 3}, DN[8] = {3, 2, 1, 0, 3, 2, 1, 0}, UD[8] = {0, 1, 2, 3, 2, 1, 0, 1}, RN[8] = {2, 0, 3, 1, 1, 3, 0, 2};
         const int8_t *P = song.arp_mode == 0 ? UP : song.arp_mode == 1 ? DN : song.arp_mode == 2 ? UD : RN;
         float x = (float)(CARD_X + PAD + 6 + i * 26), y = (float)(CARD_Y + 134 - P[i] * 13);
-        rrect(x - 8, y - 4, 18.0f * (float)song.arp_gate / 100.0f + 2.0f, 8, 4.0f, C_INK, 0.0f);
+        g_rrect(x - 8, y - 4, 18.0f * (float)song.arp_gate / 100.0f + 2.0f, 8, 4.0f, C_INK, 0.0f);
     }
     card_knobs(bg);
 }
@@ -1600,9 +1600,9 @@ static void draw_grabar(void)
     uint16_t bg;
     int i, lo = 127, hi = 0;
     card_begin(&bg);
-    pill(CARD_X + PAD, CARD_Y + PAD, TR("Grabar", "Record"), C_INK, NOFILL, &FONT_S);
+    g_pill(CARD_X + PAD, CARD_Y + PAD, TR("Grabar", "Record"), C_INK, NOFILL, &FONT_S);
     if (sq.rec)
-        pill(CARD_X + CARD_W - PAD - pill_w(TR("\xE2\x97\x8F GRABANDO", "\xE2\x97\x8F REC"), &FONT_XS), CARD_Y + PAD + 2,
+        g_pill(CARD_X + CARD_W - PAD - g_pill_w(TR("\xE2\x97\x8F GRABANDO", "\xE2\x97\x8F REC"), &FONT_XS), CARD_Y + PAD + 2,
              TR("\xE2\x97\x8F GRABANDO", "\xE2\x97\x8F REC"), C_INK, C_INK, &FONT_XS);
     else
         txr(CARD_X + CARD_W - PAD, CARD_Y + PAD + 5, &FONT_XS, TR("REC PARA GRABAR", "REC TO ARM"), C_INK);
@@ -1634,7 +1634,7 @@ static void draw_grabar(void)
                 cv_rect(x, gy, 1, gh, mix565(bg, C_INK, 50));
             if (p->note) {
                 float y = (float)gy + (float)gh - (float)(p->note - lo + 1) * (float)gh / (float)(hi - lo + 2);
-                rrect((float)x + 1, y, (float)(gw / NSTEP) * ((p->flags & SF_TIE) ? 1.0f : 0.8f), 6, 3.0f, C_INK, 0.0f);
+                g_rrect((float)x + 1, y, (float)(gw / NSTEP) * ((p->flags & SF_TIE) ? 1.0f : 0.8f), 6, 3.0f, C_INK, 0.0f);
             }
         }
         if (sq.playing) {
@@ -1642,7 +1642,7 @@ static void draw_grabar(void)
             cv_rect(x, gy - 4, 2, gh + 8, C_INK);
         } else {
             int32_t x = gx + ui.cur * gw / NSTEP;
-            rrect((float)x, (float)gy - 4, (float)(gw / NSTEP), (float)gh + 8, 3.0f, C_INK, 1.2f);
+            g_rrect((float)x, (float)gy - 4, (float)(gw / NSTEP), (float)gh + 8, 3.0f, C_INK, 1.2f);
         }
     }
     card_knobs(bg);
@@ -1674,12 +1674,12 @@ static void draw_env(void)
     sx = (float)(x + w) - 4.0f - (float)w * 0.25f;
     rx = sx + r / 127.0f * (float)w * 0.24f;
     cv_rect(x, (int32_t)bot, w, 1, mix565(bg, C_INK, 60));
-    line((float)x + 4.0f, bot, ax, top, 2.2f, C_INK);
-    line(ax, top, dx, sy, 2.2f, C_INK);
-    line(dx, sy, sx, sy, 2.2f, C_INK);
-    line(sx, sy, rx, bot, 2.2f, C_INK);
-    disc(ax, top, 3.5f, C_INK);
-    disc(sx, sy, 3.5f, C_INK);
+    g_line((float)x + 4.0f, bot, ax, top, 2.2f, C_INK);
+    g_line(ax, top, dx, sy, 2.2f, C_INK);
+    g_line(dx, sy, sx, sy, 2.2f, C_INK);
+    g_line(sx, sy, rx, bot, 2.2f, C_INK);
+    g_disc(ax, top, 3.5f, C_INK);
+    g_disc(sx, sy, 3.5f, C_INK);
     card_knobs(bg);
 }
 static void draw_filtro(void)
@@ -1706,7 +1706,7 @@ static void draw_filtro(void)
         {
             float xx = (float)x + f * (float)w, yy = (float)(y + h - 4) - mag * (float)(h - 12) * 0.75f;
             if (i)
-                line(px, py, xx, yy, 2.2f, C_INK);
+                g_line(px, py, xx, yy, 2.2f, C_INK);
             px = xx;
             py = yy;
         }
@@ -1735,7 +1735,7 @@ static void draw_lfo(void)
         {
             float xx = (float)x + (float)i / 64.0f * (float)w, yy = (float)(y + h / 2) - v * amp * (float)h * 0.42f;
             if (i)
-                line(px, py, xx, yy, 2.2f, C_INK);
+                g_line(px, py, xx, yy, 2.2f, C_INK);
             px = xx;
             py = yy;
         }
@@ -1751,9 +1751,9 @@ static void draw_knobpage(const char *big, const char *sub)
         tx(CARD_X + PAD, CARD_Y + 48, &FONT_L, big, C_INK);
         if (sub)
             tx(CARD_X + PAD + 2, CARD_Y + 84, &FONT_S, sub, C_INK);
-        hero(CARD_Y + 104, C_INK), (void)0;
+        g_hero(CARD_Y + 104, C_INK), (void)0;
     } else {
-        hero(CARD_Y + 54, C_INK);
+        g_hero(CARD_Y + 54, C_INK);
     }
     card_knobs(bg);
 }
@@ -1788,9 +1788,9 @@ static void draw_guardar(void)
     scat(t, " BPM", 32);
     tx(CARD_X + PAD + 2, CARD_Y + 86, &FONT_S, t, C_INK);
     if (ui.save_state == 1)
-        pill(CARD_X + PAD, CARD_Y + 120, TR("VERIFICADO", "VERIFIED"), C_INK, C_INK, &FONT_S);
+        g_pill(CARD_X + PAD, CARD_Y + 120, TR("VERIFICADO", "VERIFIED"), C_INK, C_INK, &FONT_S);
     else if (ui.save_state == 2)
-        pill(CARD_X + PAD, CARD_Y + 120, TR("NO SE GUARDÓ", "NOT SAVED"), C_INK, NOFILL, &FONT_S);
+        g_pill(CARD_X + PAD, CARD_Y + 120, TR("NO SE GUARDÓ", "NOT SAVED"), C_INK, NOFILL, &FONT_S);
     else
         tx(CARD_X + PAD + 2, CARD_Y + 124, &FONT_S, song_dirty ? TR("Hay cambios sin guardar", "Unsaved changes") : TR("Sin cambios", "No changes"), C_INK);
     tx(CARD_X + PAD, CARD_Y + CARD_H - 30, &FONT_XS, TR("OCT+ GUARDA  ·  OCT- VUELVE", "OCT+ SAVES  ·  OCT- BACK"), C_INK);
@@ -1805,9 +1805,9 @@ static void draw_instr(void)
     int ped = ui.page[S_INSTR];
     const char *const *pg = SCR[S_INSTR].pages;
     uint16_t bg = famc(FAM_SONIDO);
-    rrect(CARD_X, CARD_Y, CARD_W, 56, 14.0f, bg, 0.0f);
-    pill(CARD_X + PAD, CARD_Y + 8, TR("Instrumento", "Instrument"), C_INK, NOFILL, &FONT_S);
-    toggle(CARD_X + CARD_W - PAD, CARD_Y + 30, pg, 2, ped, C_INK, bg);
+    g_rrect(CARD_X, CARD_Y, CARD_W, 56, 14.0f, bg, 0.0f);
+    g_pill(CARD_X + PAD, CARD_Y + 8, TR("Instrumento", "Instrument"), C_INK, NOFILL, &FONT_S);
+    g_toggle(CARD_X + CARD_W - PAD, CARD_Y + 30, pg, 2, ped, C_INK, bg);
     stxt(b, "P", 24);
     {
         char n[3] = {(char)('1' + sq.trk), 0, 0};
@@ -1816,7 +1816,7 @@ static void draw_instr(void)
     txr(CARD_X + CARD_W - PAD, CARD_Y + 12, &FONT_XS, b, C_INK);
     lists[S_INSTR].n = ped ? NPEDAL : NCIRC;
     list_draw(&lists[S_INSTR], 88, ped ? it_pedal : it_circ, bg);
-    hints(TR("SELECT ELIGE", "SELECT PICKS"), TR("OCT CAMBIA LISTA", "OCT SWITCHES LIST"));
+    g_hints(TR("SELECT ELIGE", "SELECT PICKS"), TR("OCT CAMBIA LISTA", "OCT SWITCHES LIST"));
 }
 static void draw_pedal(void)
 {
@@ -1846,7 +1846,7 @@ static void draw_pedal(void)
     if (n_k)
         knobs_draw(172, c, C_WHITE, GREY(70));
     else
-        hints(TR("SELECT ELIGE", "SELECT PICKS"), "");
+        g_hints(TR("SELECT ELIGE", "SELECT PICKS"), "");
 }
 static void it_track(int i, char *l, char *v)
 {
@@ -1868,11 +1868,11 @@ static void draw_mezcla(void)
         float lv = (float)eng_snd[i].level / 127.0f, m = fm_minf(1.0f, eng_peak[i] * 3.0f);
         char p[3] = {'P', (char)('1' + i), 0};
         uint16_t col = i == sq.trk ? bg : GREY(eng_snd[i].mute ? 60 : 130);
-        rrect(x, base - hh, 10, hh, 5.0f, GREY(40), 0.0f);
+        g_rrect(x, base - hh, 10, hh, 5.0f, GREY(40), 0.0f);
         if (m > 0.02f)
-            rrect(x, base - hh * m, 10, hh * m, 5.0f, col, 0.0f);
-        line(x + 18.0f, base, x + 18.0f, base - hh, 1.0f, GREY(60));
-        disc(x + 18.0f, base - hh * lv, 4.5f, col);
+            g_rrect(x, base - hh * m, 10, hh * m, 5.0f, col, 0.0f);
+        g_line(x + 18.0f, base, x + 18.0f, base - hh, 1.0f, GREY(60));
+        g_disc(x + 18.0f, base - hh * lv, 4.5f, col);
         txc((int32_t)x + 10, 172, &FONT_XS, p, i == sq.trk ? C_WHITE : GREY(130));
         if (eng_snd[i].mute)
             txc((int32_t)x + 10, 92, &FONT_T, "MUTE", GREY(130));
@@ -1906,7 +1906,7 @@ static void draw_perf(void)
     head_card("Performance", TR("MANTENÉ = ACTIVO", "HOLD = ON"), eng_perf ? PERF_NAME[eng_perf] : TR("Teclas blancas", "White keys"), "");
     lists[S_PERF].n = perf_rows;
     list_draw(&lists[S_PERF], 88, it_perf, bg);
-    hints(TR("NEGRAS: MUTE P1-P5", "BLACK: MUTE P1-P5"), TR("FILL EN G5", "FILL ON G5"));
+    g_hints(TR("NEGRAS: MUTE P1-P5", "BLACK: MUTE P1-P5"), TR("FILL EN G5", "FILL ON G5"));
 }
 static void it_escen(int i, char *l, char *v)
 {
@@ -1924,7 +1924,7 @@ static void draw_escen(void)
     head_card(TR("Escenario", "Stage"), TR("EN VIVO", "LIVE"), "", "");
     lists[S_ESCEN].n = 5;
     list_draw(&lists[S_ESCEN], 88, it_escen, famc(FAM_MEZCLA));
-    hints(TR("SELECT ELIGE", "SELECT PICKS"), TR("K1 CAMBIA", "K1 CHANGES"));
+    g_hints(TR("SELECT ELIGE", "SELECT PICKS"), TR("K1 CAMBIA", "K1 CHANGES"));
 }
 static void it_arr(int i, char *l, char *v)
 {
@@ -1952,7 +1952,7 @@ static void draw_arreglo(void)
     head_card(TR("Arreglo", "Arrangement"), b, song.song_mode ? TR("Modo canción", "Song mode") : TR("Modo loop", "Loop mode"), TR("K3 CAMBIA", "K3 SWITCHES"));
     lists[S_ARREGLO].n = song.arr_len < 16 ? song.arr_len + 1 : 16;
     list_draw(&lists[S_ARREGLO], 88, it_arr, famc(FAM_ARREGLO));
-    hints(TR("K1 SECCIÓN  K2 VECES", "K1 SECTION  K2 TIMES"), TR("OCT- BORRA", "OCT- DELETES"));
+    g_hints(TR("K1 SECCIÓN  K2 VECES", "K1 SECTION  K2 TIMES"), TR("OCT- BORRA", "OCT- DELETES"));
 }
 static void it_midi(int i, char *l, char *v)
 {
@@ -1965,7 +1965,7 @@ static void draw_midi(void)
     head_card("MIDI", "GLBL 2 / 4", "", "");
     lists[S_MIDI].n = 2;
     list_draw(&lists[S_MIDI], 88, it_midi, famc(FAM_SISTEMA));
-    hints(TR("SELECT ELIGE", "SELECT PICKS"), TR("K1 CAMBIA", "K1 CHANGES"));
+    g_hints(TR("SELECT ELIGE", "SELECT PICKS"), TR("K1 CAMBIA", "K1 CHANGES"));
 }
 static void it_ajustes(int i, char *l, char *v)
 {
@@ -1981,7 +1981,7 @@ static void draw_ajustes(void)
     head_card(TR("Ajustes", "Settings"), "GLBL 3 / 4", "", "");
     lists[S_AJUSTES].n = 4;
     list_draw(&lists[S_AJUSTES], 88, it_ajustes, famc(FAM_SISTEMA));
-    hints(TR("SELECT ELIGE", "SELECT PICKS"), TR("K1 CAMBIA", "K1 CHANGES"));
+    g_hints(TR("SELECT ELIGE", "SELECT PICKS"), TR("K1 CAMBIA", "K1 CHANGES"));
 }
 static void it_color(int i, char *l, char *v) { stxt(l, FAM_NAME[i], 40); stxt(v, PALETTE_NAME[song.color[i] % NPAL], 24); }
 static void draw_colores(void)
@@ -1997,9 +1997,9 @@ static void draw_colores(void)
         float y = 88.0f + ((float)i - top) * LIST_PITCH + 12.0f;
         if (y < 92.0f || y > 88.0f + LIST_ROWS * LIST_PITCH - 6.0f)
             continue;
-        disc(240 - PAD - 4 - (float)tw(i == l->sel ? &FONT_B : &FONT_S, PALETTE_NAME[song.color[i] % NPAL]) - 12, y, 5.0f, PALETTE[song.color[i] % NPAL]);
+        g_disc(240 - PAD - 4 - (float)tw(i == l->sel ? &FONT_B : &FONT_S, PALETTE_NAME[song.color[i] % NPAL]) - 12, y, 5.0f, PALETTE[song.color[i] % NPAL]);
     }
-    hints(TR("SELECT ELIGE", "SELECT PICKS"), TR("K1 CAMBIA COLOR", "K1 CHANGES COLOUR"));
+    g_hints(TR("SELECT ELIGE", "SELECT PICKS"), TR("K1 CAMBIA COLOR", "K1 CHANGES COLOUR"));
 }
 /* the shortcuts, while HOME is held: the black keys in their groups, one family each */
 static const uint8_t SHORT_SCR[11] = {S_ARREGLO, S_CAPAS, S_AUTO, S_INSTR, S_PEDAL, S_PERF, S_ESCEN, S_MEZCLA, S_AJUSTES, S_COLORES, 255};
@@ -2014,18 +2014,18 @@ static void draw_atajos(void)
         if (i && GROUP[i] != GROUP[i - 1])
             x += 9.0f;
         if (SHORT_SCR[i] == 255)
-            rrect(x, 30, 13, 15, 4.0f, c, 1.5f);
+            g_rrect(x, 30, 13, 15, 4.0f, c, 1.5f);
         else
-            rrect(x, 30, 13, 15, 4.0f, c, 0.0f);
+            g_rrect(x, 30, 13, 15, 4.0f, c, 0.0f);
         x += 16.0f;
     }
     for (i = 0; i < 11; i++) {
         int32_t y = 54 + i * 15 + GROUP[i] * 3;
         uint16_t c = SHORT_SCR[i] == 255 ? C_WHITE : famc(SCR[SHORT_SCR[i]].fam);
         if (SHORT_SCR[i] == 255)
-            ring(PAD + 8, (float)y + 6.0f, 4.0f, c, 1.2f);
+            g_ring(PAD + 8, (float)y + 6.0f, 4.0f, c, 1.2f);
         else
-            disc(PAD + 8, (float)y + 6.0f, 4.0f, c);
+            g_disc(PAD + 8, (float)y + 6.0f, 4.0f, c);
         tx(PAD + 20, y, &FONT_XS, SHORT_KEY[i], GREY(140));
         tx(PAD + 66, y - 1, &FONT_S, SHORT_SCR[i] == 255 ? TR("Pánico", "Panic") : SCR[SHORT_SCR[i]].title, C_WHITE);
     }
@@ -2066,7 +2066,7 @@ static void screen_draw(void)
 }
 
 /* draw rows y0..y1 again, in bands of at most 120 rows */
-static void redraw(int32_t y0, int32_t y1)
+static void ui_redraw(int32_t y0, int32_t y1)
 {
     int32_t y;
     if (y0 < 0)
@@ -2119,7 +2119,7 @@ static void list_sync(int s)             /* a list opens on what the track has *
     l->shown = l->from = (float)clamp(l->sel - LROWS(l) / 2, 0, l->n > LROWS(l) ? l->n - LROWS(l) : 0);
 }
 
-static void go(int s)
+static void ui_go(int s)
 {
     if (s == ui.scr)
         return;
@@ -2136,7 +2136,7 @@ static void go(int s)
     list_sync(s);
     if (s == S_PASO)
         paso_load();
-    dirty_all();
+    ui_dirty_all();
 }
 
 static void track_say(void)
@@ -2178,7 +2178,7 @@ static void knob_turn(int i, int d)
         eng_note(sq.trk, v, 100);
         eng_note(sq.trk, v, 0);
     }
-    dirty(24, 240);
+    ui_dirty(24, 240);
 }
 
 static void list_turn(int d)
@@ -2202,7 +2202,7 @@ static void list_turn(int d)
         pedal_apply(t, l->sel, 0);
         song_dirty = 1;
     }
-    dirty(24, 240);
+    ui_dirty(24, 240);
 }
 
 static void list_value(int d)            /* K1 on the settings lists */
@@ -2230,7 +2230,7 @@ static void list_value(int d)            /* K1 on the settings lists */
         return;
     }
     song_dirty = 1;
-    dirty_all();
+    ui_dirty_all();
 }
 
 static void arr_knob(int i, int d)
@@ -2251,7 +2251,7 @@ static void arr_knob(int i, int d)
         song.rep[r] = (uint8_t)clamp(song.rep[r] + d, 1, 8);
     }
     song_dirty = 1;
-    dirty(24, 240);
+    ui_dirty(24, 240);
 }
 
 static int is_list_screen(int s)
@@ -2269,7 +2269,7 @@ static void enc_input(void)
         if (ui.scr == S_PASO)
             paso_load();
         track_say();
-        dirty_all();
+        ui_dirty_all();
     }
     if ((e = plat_enc(EN_PRESET)) != 0) {   /* PRESETS: the track's pedal, in turn */
         int t = sq.trk, p = song.pedal[t] ? song.pedal[t] - 1 : -1;
@@ -2279,7 +2279,7 @@ static void enc_input(void)
         song_dirty = 1;
         list_sync(ui.scr);
         track_say();
-        dirty_all();
+        ui_dirty_all();
     }
     if ((e = plat_enc(EN_SELECT)) != 0) {
         if (is_list_screen(ui.scr))
@@ -2288,10 +2288,10 @@ static void enc_input(void)
             ui.cur = (uint8_t)((ui.cur + NSTEP + (e > 0 ? 1 : -1)) % NSTEP);
             if (ui.scr == S_PASO)
                 paso_load();
-            dirty(24, 240);
+            ui_dirty(24, 240);
         } else if (ui.scr == S_MEZCLA) {
             sq.trk = (int8_t)clamp(sq.trk + (e > 0 ? 1 : -1), 0, NTRK - 1);
-            dirty_all();
+            ui_dirty_all();
         }
     }
     for (int i = 0; i < 4; i++) {
@@ -2329,9 +2329,9 @@ static void oct_button(int d)            /* OCT- / OCT+: pages, lists, confirm; 
             ui.save_state = r == 0 ? 1 : 2;
             app_say(TR("GUARDAR", "SAVE"), r == 0 ? TR("VERIFICADO", "VERIFIED") : TR("FALLÓ", "FAILED"));
         } else {
-            go(ui.prev);
+            ui_go(ui.prev);
         }
-        dirty_all();
+        ui_dirty_all();
         return;
     }
     if (s == S_INSTR) {
@@ -2339,7 +2339,7 @@ static void oct_button(int d)            /* OCT- / OCT+: pages, lists, confirm; 
         lists[S_INSTR].n = d > 0 ? NPEDAL : NCIRC;
         lists[S_INSTR].sel = 0;
         lists[S_INSTR].shown = lists[S_INSTR].from = 0.0f;
-        dirty_all();
+        ui_dirty_all();
         return;
     }
     if (s == S_PEDAL) {
@@ -2349,7 +2349,7 @@ static void oct_button(int d)            /* OCT- / OCT+: pages, lists, confirm; 
         song.variant[t] = (uint8_t)((song.variant[t] + 8 + d) % 8);
         pedal_apply(t, song.pedal[t] - 1, 1);
         song_dirty = 1;
-        dirty_all();
+        ui_dirty_all();
         return;
     }
     if (s == S_ARREGLO && d < 0) {
@@ -2361,7 +2361,7 @@ static void oct_button(int d)            /* OCT- / OCT+: pages, lists, confirm; 
             }
             song.arr_len--;
             song_dirty = 1;
-            dirty_all();
+            ui_dirty_all();
         }
         return;
     }
@@ -2375,7 +2375,7 @@ static void oct_button(int d)            /* OCT- / OCT+: pages, lists, confirm; 
         } else {
             ui.confirm_reset = 1;
         }
-        dirty_all();
+        ui_dirty_all();
         return;
     }
     if (SCR[s].np) {
@@ -2384,7 +2384,7 @@ static void oct_button(int d)            /* OCT- / OCT+: pages, lists, confirm; 
         if (s == S_FILTRO)
             eng_snd[sq.trk].ftype = (uint8_t)pg;
         ui.last_k = 0;
-        dirty_all();
+        ui_dirty_all();
         return;
     }
     octave_step(d);
@@ -2456,7 +2456,7 @@ static void record_note(int note, int vel)   /* REC armed: into the section, qua
     p->chance = 100;
     p->flags = 0;
     song_dirty = 1;
-    dirty(24, 240);
+    ui_dirty(24, 240);
 }
 
 static const uint8_t WK[16] = PLAT_WHITE_KEYS, BKY[11] = PLAT_BLACK_KEYS;
@@ -2477,7 +2477,7 @@ static void key_down(uint32_t k)
                 app_say(TR("PÁNICO", "PANIC"), TR("SILENCIO", "SILENCE"));
             } else {
                 ui.atajos = 0;
-                go(SHORT_SCR[bi]);
+                ui_go(SHORT_SCR[bi]);
             }
         }
         return;
@@ -2486,15 +2486,15 @@ static void key_down(uint32_t k)
         song.root = (uint8_t)((53 + k) % 12u);
         song_dirty = 1;
         app_say(TR("TÓNICA", "ROOT"), NOTE_NAME[song.root]);
-        dirty_all();
+        ui_dirty_all();
         return;
     }
     if ((btn >> B_SEQ & 1u) && wi >= 0) {   /* SEQ + a white key: that step up close */
         ui.cur = (uint8_t)wi;
         ui.home_used = 1;
-        go(S_PASO);
+        ui_go(S_PASO);
         paso_load();
-        dirty_all();
+        ui_dirty_all();
         return;
     }
     if (ui.scr == S_SECCION && wi >= 0) {   /* on the section, the white keys are its steps */
@@ -2509,7 +2509,7 @@ static void key_down(uint32_t k)
         }
         ui.cur = (uint8_t)wi;
         song_dirty = 1;
-        dirty(24, 240);
+        ui_dirty(24, 240);
         return;
     }
     if (ui.scr == S_PERF) {
@@ -2518,7 +2518,7 @@ static void key_down(uint32_t k)
                 sq.fill = 1;
             else
                 eng_perf = PERF_MAP[wi];
-            dirty(24, 90);
+            ui_dirty(24, 90);
         } else if (bi >= 0 && bi < NTRK) {
             if (!eng_snd[bi].mute) {
                 eng_snd[bi].mute = 1;
@@ -2530,7 +2530,7 @@ static void key_down(uint32_t k)
     if (ui.scr == S_MEZCLA && bi >= 0 && bi < NTRK) {
         eng_snd[bi].mute ^= 1u;
         song_dirty = 1;
-        dirty_all();
+        ui_dirty_all();
         return;
     }
     note = key_note(k);
@@ -2560,7 +2560,7 @@ static void key_up(uint32_t k)
             eng_snd[bi].mute = 0;
             perf_mute &= (uint8_t)~(1u << bi);
         }
-        dirty(24, 90);
+        ui_dirty(24, 90);
     }
     if (ui.held[k] >= 0) {
         int note = ui.held[k];
@@ -2585,14 +2585,14 @@ static void button_down(int b)
         ui.seq_next = ui.scr == S_SECCION;
         ui.home_used = 0;
         if (ui.scr != S_SECCION)
-            go(S_SECCION);
+            ui_go(S_SECCION);
         break;
     case B_REC:
         if (ui.scr != S_GRABAR)
-            go(S_GRABAR);
+            ui_go(S_GRABAR);
         else {
             sq.rec ^= 1u;
-            dirty_all();
+            ui_dirty_all();
         }
         break;
     case B_PLAY:
@@ -2600,35 +2600,35 @@ static void button_down(int b)
             seq_stop();
         else
             seq_start();
-        dirty_all();
+        ui_dirty_all();
         break;
-    case B_SAVE: go(S_GUARDAR); break;
-    case B_EDIT: go(ui.scr == S_CIRC ? S_FILTRO : ui.scr == S_FILTRO ? S_VOZ : S_CIRC); break;
+    case B_SAVE: ui_go(S_GUARDAR); break;
+    case B_EDIT: ui_go(ui.scr == S_CIRC ? S_FILTRO : ui.scr == S_FILTRO ? S_VOZ : S_CIRC); break;
     case B_ENV:
         if (ui.scr == S_ENV) {
             ui.page[S_ENV] ^= 1u;
-            dirty_all();
+            ui_dirty_all();
         } else
-            go(S_ENV);
+            ui_go(S_ENV);
         break;
-    case B_LFO: go(S_LFO); break;
-    case B_SEL: go(S_ESCALA); break;
+    case B_LFO: ui_go(S_LFO); break;
+    case B_SEL: ui_go(S_ESCALA); break;
     case B_ARP:
         song.arp_on ^= 1u;
         if (!song.arp_on)
             sq.arp_n = 0;
-        go(S_ARP);
-        dirty_all();
+        ui_go(S_ARP);
+        ui_dirty_all();
         break;
     case B_FX:
         if (ui.scr == S_EFECTOS) {
             ui.page[S_EFECTOS] ^= 1u;
-            dirty_all();
+            ui_dirty_all();
         } else
-            go(S_EFECTOS);
+            ui_go(S_EFECTOS);
         break;
     case B_GLO:
-        go(ui.scr == S_MEZCLA ? S_MIDI : ui.scr == S_MIDI ? S_AJUSTES : ui.scr == S_AJUSTES ? S_SAMPLES : S_MEZCLA);
+        ui_go(ui.scr == S_MEZCLA ? S_MIDI : ui.scr == S_MIDI ? S_AJUSTES : ui.scr == S_AJUSTES ? S_SAMPLES : S_MEZCLA);
         break;
     case B_OCTDN: oct_button(-1); break;
     case B_OCTUP: oct_button(1); break;
@@ -2652,19 +2652,19 @@ static void input(void)
         if (ui.atajos) {
             ui.atajos = 0;
             if (ui.scr == S_ATAJOS)
-                go(ui.prev);
+                ui_go(ui.prev);
         } else if (!ui.home_used)
-            go(S_TEMA);
+            ui_go(S_TEMA);
         ui.home_t = 0;
     } else if (ui.home_t && !ui.atajos && !ui.home_used && now - ui.home_t >= 400u) {
         ui.atajos = 1;
-        go(S_ATAJOS);
+        ui_go(S_ATAJOS);
     }
     if (!(btn >> B_SEQ & 1u) && (ui.btn >> B_SEQ & 1u) && ui.seq_next) {
         ui.seq_next = 0;
         if (!ui.home_used && ui.scr == S_SECCION) {
             song.sec = (uint8_t)((song.sec + 1u) % NSEC);
-            dirty_all();
+            ui_dirty_all();
         }
     }
     ui.btn = btn;
@@ -2735,7 +2735,7 @@ void app_ui_init(void)
         lists[i].sel = 0;
     }
     lcd_fill(0, 0, 240, 240, C_BLACK);
-    dirty_all();
+    ui_dirty_all();
 }
 
 void app_frame(void)
@@ -2747,27 +2747,27 @@ void app_frame(void)
     ann_tick(now);
     if (ui.msg_until && now >= ui.msg_until) {
         ui.msg_until = 0;
-        dirty(0, 24);
+        ui_dirty(0, 24);
     }
     if (sq.playing != last_play || sq.rec != last_rec) {
         last_play = sq.playing;
         last_rec = sq.rec;
-        dirty(0, 24);
+        ui_dirty(0, 24);
     }
     if (step_flash || sq.step != last_step) {   /* the playhead: only the screens that show it */
         step_flash = 0;
         last_step = sq.step;
         if (ui.scr == S_TEMA)
-            dirty(CARD_Y + 78, CARD_Y + 160);
+            ui_dirty(CARD_Y + 78, CARD_Y + 160);
         else if (ui.scr == S_SECCION)
-            dirty(CARD_Y + 44, CARD_Y + 125);
+            ui_dirty(CARD_Y + 44, CARD_Y + 125);
         else if (ui.scr == S_GRABAR)
-            dirty(CARD_Y + 38, CARD_Y + 146);
+            ui_dirty(CARD_Y + 38, CARD_Y + 146);
     }
     if (ui.scr == S_GRABAR && sq.playing)
-        dirty(CARD_Y + 38, CARD_Y + 146);
+        ui_dirty(CARD_Y + 38, CARD_Y + 146);
     if (ui.scr == S_MEZCLA)              /* the meters */
-        dirty(96, 170);
+        ui_dirty(96, 170);
     for (i = 0; i < NTRK; i++)
         eng_peak[i] *= 0.8f;
     if (is_list_screen(ui.scr)) {        /* the list sliding */
@@ -2775,13 +2775,13 @@ void app_frame(void)
         int moving;
         list_pos(l, &moving);
         if (moving || plat_ms() - l->t0 < 200u)
-            dirty(88, 88 + LROWS(l) * LIST_PITCH);
+            ui_dirty(88, 88 + LROWS(l) * LIST_PITCH);
     }
     if (ui.dirty1 > ui.dirty0 && now - ui.drawn_at >= 30u) {
         int32_t y0 = ui.dirty0, y1 = ui.dirty1;
         ui.dirty0 = ui.dirty1 = 0;
         ui.drawn_at = now;
-        redraw(y0, y1);
+        ui_redraw(y0, y1);
     }
 }
 
@@ -2794,7 +2794,7 @@ void app_file_changed(uint32_t obj)
     seq_stop();
     song_load();
     song_dirty = 0;
-    dirty_all();
+    ui_dirty_all();
 }
 
 #ifdef PLAT_HOST
