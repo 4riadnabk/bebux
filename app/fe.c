@@ -35,6 +35,55 @@ static int fe_memcmp(const void *x, const void *y, unsigned long n)
 #define memset fe_memset
 #define memcmp fe_memcmp
 
+#ifndef PLAT_HOST
+/* PHYS divides 64 bits once a note (phys_dsp.c px_modal_exciter); the FM-1's toolchain has no library for it.
+ * Shift and subtract, never in the audio loop's per-sample path. */
+uint64_t __udivdi3(uint64_t n, uint64_t d);
+int64_t __divdi3(int64_t n, int64_t d);
+uint64_t __umoddi3(uint64_t n, uint64_t d);
+int64_t __moddi3(int64_t n, int64_t d);
+static uint64_t udivmod64(uint64_t n, uint64_t d, uint64_t *rem)
+{
+    uint64_t q = 0, r = 0;
+    int i;
+    if (!d) {
+        *rem = 0;
+        return ~(uint64_t)0;
+    }
+    for (i = 63; i >= 0; i--) {
+        r = r << 1 | (n >> i & 1u);
+        if (r >= d) {
+            r -= d;
+            q |= (uint64_t)1 << i;
+        }
+    }
+    *rem = r;
+    return q;
+}
+uint64_t __udivdi3(uint64_t n, uint64_t d)
+{
+    uint64_t r;
+    return udivmod64(n, d, &r);
+}
+uint64_t __umoddi3(uint64_t n, uint64_t d)
+{
+    uint64_t r;
+    udivmod64(n, d, &r);
+    return r;
+}
+int64_t __divdi3(int64_t n, int64_t d)
+{
+    uint64_t r, q = udivmod64(n < 0 ? (uint64_t)-n : (uint64_t)n, d < 0 ? (uint64_t)-d : (uint64_t)d, &r);
+    return (n < 0) != (d < 0) ? -(int64_t)q : (int64_t)q;
+}
+int64_t __moddi3(int64_t n, int64_t d)
+{
+    uint64_t r;
+    udivmod64(n < 0 ? (uint64_t)-n : (uint64_t)n, d < 0 ? (uint64_t)-d : (uint64_t)d, &r);
+    return n < 0 ? -(int64_t)r : (int64_t)r;
+}
+#endif
+
 #define NVOICE 8                         /* voices per part */
 #define NPART FE_NPART
 #define NTRK NPART
