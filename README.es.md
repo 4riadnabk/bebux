@@ -1,0 +1,53 @@
+# Bebux
+
+Firmware para el **M-VAVE FM-1**, pensado para armar temas enteros en el aparato, sin compu: 5 pistas,
+secciones, arreglo, grabación y una interfaz liviana para que la mayor parte del chip quede para la música.
+
+[Read in English](README.md)
+
+**Estado:** esqueleto. Por ahora es la plantilla de fm1-base con el nombre BEBUX; las pantallas del diseño se
+construyen encima. Habrá dos versiones: **bebux-es** (español) y **bebux-en** (inglés).
+
+## Cómo está armado
+
+| Carpeta | Qué hay |
+| --- | --- |
+| `app/` | El firmware de Bebux: `app.c`, `app.h`, `fm1.toml` (nombre, identidad, opciones) |
+| `base/` | [fm1-base](https://github.com/charlesvestal/fm1-base) como submódulo: la plataforma del FM-1 (pantalla, teclas, audio, MIDI, memoria, actualización), el simulador y las herramientas de compilación |
+| `design/` | `v2/`: el diseño actual, 32 pantallas en `project/` y los scripts que las generan (`gen5.py`). `v1/`: la primera versión |
+| `docs/` | Plan del firmware: idiomas, pantallas, botones y atajos, reglas de dibujo, estabilidad |
+
+## Compilar
+
+Cada push a GitHub compila solo (Actions, `.github/workflows/build.yml`) y deja para descargar:
+
+- **bebux-firmware**: el paquete `.fwsc` que se instala en el FM-1.
+- **bebux-screens**: capturas de la pantalla del simulador.
+
+En una compu con Linux o macOS:
+
+    git clone --recursive https://github.com/4riadnabk/bebux
+    cd bebux
+    ./build.sh --host                                   # simulador: app/build/host/bebux_host
+    base/tools/setup_toolchain.sh --only jieli,ac79-sdk  # compilador de JieLi (una vez)
+    ./build.sh                                          # firmware: app/build/*.fwsc
+
+El simulador corre la misma app que el aparato. Un script de comandos (`app/tests/*.txt`: `press SEQ`,
+`turn K1 3`, `shot pantalla.png`…) la maneja y guarda capturas de 240×240.
+
+## Instalar
+
+El `.fwsc` se instala con el instalador web de fm1-base desde Chrome o Edge en una compu, con un cable USB de datos.
+Antes de instalar, hacé un backup de lo que tengas en el FM-1. Para volver al firmware de fábrica, usá el
+actualizador oficial de M-VAVE.
+
+## Licencia
+
+GPL-3.0-only (ver `LICENSE`), porque Bebux va a usar motores de sonido y el secuenciador de
+[Felucca](https://github.com/hugelton/Felucca) (GPL-3.0). fm1-base y felucca-bsp son MPL-2.0.
+
+## Créditos
+
+- [fm1-base](https://github.com/charlesvestal/fm1-base), de Charles Vestal.
+- [felucca-bsp](https://github.com/hugelton/felucca-bsp) y [Felucca](https://github.com/hugelton/Felucca), de Hügelton Instruments.
+- [h1](https://github.com/jakehandy/h1), de Jake Handy (MIT): referencia de estabilidad y de los Pedales.
