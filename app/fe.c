@@ -3,7 +3,6 @@
  * its own unit (fm1.toml o2), as the engines ask: the host's definitions, the header, the tables, dsp.c, the
  * engines. */
 #include <stdint.h>
-#include <string.h>
 #include "fe.h"
 #include "fastmath.h"
 
@@ -17,6 +16,8 @@ typedef struct track {
     voice_t v[NVOICE];
 } track_t;
 static track_t trk[NPART];
+/* (the device build has no C library for this unit: its own zero and copy) */
+static void zero(void *d, uint32_t n) { uint8_t *p = (uint8_t *)d; while (n--) *p++ = 0; }
 #include "fe/src/dsp.c"
 #include "fe/src/eng_analog.c"
 #include "fe/src/eng_phase.c"
@@ -70,7 +71,8 @@ static void voice_on(track_t *t, const engine_t *E, voice_t *v, int note, int ve
     int sounding = v->active && v->stage != 0, k;
     uint32_t ph0 = v->ph[0], ph1 = v->ph[1], ph2 = v->ph[2];
     int32_t s[8];
-    memcpy(s, v->s, sizeof s);
+    for (k = 0; k < 8; k++)
+        s[k] = v->s[k];
     v->note = (uint8_t)note;
     v->vel = (uint8_t)vel;
     v->gate = 1;
@@ -96,10 +98,10 @@ static void part_switch(int part, int e)
 {
     if (part_eng[part] == e)
         return;
-    memset(trk[part].v, 0, sizeof trk[part].v);
+    zero(trk[part].v, sizeof trk[part].v);
     if (FE[e] == &ENG_WHEEL || part_eng[part] >= 0) {
-        memset(drw_t, 0, sizeof drw_t);
-        memset(drw_v, 0, sizeof drw_v);
+        zero(drw_t, sizeof drw_t);
+        zero(drw_v, sizeof drw_v);
     }
     part_eng[part] = (int8_t)e;
 }
@@ -153,7 +155,7 @@ void fe_note(int part, int e, int note, int vel, int mono)
 void fe_kill(int part)
 {
     if (part >= 0 && part < NPART)
-        memset(trk[part].v, 0, sizeof trk[part].v);
+        zero(trk[part].v, sizeof trk[part].v);
 }
 
 /* Bebux's envelope knobs: 1 ms .. 8 s, as engine.c */
@@ -233,7 +235,7 @@ int fe_render(int part, int e, const uint8_t *fep, float *out, int n, int a, int
         if (!v->active)
             continue;
         base = pitch_inc((uint32_t)clamp(v->pitch16, 0, 2047));
-        memset(&m, 0, sizeof m);
+        zero(&m, sizeof m);
         m.pitch16 = v->pitch16;
         m.inc = base;
         m.amp0 = v->env_out;
