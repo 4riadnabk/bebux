@@ -209,7 +209,7 @@ void eng_init(void)
     int i;
     for (i = 0; i < NVOICE; i++) {
         vo[i].trk = -1;
-        vo[i].rng = 0x12345u * (uint32_t)(i + 7);
+        vo[i].rng = 2654435761u * (uint32_t)(i + 7);
     }
     sw_cut = 1.0f;
 }
