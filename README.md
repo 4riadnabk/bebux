@@ -124,4 +124,5 @@ fm1-base and felucca-bsp are MPL-2.0; h1 is MIT.
 
 - [fm1-base](https://github.com/charlesvestal/fm1-base), by Charles Vestal.
 - [felucca-bsp](https://github.com/hugelton/felucca-bsp) and [Felucca](https://github.com/hugelton/Felucca), by Hügelton Instruments.
+- [Felucca-Engines](https://github.com/hugelton/Felucca-Engines) (MIT), by Leo Kuroshita / Hügelton Instruments: the ANALOG, LOFI, TRIO, WHEEL, NOISE and PHASE circuits and their presets, as the `app/fe` submodule.
 - [h1](https://github.com/jakehandy/h1), by Jake Handy.

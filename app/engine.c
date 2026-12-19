@@ -5,6 +5,7 @@
 #include "engine.h"
 #include "plat.h"
 #include "fastmath.h"
+#include "fe.h"
 
 #ifdef PLAT_HOST
 #define POOL
@@ -136,6 +137,11 @@ static void note_on_now(int trk, int note, int vel)
     int i, best = -1;
     uint32_t oldest = 0xFFFFFFFFu;
     note += transpose;
+    if (s->circ >= CI_FE) {              /* a Felucca circuit: its own voices */
+        int v = 127 - (int)((float)s->velsens / 127.0f * (float)(127 - vel));
+        fe_note(trk, s->circ - CI_FE, note, v < 1 ? 1 : v, s->mono);
+        return;
+    }
     if (s->mono) {                       /* one voice for the track */
         for (i = 0; i < NVOICE; i++)
             if (vo[i].trk == trk && (vo[i].st || vo[i].gate)) {
@@ -168,6 +174,10 @@ static void note_off_now(int trk, int note)
 {
     int i;
     note += transpose;
+    if (eng_snd[trk].circ >= CI_FE) {
+        fe_note(trk, eng_snd[trk].circ - CI_FE, note, 0, 0);
+        return;
+    }
     for (i = 0; i < NVOICE; i++)
         if (vo[i].gate && vo[i].trk == trk && (vo[i].note == note || eng_snd[trk].mono)) {
             if (eng_snd[trk].mono && vo[i].note != note)
@@ -497,6 +507,62 @@ static void voice_run(voice_t *v, float *l, float *r, float *sd, float *sr, int 
         eng_peak[v->trk] = peak;
 }
 
+/* a Felucca track: its part rendered, then Bebux's filter (open by default), LFO, pan, level and sends */
+static float ft_ic1[NTRK], ft_ic2[NTRK];
+static void fe_track(int t, float *l, float *r, float *sd, float *sr, int n)
+{
+    const sound_t *s = &eng_snd[t];
+    float buf[CH], lfo = lfo_val[t] * p01(s->ldepth), panl, panr, gain, peak = 0.0f, g = 0.0f, k = 2.0f;
+    float a1 = 0.0f, a2 = 0.0f, a3 = 0.0f;
+    int i, filt = s->cutoff < 124 || s->res > 2, cut = s->ldest == 1 ? (int)(lfo * 40.0f) : 0;
+    if (s->mute) {
+        fe_kill(t);
+        return;
+    }
+    for (i = 0; i < n; i++)
+        buf[i] = 0.0f;
+    if (!fe_render(t, s->circ - CI_FE, s->fep, buf, n, s->a, s->d, s->s, s->r, cut) && !filt)
+        return;
+    if (filt) {
+        float fc = 20.0f * fm_exp2f(p01(s->cutoff) * 9.5f);
+        if (fc > 18000.0f)
+            fc = 18000.0f;
+        g = fm_tanf(3.14159265f * fc / SR);
+        k = 2.0f - 1.96f * p01(s->res);
+        a1 = 1.0f / (1.0f + g * (g + k));
+        a2 = g * a1;
+        a3 = g * a2;
+    }
+    {
+        float p = fm_clampf(p01(s->pan) + (s->ldest == 3 ? lfo * 0.5f : 0.0f), 0.0f, 1.0f);
+        panl = fm_sqrtf(1.0f - p);
+        panr = fm_sqrtf(p);
+    }
+    gain = p01(s->level) * 1.3f * (s->ldest == 2 ? 1.0f + lfo * 0.6f : 1.0f);
+    for (i = 0; i < n; i++) {
+        float x = buf[i];
+        if (filt) {
+            float v3 = x - ft_ic2[t], v1 = a1 * ft_ic1[t] + a2 * v3, v2 = ft_ic2[t] + a2 * ft_ic1[t] + a3 * v3;
+            ft_ic1[t] = 2.0f * v1 - ft_ic1[t];
+            ft_ic2[t] = 2.0f * v2 - ft_ic2[t];
+            x = s->ftype == 0 ? v2 : s->ftype == 2 ? v1 : x - k * v1 - v2;
+        }
+        if (s->drive > 2)
+            x = fm_tanhf(x * (1.0f + p01(s->drive) * 6.0f)) * 0.5f;
+        x *= gain;
+        if (fm_fabsf(x) > peak)
+            peak = fm_fabsf(x);
+        l[i] += x * panl;
+        r[i] += x * panr;
+        sd[i] += x * p01(s->sdly);
+        sr[i] += x * p01(s->srev);
+    }
+    ft_ic1[t] = fm_flush(ft_ic1[t]);
+    ft_ic2[t] = fm_flush(ft_ic2[t]);
+    if (peak > eng_peak[t])
+        eng_peak[t] = peak;
+}
+
 static void perf_begin(uint8_t p)
 {
     float spb = eng_spb;
@@ -533,6 +599,8 @@ void eng_render(float *l, float *r, int n)
             vo[i].gate = 0;
             vo[i].env = 0.0f;
         }
+        for (i = 0; i < NTRK; i++)
+            fe_kill(i);
     }
     while (q_tail != q_head) {           /* the queued notes */
         ev_t e = q[q_tail];
@@ -574,10 +642,13 @@ void eng_render(float *l, float *r, int n)
         for (i = 0; i < m; i++)
             sd[i] = sr[i] = 0.0f;
         for (i = 0; i < NVOICE; i++)
-            if (vo[i].st && vo[i].trk >= 0 && !eng_snd[vo[i].trk].mute)
+            if (vo[i].st && vo[i].trk >= 0 && !eng_snd[vo[i].trk].mute && eng_snd[vo[i].trk].circ < CI_FE)
                 voice_run(&vo[i], L, R, sd, sr, m);
             else if (vo[i].st && vo[i].trk >= 0)
                 vo[i].st = 0;
+        for (t = 0; t < NTRK; t++)
+            if (eng_snd[t].circ >= CI_FE)
+                fe_track(t, L, R, sd, sr, m);
         /* the metronome */
         for (i = 0; i < m && click_env > 0.0005f; i++) {
             click_ph += click_f / SR;

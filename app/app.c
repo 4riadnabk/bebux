@@ -3,8 +3,10 @@
  * of sixteen steps, an arrangement, a recorder, the sound engine (engine.c) and the screens of design/v2.
  * Part of the unity build (device/unity.c, host/plat_host.c), after the platform: gfx.c and announce.c are in scope.
  * Build: BEBUX_EN for the English firmware; otherwise Spanish. Sound and effect terms are English in both. */
+#pragma GCC diagnostic ignored "-Wmissing-field-initializers"   /* (the knob tables name only what they set) */
 #include "fastmath.h"
 #include "engine.h"
+#include "fe.h"
 
 #ifdef BEBUX_EN
 #define TR(es, en) en
@@ -15,7 +17,7 @@
 /* ================================================================== the song === */
 #define NSEC 4
 #define NSTEP 16
-#define SONG_MAGIC 0x42425831u           /* "BBX1" */
+#define SONG_MAGIC 0x42425832u           /* "BBX2" (BBX1 had no Felucca circuits) */
 #define NFAM 8
 
 typedef struct { uint8_t note, vel, flags, chance; } step_t;
@@ -48,15 +50,15 @@ _Static_assert(sizeof(song_t) <= PLAT_STORE_MAX, "the song must fit one store ob
 static uint8_t song_dirty;
 
 /* ------------------------------------------------------------- the circuits --- */
-static const char *const CIRC_NAME[NCIRC] = {"ANALOG", "FM", "DRUM", "PHYS", "VOICE", "LOFI", "NOISE", "PHASE"};
-static const char *const CIRC_DESC[NCIRC] = {TR("Sinte", "Synth"), TR("FM", "FM"), TR("Batería", "Drums"),
+static const char *const CIRC_NAME[NCIRC_OWN] = {"ANALOG", "FM", "DRUM", "PHYS", "VOICE", "LOFI", "NOISE", "PHASE"};
+static const char *const CIRC_DESC[NCIRC_OWN] = {TR("Sinte", "Synth"), TR("FM", "FM"), TR("Batería", "Drums"),
                                              TR("Cuerdas", "Strings"), TR("Voces", "Voices"), TR("Lo-fi", "Lo-fi"),
                                              TR("Ruido", "Noise"), TR("Fase", "Phase")};
-static const char *const CIRC_KNOB[NCIRC][4] = {
+static const char *const CIRC_KNOB[NCIRC_OWN][4] = {
     {"SHAPE", "DETUNE", "SUB", "NOISE"}, {"RATIO", "INDEX", "FDBK", "DECAY"}, {"TUNE", "DECAY", "TONE", "SNAP"},
     {"DECAY", "BRIGHT", "BODY", "PICK"}, {"VOWEL", "SHIFT", "BREATH", "VIBRATO"}, {"BITS", "RATE", "SHAPE", "WOW"},
     {"COLOR", "RESO", "TRACK", "GRIT"}, {"AMOUNT", "SHAPE", "ENV", "DETUNE"}};
-static const uint8_t CIRC_DEF[NCIRC][4] = {{20, 40, 30, 0}, {20, 50, 10, 60}, {64, 50, 50, 64}, {100, 80, 40, 20},
+static const uint8_t CIRC_DEF[NCIRC_OWN][4] = {{20, 40, 30, 0}, {20, 50, 10, 60}, {64, 50, 50, 64}, {100, 80, 40, 20},
                                            {30, 64, 15, 40}, {70, 30, 20, 30}, {50, 80, 0, 0}, {60, 20, 50, 20}};
 
 /* ------------------------------------------------------------- the pedals --- */
@@ -133,7 +135,34 @@ static void sound_circ_defaults(sound_t *s, int circ)
     int i;
     s->circ = (uint8_t)circ;
     for (i = 0; i < 4; i++)
-        s->cp[i] = CIRC_DEF[circ][i];
+        s->cp[i] = circ < CI_FE ? CIRC_DEF[circ][i] : 64;
+    if (circ >= CI_FE) {
+        uint8_t env[4], mono, dly, rev;
+        fe_preset(circ - CI_FE, 0, s->fep, env, &mono, &dly, &rev);
+    }
+}
+
+/* the Felucca presets, all engines in a row: Instrumento's third list */
+#define FE_MAXP 48
+static uint8_t fe_list_e[FE_MAXP], fe_list_p[FE_MAXP], fe_list_n;
+static void fe_list_make(void)
+{
+    int e, p;
+    fe_list_n = 0;
+    for (e = 0; e < FE_NENG; e++)
+        for (p = 0; p < fe_npresets(e) && fe_list_n < FE_MAXP; p++) {
+            fe_list_e[fe_list_n] = (uint8_t)e;
+            fe_list_p[fe_list_n] = (uint8_t)p;
+            fe_list_n++;
+        }
+}
+static int fe_list_index(int e, int p)
+{
+    int i;
+    for (i = 0; i < fe_list_n; i++)
+        if (fe_list_e[i] == e && fe_list_p[i] == p)
+            return i;
+    return 0;
 }
 static void sound_defaults(sound_t *s, int circ)
 {
@@ -145,6 +174,27 @@ static void sound_defaults(sound_t *s, int circ)
         s->s = 0;
         s->r = 40;
     }
+}
+
+static void sound_defaults(sound_t *s, int circ);
+/* a Felucca preset on track t: the engine, its eight values, its envelope, MONO and sends; Bebux's filter open */
+static void fe_apply(int t, int e, int p)
+{
+    sound_t *s = &eng_snd[t];
+    uint8_t env[4], mono, dly, rev;
+    sound_defaults(s, CI_FE + e);
+    fe_preset(e, p, s->fep, env, &mono, &dly, &rev);
+    s->a = env[0];
+    s->d = env[1];
+    s->s = env[2];
+    s->r = env[3];
+    s->mono = mono;
+    s->sdly = dly;
+    s->srev = rev;
+    s->cutoff = 127;
+    s->res = 0;
+    s->fpre = (uint8_t)p;
+    song.pedal[t] = 0;
 }
 
 static void pedal_apply(int t, int p, int keep_macros)
@@ -181,6 +231,15 @@ static void pedal_apply(int t, int p, int keep_macros)
         }
     song.pedal[t] = (uint8_t)(p + 1);
 }
+static const char *snd_name(int t)
+{
+    if (song.pedal[t])
+        return PEDALS[song.pedal[t] - 1].name;
+    if (eng_snd[t].circ >= CI_FE)
+        return fe_preset_name(eng_snd[t].circ - CI_FE, eng_snd[t].fpre);
+    return CIRC_NAME[eng_snd[t].circ % NCIRC_OWN];
+}
+
 static void pedal_macro(int t, int i)
 {
     const pedal_t *P;
@@ -217,7 +276,7 @@ static void song_defaults(void)
     pedal_apply(1, 4, 0);
     pedal_apply(2, 0, 0);
     pedal_apply(3, 2, 0);
-    pedal_apply(4, 1, 0);
+    fe_apply(4, 0, 1);                   /* P5: Felucca's ANALOG, SOFT PAD */
     eng_fx = (fx_t){48, 50, 60, 30, 70, 60, 50, 35};
     for (i = 0; i < NSTEP; i++) {         /* a first loop, so the tracks sound at once */
         uint8_t n = KICK[i] ? KICK[i] : SNARE[i] ? SNARE[i] : HAT[i];
@@ -270,6 +329,12 @@ static int song_valid(void)
         for (i = 0; i < SOUND_N; i++)
             b[i] = (uint8_t)clamp(b[i], 0, 127);
         song.snd[t].circ %= NCIRC;
+        if (song.snd[t].circ >= CI_FE) {
+            int e = song.snd[t].circ - CI_FE;
+            for (i = 0; i < 8; i++)
+                song.snd[t].fep[i] = (uint8_t)clamp(song.snd[t].fep[i], 0, fe_max(e, i) - fe_min(e, i));
+            song.snd[t].fpre = (uint8_t)clamp(song.snd[t].fpre, 0, fe_npresets(e) - 1);
+        }
         song.snd[t].oct = (uint8_t)clamp(song.snd[t].oct, 0, 4);
         song.snd[t].ftype %= 3u;
         song.snd[t].lshape &= 3u;
@@ -1046,7 +1111,7 @@ static const scr_t SCR[NS] = {
     {FAM_GRABAR, 0, TR("GRABAR", "RECORD"), TR("Grabar", "Record"), 0, {0}},
     {FAM_GRABAR, 0, TR("CAPAS", "LAYERS"), TR("Capas", "Layers"), 0, {0}},
     {FAM_GRABAR, 0, TR("AUTOMATIZACIÓN", "AUTOMATION"), TR("Automatización", "Automation"), 0, {0}},
-    {FAM_SONIDO, 1, TR("INSTRUMENTO", "INSTRUMENT"), TR("Instrumento", "Instrument"), 2, {TR("CIRCUITOS", "CIRCUITS"), TR("PEDALES", "PEDALS")}},
+    {FAM_SONIDO, 1, TR("INSTRUMENTO", "INSTRUMENT"), TR("Instrumento", "Instrument"), 3, {TR("CIRCUITOS", "CIRCUITS"), TR("PEDALES", "PEDALS"), "FELUCCA"}},
     {FAM_SONIDO, 0, TR("CIRCUITO", "CIRCUIT"), TR("Circuito", "Circuit"), 2, {"OSC", "TUNE"}},
     {FAM_SONIDO, 1, TR("PEDALES", "PEDALS"), TR("Pedales", "Pedals"), 0, {0}},
     {FAM_SONIDO, 0, TR("FILTRO", "FILTER"), TR("Filtro", "Filter"), 3, {"LP", "HP", "BP"}},
@@ -1115,8 +1180,8 @@ void app_say(const char *a, const char *b)
 
 /* ---- knobs ---- */
 enum { FV_PCT, FV_TIME, FV_HZ, FV_BIP, FV_LIST, FV_OCT, FV_RAW, FV_PAN, FV_NOTE, FV_ONOFF, FV_BPM, FV_RATIO, FV_FINE,
-       FV_PCT100 };
-typedef struct { const char *lab; uint8_t *p; uint8_t lo, hi, fmt; const char *const *names; } knob_t;
+       FV_PCT100, FV_FE };
+typedef struct { const char *lab; uint8_t *p; uint8_t lo, hi, fmt; const char *const *names; int8_t aux; } knob_t;
 static const char *const ONOFF[2] = {"OFF", "ON"};
 static const char *const LSHAPE[4] = {"Sine", "Tri", "Square", "Random"};
 static const char *const LDEST[4] = {"Pitch", "Cutoff", "Amp", "Pan"};
@@ -1144,6 +1209,14 @@ static void fmt_val(const knob_t *k, char *b)
     case FV_NOTE: if (v) note_text(v, b); else stxt(b, "--", 12); break;
     case FV_ONOFF: stxt(b, ONOFF[v & 1], 12); break;
     case FV_LIST: stxt(b, k->names[v], 12); break;
+    case FV_FE: {                        /* a Felucca value: its name, or the number in the engine's range */
+        int e = eng_snd[sq.trk].circ - CI_FE, x = fe_min(e, k->aux) + v;
+        const char *nm = fe_value_name(e, k->aux, x);
+        if (nm)
+            stxt(b, nm, 12);
+        else
+            itos(x, b);
+    } break;
     case FV_RATIO: { static const char *const R[10] = {"0.5", "1", "1.5", "2", "3", "4", "5", "6", "7", "8"}; stxt(b, R[v * 9 / 127], 12); } break;
     case FV_TIME: {
         float s = 0.001f * fm_exp2f((float)v / 127.0f * 13.0f);
@@ -1216,7 +1289,13 @@ static int screen_knobs(knob_t *k)
         k[2] = (knob_t){TR("PASO", "STEP"), &ui.cur, 0, 15, FV_RAW, 0};
         return 3;
     case S_CIRC:
-        if (pg == 0) {
+        if (s->circ >= CI_FE && pg < 2) {
+            int e = s->circ - CI_FE;
+            for (int i = 0; i < 4; i++) {
+                int kk = pg * 4 + i;
+                k[i] = (knob_t){fe_label(e, kk), &s->fep[kk], 0, (uint8_t)(fe_max(e, kk) - fe_min(e, kk)), FV_FE, 0, (int8_t)kk};
+            }
+        } else if (pg == 0) {
             for (int i = 0; i < 4; i++)
                 k[i] = (knob_t){CIRC_KNOB[s->circ][i], &s->cp[i], 0, 127, s->circ == CI_FM && i == 0 ? FV_RATIO : FV_PCT, 0};
         } else {
@@ -1350,13 +1429,28 @@ static void card_begin(uint16_t *bg)
     *bg = famc(SCR[ui.scr].fam);
     g_rrect(CARD_X, CARD_Y, CARD_W, CARD_H, 14.0f, *bg, 0.0f);
 }
+/* a screen's pages: Circuito has Felucca's own two (and TUNE) on a Felucca circuit */
+static int scr_pages(int s, const char **pg)
+{
+    int i;
+    if (s == S_CIRC && eng_snd[sq.trk].circ >= CI_FE) {
+        int e = eng_snd[sq.trk].circ - CI_FE;
+        pg[0] = fe_page_title(e, 0);
+        pg[1] = fe_page_title(e, 1);
+        pg[2] = "TUNE";
+        return 3;
+    }
+    for (i = 0; i < SCR[s].np; i++)
+        pg[i] = SCR[s].pages[i];
+    return SCR[s].np;
+}
 static void card_head(const char *title, uint16_t bg)
 {
+    const char *pg[3];
+    int np = scr_pages(ui.scr, pg);
     g_pill(CARD_X + PAD, CARD_Y + PAD, title, C_INK, NOFILL, &FONT_S);
-    if (SCR[ui.scr].np) {
-        int cur = ui.page[ui.scr];
-        g_toggle(CARD_X + CARD_W - PAD, CARD_Y + PAD, SCR[ui.scr].pages, SCR[ui.scr].np, cur, C_INK, bg);
-    }
+    if (np)
+        g_toggle(CARD_X + CARD_W - PAD, CARD_Y + PAD, pg, np, ui.page[ui.scr] < np ? ui.page[ui.scr] : 0, C_INK, bg);
 }
 static void card_knobs(uint16_t bg)
 {
@@ -1421,7 +1515,7 @@ static void draw_tema(void)
     }
     for (t = 0; t < NTRK; t++) {         /* the tracks: what each plays, and where the step is */
         int32_t y = CARD_Y + 82 + t * 15, i;
-        const char *nm = song.pedal[t] ? PEDALS[song.pedal[t] - 1].name : CIRC_NAME[eng_snd[t].circ];
+        const char *nm = snd_name(t);
         b[0] = 'P';
         b[1] = (char)('1' + t);
         b[2] = 0;
@@ -1761,6 +1855,16 @@ static void draw_circ(void)
 {
     const sound_t *s = &eng_snd[sq.trk];
     char sub[40];
+    if (s->circ >= CI_FE) {
+        if (ui.page[S_CIRC] > 2)
+            ui.page[S_CIRC] = 0;
+        stxt(sub, fe_preset_name(s->circ - CI_FE, s->fpre), 40);
+        scat(sub, " \xC2\xB7 Felucca", 40);
+        draw_knobpage(fe_eng_name(s->circ - CI_FE), sub);
+        return;
+    }
+    if (ui.page[S_CIRC] > 1)
+        ui.page[S_CIRC] = 0;
     stxt(sub, CIRC_DESC[s->circ], 40);
     if (song.pedal[sq.trk]) {
         scat(sub, TR(" · en ", " · in "), 40);
@@ -1799,6 +1903,7 @@ static void draw_guardar(void)
 /* ---- the dark screens ---- */
 static void it_circ(int i, char *l, char *v) { stxt(l, CIRC_DESC[i], 40); stxt(v, CIRC_NAME[i], 24); }
 static void it_pedal(int i, char *l, char *v) { stxt(l, PEDALS[i].name, 40); stxt(v, PEDALS[i].what, 24); }
+static void it_fe(int i, char *l, char *v) { stxt(l, fe_preset_name(fe_list_e[i], fe_list_p[i]), 40); stxt(v, fe_eng_name(fe_list_e[i]), 24); }
 static void draw_instr(void)
 {
     char b[24];
@@ -1807,15 +1912,15 @@ static void draw_instr(void)
     uint16_t bg = famc(FAM_SONIDO);
     g_rrect(CARD_X, CARD_Y, CARD_W, 56, 14.0f, bg, 0.0f);
     g_pill(CARD_X + PAD, CARD_Y + 8, TR("Instrumento", "Instrument"), C_INK, NOFILL, &FONT_S);
-    g_toggle(CARD_X + CARD_W - PAD, CARD_Y + 30, pg, 2, ped, C_INK, bg);
+    g_toggle(CARD_X + CARD_W - PAD, CARD_Y + 30, pg, 3, ped, C_INK, bg);
     stxt(b, "P", 24);
     {
         char n[3] = {(char)('1' + sq.trk), 0, 0};
         scat(b, n, 24);
     }
     txr(CARD_X + CARD_W - PAD, CARD_Y + 12, &FONT_XS, b, C_INK);
-    lists[S_INSTR].n = ped ? NPEDAL : NCIRC;
-    list_draw(&lists[S_INSTR], 88, ped ? it_pedal : it_circ, bg);
+    lists[S_INSTR].n = ped == 2 ? fe_list_n : ped ? NPEDAL : NCIRC_OWN;
+    list_draw(&lists[S_INSTR], 88, ped == 2 ? it_fe : ped ? it_pedal : it_circ, bg);
     g_hints(TR("SELECT ELIGE", "SELECT PICKS"), TR("OCT CAMBIA LISTA", "OCT SWITCHES LIST"));
 }
 static void draw_pedal(void)
@@ -1853,7 +1958,7 @@ static void it_track(int i, char *l, char *v)
     char n[3] = {'P', (char)('1' + i), 0};
     stxt(l, n, 40);
     scat(l, "  ", 40);
-    scat(l, song.pedal[i] ? PEDALS[song.pedal[i] - 1].name : CIRC_NAME[eng_snd[i].circ], 40);
+    scat(l, snd_name(i), 40);
     stxt(v, eng_snd[i].mute ? "MUTE" : "", 24);
 }
 static void draw_mezcla(void)
@@ -2104,8 +2209,14 @@ static void list_sync(int s)             /* a list opens on what the track has *
     int t = sq.trk;
     switch (s) {
     case S_INSTR:
+        if (eng_snd[t].circ >= CI_FE) {
+            ui.page[S_INSTR] = 2;
+            l->n = fe_list_n;
+            l->sel = fe_list_index(eng_snd[t].circ - CI_FE, eng_snd[t].fpre);
+            break;
+        }
         ui.page[S_INSTR] = song.pedal[t] ? 1 : 0;
-        l->n = song.pedal[t] ? NPEDAL : NCIRC;
+        l->n = song.pedal[t] ? NPEDAL : NCIRC_OWN;
         l->sel = song.pedal[t] ? song.pedal[t] - 1 : eng_snd[t].circ;
         break;
     case S_PEDAL:
@@ -2144,7 +2255,7 @@ static void track_say(void)
     char t[24] = "P";
     char n[2] = {(char)('1' + sq.trk), 0};
     scat(t, n, 24);
-    app_say(t, song.pedal[sq.trk] ? PEDALS[song.pedal[sq.trk] - 1].name : CIRC_NAME[eng_snd[sq.trk].circ]);
+    app_say(t, snd_name(sq.trk));
 }
 
 static void knob_turn(int i, int d)
@@ -2189,7 +2300,9 @@ static void list_turn(int d)
         return;
     list_set(l, l->sel + d);
     if (ui.scr == S_INSTR) {             /* the choice sounds at once */
-        if (ui.page[S_INSTR]) {
+        if (ui.page[S_INSTR] == 2) {
+            fe_apply(t, fe_list_e[l->sel], fe_list_p[l->sel]);
+        } else if (ui.page[S_INSTR]) {
             song.variant[t] = 0;
             pedal_apply(t, l->sel, 0);
         } else {
@@ -2271,7 +2384,14 @@ static void enc_input(void)
         track_say();
         ui_dirty_all();
     }
-    if ((e = plat_enc(EN_PRESET)) != 0) {   /* PRESETS: the track's pedal, in turn */
+    if ((e = plat_enc(EN_PRESET)) != 0 && eng_snd[sq.trk].circ >= CI_FE) {   /* PRESETS: a Felucca circuit's variants */
+        int t = sq.trk, fe = eng_snd[t].circ - CI_FE, n = fe_npresets(fe), p = (eng_snd[t].fpre + n + (e > 0 ? 1 : -1)) % n;
+        fe_apply(t, fe, p);
+        song_dirty = 1;
+        list_sync(ui.scr);
+        track_say();
+        ui_dirty_all();
+    } else if (e != 0) {                 /* PRESETS: the track's pedal, in turn */
         int t = sq.trk, p = song.pedal[t] ? song.pedal[t] - 1 : -1;
         p = (p + (e > 0 ? 1 : NPEDAL - 1) + (p < 0 && e < 0 ? 1 : 0)) % NPEDAL;
         song.variant[t] = 0;
@@ -2335,8 +2455,9 @@ static void oct_button(int d)            /* OCT- / OCT+: pages, lists, confirm; 
         return;
     }
     if (s == S_INSTR) {
-        ui.page[S_INSTR] = (uint8_t)(d > 0);
-        lists[S_INSTR].n = d > 0 ? NPEDAL : NCIRC;
+        int pg = clamp(ui.page[S_INSTR] + d, 0, 2);
+        ui.page[S_INSTR] = (uint8_t)pg;
+        lists[S_INSTR].n = pg == 2 ? fe_list_n : pg ? NPEDAL : NCIRC_OWN;
         lists[S_INSTR].sel = 0;
         lists[S_INSTR].shown = lists[S_INSTR].from = -2.0f;
         ui_dirty_all();
@@ -2379,7 +2500,8 @@ static void oct_button(int d)            /* OCT- / OCT+: pages, lists, confirm; 
         return;
     }
     if (SCR[s].np) {
-        int np = SCR[s].np, pg = clamp(ui.page[s] + d, 0, np - 1);
+        const char *pgs[3];
+        int np = scr_pages(s, pgs), pg = clamp(ui.page[s] + d, 0, np - 1);
         ui.page[s] = (uint8_t)pg;
         if (s == S_FILTRO)
             eng_snd[sq.trk].ftype = (uint8_t)pg;
@@ -2711,6 +2833,7 @@ void app_init(void)
 {
     int i;
     eng_init();
+    fe_list_make();
     song_load();
     eng_maxvol = song.maxvol;
     for (i = 0; i < NTRK; i++)

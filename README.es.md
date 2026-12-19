@@ -50,4 +50,5 @@ GPL-3.0-only (ver `LICENSE`), porque Bebux va a usar motores de sonido y el secu
 
 - [fm1-base](https://github.com/charlesvestal/fm1-base), de Charles Vestal.
 - [felucca-bsp](https://github.com/hugelton/felucca-bsp) y [Felucca](https://github.com/hugelton/Felucca), de Hügelton Instruments.
+- [Felucca-Engines](https://github.com/hugelton/Felucca-Engines) (MIT), de Leo Kuroshita / Hügelton Instruments: los circuitos ANALOG, LOFI, TRIO, WHEEL, NOISE y PHASE con sus presets, en el submódulo `app/fe`.
 - [h1](https://github.com/jakehandy/h1), de Jake Handy (MIT): referencia de estabilidad y de los Pedales.

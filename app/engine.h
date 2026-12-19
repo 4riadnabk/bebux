@@ -9,7 +9,9 @@
 #define SR 44100.0f
 
 /* the circuits (sound engines) */
-enum { CI_ANALOG, CI_FM, CI_DRUM, CI_PHYS, CI_VOICE, CI_LOFI, CI_NOISE, CI_PHASE, NCIRC };
+enum { CI_ANALOG, CI_FM, CI_DRUM, CI_PHYS, CI_VOICE, CI_LOFI, CI_NOISE, CI_PHASE, NCIRC_OWN };
+#define CI_FE NCIRC_OWN                  /* CI_FE + e: Felucca's engine e (fe.h), its presets the variants */
+#define NCIRC (CI_FE + 6)
 
 /* one track's sound: bytes only, so the UI can address it as p[i] and a saved song is checked byte by byte */
 typedef struct {
@@ -23,6 +25,7 @@ typedef struct {
     uint8_t mono, glide, spread, velsens;      /* voice */
     uint8_t level, pan, sdly, srev;      /* mix: pan 64 = centre */
     uint8_t mute;
+    uint8_t fep[8], fpre;                /* a Felucca circuit's eight values (value - min) and the preset it came from */
 } sound_t;
 #define SOUND_N ((int)sizeof(sound_t))
 

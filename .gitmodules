@@ -1,3 +1,6 @@
 [submodule "base"]
 	path = base
 	url = https://github.com/charlesvestal/fm1-base
+[submodule "app/fe"]
+	path = app/fe
+	url = https://github.com/hugelton/Felucca-Engines.git
