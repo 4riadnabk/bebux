@@ -1,16 +1,105 @@
-# The manual's screenshots (template/docs/img): tools/build.py template --host, then
-#   template/build/host/template_host template/tests/screens.txt template/docs/img
+# Bebux: a screenshot of every screen (the workflow runs this into build/screens)
 wait 900
-shot screen-ready.png
-key 7 down 90 50
-press FX
-turn K3 3
-wait 1400
-shot screen-playing.png
-release FX
-key 7 up
+shot 01-tema.png
+tap PLAY
+wait 700
+shot 02-tema-play.png
+tap SEQ
+wait 300
+shot 03-seccion.png
+press SEQ
+tapkey 4 100
+release SEQ
+wait 200
+shot 04-paso.png
 tap OCT+
-wait 30
-turn PRESET 1
-wait 30
-shot screen-settings.png
+wait 100
+shot 05-paso-azar.png
+tap REC
+wait 400
+shot 06-grabar.png
+tap SEL
+wait 200
+shot 07-escala.png
+tap ARP
+wait 200
+shot 08-arpegio.png
+tap ARP
+turn ALGO 1
+tap EDIT
+wait 200
+shot 09-circuito.png
+tap EDIT
+wait 200
+shot 10-filtro.png
+tap EDIT
+wait 200
+shot 11-voz.png
+tap ENV
+wait 200
+shot 12-envolventes.png
+tap LFO
+turn K2 20
+wait 200
+shot 13-lfo.png
+tap FX
+wait 200
+shot 14-efectos.png
+tap GLO
+wait 300
+shot 15-mezcla.png
+tap GLO
+wait 300
+shot 16-midi.png
+tap GLO
+wait 300
+shot 17-ajustes.png
+tap SAVE
+wait 200
+shot 18-guardar.png
+tap OCT+
+wait 200
+shot 19-guardado.png
+press HOME
+wait 600
+shot 20-atajos.png
+tapkey 1 100
+release HOME
+wait 300
+shot 21-arreglo.png
+press HOME
+tapkey 8 100
+release HOME
+wait 300
+shot 22-instrumento.png
+turn SELECT 2
+wait 400
+shot 23-instrumento-lista.png
+press HOME
+tapkey 10 100
+release HOME
+wait 300
+shot 24-pedales.png
+press HOME
+tapkey 13 100
+release HOME
+wait 300
+shot 25-performance.png
+press HOME
+tapkey 15 100
+release HOME
+wait 300
+shot 26-escenario.png
+press HOME
+tapkey 22 100
+release HOME
+wait 300
+shot 27-colores.png
+press HOME
+tapkey 3 100
+release HOME
+wait 300
+shot 28-capas.png
+tap HOME
+wait 300
+shot 29-tema-final.png
