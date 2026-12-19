@@ -139,7 +139,7 @@ static void note_on_now(int trk, int note, int vel)
     note += transpose;
     if (s->circ >= CI_FE) {              /* a Felucca circuit: its own voices */
         int v = 127 - (int)((float)s->velsens / 127.0f * (float)(127 - vel));
-        fe_note(trk, s->circ - CI_FE, note, v < 1 ? 1 : v, s->mono);
+        fe_note(trk, s->circ - CI_FE, s->fep, note, v < 1 ? 1 : v, s->mono);
         return;
     }
     if (s->mono) {                       /* one voice for the track */
@@ -175,7 +175,7 @@ static void note_off_now(int trk, int note)
     int i;
     note += transpose;
     if (eng_snd[trk].circ >= CI_FE) {
-        fe_note(trk, eng_snd[trk].circ - CI_FE, note, 0, 0);
+        fe_note(trk, eng_snd[trk].circ - CI_FE, eng_snd[trk].fep, note, 0, 0);
         return;
     }
     for (i = 0; i < NVOICE; i++)
@@ -202,7 +202,7 @@ static float rv_c[2][RV_NC][1356 + RV_SPREAD] POOL;
 static float rv_a[2][2][556 + RV_SPREAD] POOL;
 static int rv_ci[2][RV_NC], rv_ai[2][2];
 static float rv_st[2][RV_NC];
-#define RB_N 16384                       /* the performance ring, stereo */
+#define RB_N 12288                       /* the performance ring, stereo (0.28 s) */
 static int16_t rb[RB_N][2] POOL;
 static uint32_t rb_w;
 static float rb_r, rb_rate;

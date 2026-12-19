@@ -143,7 +143,7 @@ static void sound_circ_defaults(sound_t *s, int circ)
 }
 
 /* the Felucca presets, all engines in a row: Instrumento's third list */
-#define FE_MAXP 48
+#define FE_MAXP 80
 static uint8_t fe_list_e[FE_MAXP], fe_list_p[FE_MAXP], fe_list_n;
 static void fe_list_make(void)
 {
@@ -2515,6 +2515,8 @@ static void oct_button(int d)            /* OCT- / OCT+: pages, lists, confirm; 
 static int key_note(uint32_t k)
 {
     int n = 53 + (int)k + 12 * ui.oct + song.transp;
+    if (eng_snd[sq.trk].circ >= CI_FE && fe_is_drum(eng_snd[sq.trk].circ - CI_FE))   /* a Felucca kit: the GM map */
+        return clamp(fe_key_note(eng_snd[sq.trk].circ - CI_FE, (int)k + 12 * ui.oct), 0, 127);
     if (song.lock) {                     /* fixed to the scale: up to the next note in it */
         int i;
         for (i = 0; i < 12; i++) {
@@ -2867,6 +2869,7 @@ void app_frame(void)
     uint32_t now = plat_ms();
     int i;
     input();
+    fe_poll();
     ann_tick(now);
     if (ui.msg_until && now >= ui.msg_until) {
         ui.msg_until = 0;

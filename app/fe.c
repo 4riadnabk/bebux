@@ -1,33 +1,107 @@
 /* SPDX-License-Identifier: GPL-3.0-only
- * Bebux: the host of Felucca-Engines (app/fe, MIT): parts, voices, an ADSR, the parameters each block. Built as
- * its own unit (fm1.toml o2), as the engines ask: the host's definitions, the header, the tables, dsp.c, the
- * engines. */
+ * Bebux: the host of Felucca's engines. The six of Felucca-Engines (app/fe, MIT: ANALOG LOFI TRIO WHEEL NOISE PHASE)
+ * and four of Felucca itself (app/felucca, GPL-3.0: FM6 DRUM PHYS VOICE), by Leo Kuroshita, Hügelton Instruments.
+ * One part per Bebux track: its voices, an ADSR, the parameters each block, as Felucca's voice.c does. Built as its
+ * own unit (fm1.toml o2). The few things of Felucca's core the four reach for are defined here. */
 #include <stdint.h>
 #include "fe.h"
 #include "fastmath.h"
 
-#define NVOICE 6                         /* voices per part */
+/* (no C library in this unit on the device: its own copies) */
+static void *fe_memcpy(void *d, const void *s, unsigned long n)
+{
+    uint8_t *a = (uint8_t *)d;
+    const uint8_t *b = (const uint8_t *)s;
+    while (n--)
+        *a++ = *b++;
+    return d;
+}
+static void *fe_memset(void *d, int c, unsigned long n)
+{
+    uint8_t *a = (uint8_t *)d;
+    while (n--)
+        *a++ = (uint8_t)c;
+    return d;
+}
+static int fe_memcmp(const void *x, const void *y, unsigned long n)
+{
+    const uint8_t *a = (const uint8_t *)x, *b = (const uint8_t *)y;
+    for (; n; n--, a++, b++)
+        if (*a != *b)
+            return *a < *b ? -1 : 1;
+    return 0;
+}
+#define memcpy fe_memcpy
+#define memset fe_memset
+#define memcmp fe_memcmp
+
+#define NVOICE 8                         /* voices per part */
 #define NPART FE_NPART
-#include "fe_tables.h"
+#define NTRK NPART
+#include "felucca/felucca_tables.h"
 #include "fe/src/felucca_engine.h"
-enum { P_ATK, P_REL, P_FTYPE, P_E0, P_E1, P_E2, P_E3, P_E4, P_E5, P_E6, P_E7, P_COUNT };
+
+/* Felucca's parameters, as far as the engines read them */
+enum { P_ATK, P_REL, P_FTYPE, P_E0, P_E1, P_E2, P_E3, P_E4, P_E5, P_E6, P_E7, P_ROOT, P_VOICE,
+       P_LN0, P_LN1, P_LN2, P_LN3, P_LN4, P_LN5, P_LN6, P_LN7, P_COUNT };
+enum { V_POLY, V_MONO, V_LEGATO, V_UNISON };
+#define NLANE 8
+#define DRUM_KIT_E {0, 64, 70, 64, 64, 100, 0, 0}
+enum { ST_NOTE = 1 };
+#define SF_ACCENT 1u
+typedef struct { uint8_t time, n, note[4], hit, acc, flags; } step_t;   /* (DRUM's grid helpers: not used here) */
+static struct { int8_t octave; } song;
+#define RING_PUBLISH() __asm__ volatile("" ::: "memory")
 typedef struct track {
     int16_t p[P_COUNT];
     voice_t v[NVOICE];
+    uint8_t eng_req;
 } track_t;
 static track_t trk[NPART];
-/* (the device build has no C library for this unit: its own zero and copy) */
-static void zero(void *d, uint32_t n) { uint8_t *p = (uint8_t *)d; while (n--) *p++ = 0; }
+static uint32_t rng_s = 0x2545F491u;
+static uint32_t rng(void)
+{
+    rng_s ^= rng_s << 13;
+    rng_s ^= rng_s >> 17;
+    rng_s ^= rng_s << 5;
+    return rng_s;
+}
+
 #include "fe/src/dsp.c"
+
+/* the parts' engine memory: one region each, the state of the engine that claimed it last */
+#define ENG_MEM_PART 12888u
+static union {
+    uint64_t align;
+    uint8_t b[ENG_MEM_PART];
+} eng_mem[NPART] __attribute__((section(".pool")));
+static uint8_t eng_mem_owner[NPART];
+#define ENG_MEM(p) ((void *)eng_mem[p].b)
+#define ENG_MEM_FITS(name, size) _Static_assert((size) <= ENG_MEM_PART, name " state over ENG_MEM_PART")
+
 #include "fe/src/eng_analog.c"
 #include "fe/src/eng_phase.c"
 #include "fe/src/eng_lofi.c"
 #include "fe/src/eng_trio.c"
 #include "fe/src/eng_wheel.c"
 #include "fe/src/eng_noise.c"
+#include "felucca/eng_formant.c"
+#include "felucca/eng_phys.c"
+#include "felucca/eng_drum.c"
+#include "felucca/eng_fm6.c"
 
-static const engine_t *const FE[FE_NENG] = {&ENG_ANALOG, &ENG_LOFI, &ENG_TRIO, &ENG_WHEEL, &ENG_NOISE, &ENG_PHASE};
+static const engine_t *const FE[FE_NENG] = {&ENG_ANALOG, &ENG_LOFI, &ENG_TRIO, &ENG_WHEEL, &ENG_NOISE, &ENG_PHASE,
+                                            &ENG_FM6, &ENG_DRUM, &ENG_PHYS, &ENG_FORMANT};
+#define FE_FM6 6                         /* FM6's place in FE (eng_fm6.c knows it as Felucca's ENGI_FM6) */
 static int8_t part_eng[NPART] = {-1, -1, -1, -1, -1};
+static uint8_t fm6_ready;
+static void fe_start(void)               /* once: every part FM6's init voice, as Felucca at power-on */
+{
+    if (!fm6_ready) {
+        fm6_ready = 1;
+        fm6_init();
+    }
+}
 static uint32_t vage;
 
 static inline int ei(int e) { return e < 0 || e >= FE_NENG ? 0 : e; }
@@ -51,6 +125,12 @@ const char *fe_value_name(int e, int k, int v)
         return 0;
     return d->names[v - d->min];
 }
+int fe_is_drum(int e) { return FE[ei(e)]->oneshot; }
+int fe_key_note(int e, int k)            /* a key on this engine (DRUM: the GM map, the first C the kick); -1: as usual */
+{
+    const engine_t *E = FE[ei(e)];
+    return E->keys ? (int)E->keys(&trk[0], (uint32_t)k) : -1;
+}
 void fe_preset(int e, int p, uint8_t *fep, uint8_t *env4, uint8_t *mono, uint8_t *dly, uint8_t *rev)
 {
     const engine_t *E = FE[ei(e)];
@@ -60,12 +140,48 @@ void fe_preset(int e, int p, uint8_t *fep, uint8_t *env4, uint8_t *mono, uint8_t
         fep[k] = (uint8_t)clamp(P->e[k] - E->edit[k].min, 0, E->edit[k].max - E->edit[k].min);
     for (k = 0; k < 4; k++)
         env4[k] = (uint8_t)clamp(P->env[k], 0, 127);
-    *mono = P->mono;
+    *mono = E->oneshot ? 0 : P->mono;
     *dly = P->fx[2] ? (uint8_t)clamp(P->fx[2] - 1, 0, 127) : 0;
     *rev = P->fx[3] ? (uint8_t)clamp(P->fx[3] - 1, 0, 127) : 20;
 }
 
+/* main loop: FM6's patch follows its SLOT */
+void fe_poll(void)
+{
+    fe_start();
+    fm6_poll();
+}
+
 /* ------------------------------------------------------------------ voices --- */
+static void part_params(int part, int e, const uint8_t *fep)
+{
+    track_t *t = &trk[part];
+    const engine_t *E = FE[e];
+    int k;
+    for (k = 0; k < 8; k++)
+        t->p[P_E0 + k] = (int16_t)clamp(E->edit[k].min + fep[k], E->edit[k].min, E->edit[k].max);
+    t->p[P_ROOT] = 0;
+    t->p[P_VOICE] = V_POLY;
+    for (k = 0; k < 8; k++)
+        t->p[P_LN0 + k] = 127;
+    t->eng_req = (uint8_t)(e == FE_FM6 ? ENGI_FM6 : e + 100);   /* (only FM6 reads it) */
+}
+
+static void part_switch(int part, int e)
+{
+    const engine_t *E = FE[e];
+    if (part_eng[part] == e)
+        return;
+    memset(trk[part].v, 0, sizeof trk[part].v);
+    if (E->mem && eng_mem_owner[part] != e + 1) {   /* a new owner starts from zeros, as at power-on */
+        memset(eng_mem[part].b, 0, ENG_MEM_PART);
+        eng_mem_owner[part] = (uint8_t)(e + 1);
+    }
+    if (e == FE_FM6)
+        fm6_slot[part] = 0xFFu;          /* (the patch loads again at the next poll) */
+    part_eng[part] = (int8_t)e;
+}
+
 static void voice_on(track_t *t, const engine_t *E, voice_t *v, int note, int vel)
 {
     int sounding = v->active && v->stage != 0, k;
@@ -84,7 +200,7 @@ static void voice_on(track_t *t, const engine_t *E, voice_t *v, int note, int ve
     if (!sounding)
         v->env = v->env_out = 0;
     E->note_on(t, v);
-    if (sounding) {                      /* a retrigger keeps the phases and the engine's kept state */
+    if (sounding && !E->oneshot) {       /* a retrigger keeps the phases and the engine's kept state */
         v->ph[0] = ph0;
         v->ph[1] = ph1;
         v->ph[2] = ph2;
@@ -94,55 +210,49 @@ static void voice_on(track_t *t, const engine_t *E, voice_t *v, int note, int ve
     }
 }
 
-static void part_switch(int part, int e)
-{
-    if (part_eng[part] == e)
-        return;
-    zero(trk[part].v, sizeof trk[part].v);
-    if (FE[e] == &ENG_WHEEL || part_eng[part] >= 0) {
-        zero(drw_t, sizeof drw_t);
-        zero(drw_v, sizeof drw_v);
-    }
-    part_eng[part] = (int8_t)e;
-}
-
-void fe_note(int part, int e, int note, int vel, int mono)
+void fe_note(int part, int e, const uint8_t *fep, int note, int vel, int mono)
 {
     track_t *t;
     const engine_t *E;
-    int i, best = -1;
+    int i, best = -1, cap;
     uint32_t oldest = 0xFFFFFFFFu;
     if (part < 0 || part >= NPART)
         return;
     e = ei(e);
     part_switch(part, e);
+    part_params(part, e, fep);
     t = &trk[part];
     E = FE[e];
+    cap = E->poly ? E->poly : NVOICE;
+    if (cap > NVOICE)
+        cap = NVOICE;
     if (!vel) {
-        for (i = 0; i < NVOICE; i++)
+        if (E->oneshot)
+            return;                      /* hits end by themselves */
+        for (i = 0; i < cap; i++)
             if (t->v[i].active && t->v[i].gate && t->v[i].note == note) {
                 t->v[i].gate = 0;
                 t->v[i].stage = 3;
             }
         return;
     }
-    if (mono) {
+    if (mono && !E->oneshot) {
         voice_on(t, E, &t->v[0], note, vel);
         return;
     }
-    for (i = 0; i < NVOICE; i++)
+    for (i = 0; i < cap; i++)
         if (!t->v[i].active) {
             best = i;
             break;
         }
     if (best < 0)
-        for (i = 0; i < NVOICE; i++)
+        for (i = 0; i < cap; i++)
             if (!t->v[i].gate && t->v[i].age < oldest) {
                 oldest = t->v[i].age;
                 best = i;
             }
     if (best < 0)
-        for (i = 0, oldest = 0xFFFFFFFFu; i < NVOICE; i++)
+        for (i = 0, oldest = 0xFFFFFFFFu; i < cap; i++)
             if (t->v[i].age < oldest) {
                 oldest = t->v[i].age;
                 best = i;
@@ -155,7 +265,7 @@ void fe_note(int part, int e, int note, int vel, int mono)
 void fe_kill(int part)
 {
     if (part >= 0 && part < NPART)
-        zero(trk[part].v, sizeof trk[part].v);
+        memset(trk[part].v, 0, sizeof trk[part].v);
 }
 
 /* Bebux's envelope knobs: 1 ms .. 8 s, as engine.c */
@@ -196,28 +306,25 @@ static int32_t env_tick(voice_t *v, int n, int a, int d, int s, int r)
         break;
     }
     v->env = (int32_t)(e * 16777216.0f);
-    return (int32_t)(e * 32767.0f) * (32 + v->vel) / 159;   /* Q15, a little velocity */
+    return (int32_t)(e * 32767.0f);
 }
 
-int fe_render(int part, int e, const uint8_t *fep, float *out, int n, int a, int d, int s, int r, int cut)
+/* one whole control block of the part (FM6 renders whole blocks only) */
+static int block_render(int part, int e, const uint8_t *fep, int32_t *buf, int a, int d, int s, int r, int cut)
 {
     track_t *t;
     const engine_t *E;
-    int32_t buf[CTL];
+    const int n = CTL;
     int i, k, any = 0;
-    if (part < 0 || part >= NPART || n <= 0)
-        return 0;
-    if (n > CTL)
-        n = CTL;
-    e = ei(e);
     part_switch(part, e);
+    part_params(part, e, fep);
     t = &trk[part];
     E = FE[e];
-    for (k = 0; k < 8; k++)
-        t->p[P_E0 + k] = (int16_t)clamp(E->edit[k].min + fep[k], E->edit[k].min, E->edit[k].max);
     t->p[P_ATK] = (int16_t)a;
     t->p[P_REL] = (int16_t)r;
     t->p[P_FTYPE] = 0;
+    if (e != FE_FM6)
+        fm6_eff_drop(t);
     if (E->block)
         E->block(t);
     for (i = 0; i < n; i++)
@@ -225,30 +332,71 @@ int fe_render(int part, int e, const uint8_t *fep, float *out, int n, int a, int
     for (k = 0; k < NVOICE; k++) {
         voice_t *v = &t->v[k];
         vmod_t m;
-        int32_t amp;
-        uint32_t base;
+        int32_t env;
         if (!v->active)
             continue;
-        amp = env_tick(v, n, a, d, s, r);
+        if (E->oneshot) {
+            env = 32767;                 /* a hit: its length is the engine's (amp ends it) */
+        } else {
+            env = env_tick(v, n, a, d, s, r);
+            if (E->ownenv && v->active) {   /* the engine's envelopes (FM6) end the voice */
+                if (E->done(t, v)) {
+                    v->active = v->gate = 0;
+                    v->stage = 0;
+                    v->env = v->env_out = 0;
+                    continue;
+                }
+                v->env = 1 << 24;
+                env = 32767;
+            }
+        }
         if (E->amp)
-            amp = E->amp(t, v, amp);
+            env = E->amp(t, v, env);
         if (!v->active)
             continue;
-        base = pitch_inc((uint32_t)clamp(v->pitch16, 0, 2047));
-        zero(&m, sizeof m);
-        m.pitch16 = v->pitch16;
-        m.inc = base;
+        memset(&m, 0, sizeof m);
+        m.envq15 = E->ownenv ? 0 : env;
+        m.amp1 = E->ownenv ? env : mulq15(env, v->vel * 258);
         m.amp0 = v->env_out;
-        m.amp1 = amp;
-        m.envq15 = amp;
+        v->env_out = m.amp1;
+        m.pitch16 = clamp(v->pitch16, 0, 2047);
+        m.inc = pitch_inc((uint32_t)m.pitch16);
         m.cutoff = cut * 256;
         m.shape = 64 << 8;
-        v->env_out = amp;
         E->render(t, v, buf, (uint32_t)n, &m);
         any = 1;
     }
-    if (any)
-        for (i = 0; i < n; i++)
-            out[i] += (float)buf[i] * (1.0f / 32768.0f) * 0.55f;
+    return any;
+}
+
+/* Bebux asks for any length up to 32: whole blocks are rendered and handed out (at most one block late) */
+static int32_t cache[NPART][CTL];
+static uint8_t cache_pos[NPART] = {CTL, CTL, CTL, CTL, CTL}, cache_any[NPART];
+int fe_render(int part, int e, const uint8_t *fep, float *out, int n, int a, int d, int s, int r, int cut)
+{
+    int any = 0;
+    if (part < 0 || part >= NPART || n <= 0)
+        return 0;
+    fe_start();
+    e = ei(e);
+    while (n > 0) {
+        int m, i;
+        if (cache_pos[part] >= CTL) {
+            cache_any[part] = (uint8_t)block_render(part, e, fep, cache[part], a, d, s, r, cut);
+            cache_pos[part] = 0;
+        }
+        m = CTL - cache_pos[part];
+        if (m > n)
+            m = n;
+        if (cache_any[part]) {
+            const int32_t *c = &cache[part][cache_pos[part]];
+            for (i = 0; i < m; i++)
+                out[i] += (float)c[i] * (1.0f / 32768.0f) * 0.55f;
+            any = 1;
+        }
+        cache_pos[part] = (uint8_t)(cache_pos[part] + m);
+        out += m;
+        n -= m;
+    }
     return any;
 }

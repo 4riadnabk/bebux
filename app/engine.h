@@ -11,7 +11,7 @@
 /* the circuits (sound engines) */
 enum { CI_ANALOG, CI_FM, CI_DRUM, CI_PHYS, CI_VOICE, CI_LOFI, CI_NOISE, CI_PHASE, NCIRC_OWN };
 #define CI_FE NCIRC_OWN                  /* CI_FE + e: Felucca's engine e (fe.h), its presets the variants */
-#define NCIRC (CI_FE + 6)
+#define NCIRC (CI_FE + 10)               /* (fe.h FE_NENG) */
 
 /* one track's sound: bytes only, so the UI can address it as p[i] and a saved song is checked byte by byte */
 typedef struct {
