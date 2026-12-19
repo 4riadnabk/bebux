@@ -1,0 +1,58 @@
+# Bebux in the browser: builds the emulator (fm1-base's tools/build.py --web, Emscripten) on every push,
+# and on main publishes it with GitHub Pages at https://4riadnabk.github.io/bebux/
+# Pages has to be switched on once: Settings → Pages → Source: GitHub Actions.
+name: emulator
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Emulator
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Python packages (fm1-base's uv.lock, hash-checked)
+        run: uv sync --frozen --project base
+
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 3.1.74
+          actions-cache-folder: emsdk-cache
+
+      - name: Emulator (WebAssembly)
+        run: base/.venv/bin/python base/tools/build.py app --web
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app/build/emu
+
+  deploy:
+    name: Publish on GitHub Pages
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
