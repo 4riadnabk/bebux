@@ -7,7 +7,7 @@
   "tagline": "a groovebox firmware for sketching whole songs on the FM-1",
   "description": "Bebux: five tracks, sections, an arrangement and a recorder, to sketch whole songs on the FM-1 away from the computer.",
   "tags": ["synth", "utility"],
-  "source": "https://github.com/OWNER/bebux",
+  "source": "https://github.com/4riadnabk/bebux",
   "hardware": {
     "models": ["FM-1"],
     "flash": ["856014", "B36014"],

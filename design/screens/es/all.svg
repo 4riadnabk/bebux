@@ -1,0 +1,1327 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1360" viewBox="0 0 1640 1360">
+<g id="01-tema" transform="translate(0 0)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">TEMA</text>
+  <rect x="196.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="202" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P1</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#D6E3CE"/>
+  <rect x="18.75" y="36.75" width="51.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Tema</text>
+  <rect x="132.75" y="36.75" width="88.50" height="20.50" rx="10.25" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <rect x="136.00" y="39.00" width="21.00" height="16.00" rx="8.00" fill="#000000"/>
+  <text x="143" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#D6E3CE" xml:space="preserve">A</text>
+  <text x="164" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">B</text>
+  <text x="184" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">C</text>
+  <text x="204" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">D</text>
+  <text x="18" y="89" font-family="Barlow Semi Condensed" font-weight="700" font-size="31" fill="#000000" xml:space="preserve">110</text>
+  <text x="72" y="90" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">BPM</text>
+  <text x="196" y="90" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">LOOP</text>
+  <text x="18" y="114" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">P1</text>
+  <text x="38" y="114" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">BONK</text>
+  <circle cx="108.00" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="115.80" cy="108.00" r="1.00" fill="#737D73"/>
+  <circle cx="123.60" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="131.40" cy="108.00" r="1.00" fill="#737D73"/>
+  <circle cx="139.20" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="147.00" cy="108.00" r="1.00" fill="#737D73"/>
+  <circle cx="154.80" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="162.60" cy="108.00" r="1.00" fill="#737D73"/>
+  <circle cx="170.40" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="178.20" cy="108.00" r="1.00" fill="#737D73"/>
+  <circle cx="186.00" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="193.80" cy="108.00" r="1.00" fill="#737D73"/>
+  <circle cx="201.60" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="209.40" cy="108.00" r="1.00" fill="#737D73"/>
+  <circle cx="217.20" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="225.00" cy="108.00" r="2.60" fill="#000000"/>
+  <text x="18" y="128" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#525D52" xml:space="preserve">P2</text>
+  <text x="38" y="128" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">LAVA</text>
+  <circle cx="108.00" cy="122.00" r="2.60" fill="#000000"/>
+  <circle cx="115.80" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="123.60" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="131.40" cy="122.00" r="2.60" fill="#000000"/>
+  <circle cx="139.20" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="147.00" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="154.80" cy="122.00" r="2.60" fill="#000000"/>
+  <circle cx="162.60" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="170.40" cy="122.00" r="2.60" fill="#000000"/>
+  <circle cx="178.20" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="186.00" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="193.80" cy="122.00" r="2.60" fill="#000000"/>
+  <circle cx="201.60" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="209.40" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="217.20" cy="122.00" r="2.60" fill="#000000"/>
+  <circle cx="225.00" cy="122.00" r="1.00" fill="#737D73"/>
+  <text x="18" y="142" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#525D52" xml:space="preserve">P3</text>
+  <text x="38" y="142" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">COZY</text>
+  <circle cx="108.00" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="115.80" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="123.60" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="131.40" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="139.20" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="147.00" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="154.80" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="162.60" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="170.40" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="178.20" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="186.00" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="193.80" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="201.60" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="209.40" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="217.20" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="225.00" cy="136.00" r="1.00" fill="#737D73"/>
+  <text x="18" y="156" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#525D52" xml:space="preserve">P4</text>
+  <text x="38" y="156" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">KOI</text>
+  <circle cx="108.00" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="115.80" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="123.60" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="131.40" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="139.20" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="147.00" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="154.80" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="162.60" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="170.40" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="178.20" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="186.00" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="193.80" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="201.60" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="209.40" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="217.20" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="225.00" cy="150.00" r="1.00" fill="#737D73"/>
+  <text x="18" y="170" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#525D52" xml:space="preserve">P5</text>
+  <text x="38" y="170" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">SOFT PAD</text>
+  <circle cx="108.00" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="115.80" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="123.60" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="131.40" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="139.20" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="147.00" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="154.80" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="162.60" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="170.40" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="178.20" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="186.00" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="193.80" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="201.60" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="209.40" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="217.20" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="225.00" cy="164.00" r="1.00" fill="#737D73"/>
+  <text x="18" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#000000" xml:space="preserve">BPM</text>
+  <text x="18" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">110</text>
+  <rect x="18" y="216" width="44" height="2" fill="#94A294"/>
+  <rect x="18" y="216" width="15" height="2" fill="#000000"/>
+  <text x="69" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#3A453A" xml:space="preserve">SWING</text>
+  <text x="69" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">0%</text>
+  <rect x="69" y="216" width="44" height="2" fill="#94A294"/>
+  <text x="120" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#3A453A" xml:space="preserve">METRÓN.</text>
+  <text x="120" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">OFF</text>
+  <rect x="120" y="216" width="44" height="2" fill="#94A294"/>
+  <text x="171" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#3A453A" xml:space="preserve">LARGO</text>
+  <text x="171" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">16</text>
+  <rect x="171" y="216" width="44" height="2" fill="#94A294"/>
+  <rect x="171" y="216" width="44" height="2" fill="#000000"/>
+</g>
+<g id="02-tema-play" transform="translate(280 0)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">TEMA</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FFFFFF"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P1</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#D6E3CE"/>
+  <rect x="18.75" y="36.75" width="51.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Tema</text>
+  <rect x="132.75" y="36.75" width="88.50" height="20.50" rx="10.25" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <rect x="136.00" y="39.00" width="21.00" height="16.00" rx="8.00" fill="#000000"/>
+  <text x="143" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#D6E3CE" xml:space="preserve">A</text>
+  <text x="164" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">B</text>
+  <text x="184" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">C</text>
+  <text x="204" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">D</text>
+  <text x="18" y="89" font-family="Barlow Semi Condensed" font-weight="700" font-size="31" fill="#000000" xml:space="preserve">110</text>
+  <text x="72" y="90" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">BPM</text>
+  <text x="196" y="90" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">LOOP</text>
+  <text x="18" y="114" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">P1</text>
+  <text x="38" y="114" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">BONK</text>
+  <circle cx="108.00" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="115.80" cy="108.00" r="1.00" fill="#737D73"/>
+  <circle cx="123.60" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="131.40" cy="108.00" r="1.00" fill="#737D73"/>
+  <circle cx="139.20" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="147.00" cy="108.00" r="1.00" fill="#737D73"/>
+  <circle cx="154.80" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="162.60" cy="108.00" r="1.00" fill="#737D73"/>
+  <circle cx="170.40" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="178.20" cy="108.00" r="1.00" fill="#737D73"/>
+  <circle cx="186.00" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="193.80" cy="108.00" r="1.00" fill="#737D73"/>
+  <circle cx="201.60" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="209.40" cy="108.00" r="1.00" fill="#737D73"/>
+  <circle cx="217.20" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="225.00" cy="108.00" r="2.60" fill="#000000"/>
+  <text x="18" y="128" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#525D52" xml:space="preserve">P2</text>
+  <text x="38" y="128" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">LAVA</text>
+  <circle cx="108.00" cy="122.00" r="2.60" fill="#000000"/>
+  <circle cx="115.80" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="123.60" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="131.40" cy="122.00" r="2.60" fill="#000000"/>
+  <circle cx="139.20" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="147.00" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="154.80" cy="122.00" r="2.60" fill="#000000"/>
+  <circle cx="162.60" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="170.40" cy="122.00" r="2.60" fill="#000000"/>
+  <circle cx="178.20" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="186.00" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="193.80" cy="122.00" r="2.60" fill="#000000"/>
+  <circle cx="201.60" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="209.40" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="217.20" cy="122.00" r="2.60" fill="#000000"/>
+  <circle cx="225.00" cy="122.00" r="1.00" fill="#737D73"/>
+  <text x="18" y="142" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#525D52" xml:space="preserve">P3</text>
+  <text x="38" y="142" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">COZY</text>
+  <circle cx="108.00" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="115.80" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="123.60" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="131.40" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="139.20" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="147.00" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="154.80" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="162.60" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="170.40" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="178.20" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="186.00" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="193.80" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="201.60" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="209.40" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="217.20" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="225.00" cy="136.00" r="1.00" fill="#737D73"/>
+  <text x="18" y="156" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#525D52" xml:space="preserve">P4</text>
+  <text x="38" y="156" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">KOI</text>
+  <circle cx="108.00" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="115.80" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="123.60" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="131.40" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="139.20" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="147.00" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="154.80" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="162.60" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="170.40" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="178.20" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="186.00" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="193.80" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="201.60" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="209.40" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="217.20" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="225.00" cy="150.00" r="1.00" fill="#737D73"/>
+  <text x="18" y="170" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#525D52" xml:space="preserve">P5</text>
+  <text x="38" y="170" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">SOFT PAD</text>
+  <circle cx="108.00" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="115.80" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="123.60" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="131.40" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="139.20" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="147.00" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="154.80" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="162.60" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="170.40" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="178.20" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="186.00" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="193.80" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="201.60" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="209.40" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="217.20" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="225.00" cy="164.00" r="1.00" fill="#737D73"/>
+  <rect x="144.10" y="100.60" width="5.80" height="69.80" rx="2.90" fill="none" stroke="#000000" stroke-width="1.20"/>
+  <text x="18" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#000000" xml:space="preserve">BPM</text>
+  <text x="18" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">110</text>
+  <rect x="18" y="216" width="44" height="2" fill="#94A294"/>
+  <rect x="18" y="216" width="15" height="2" fill="#000000"/>
+  <text x="69" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#3A453A" xml:space="preserve">SWING</text>
+  <text x="69" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">0%</text>
+  <rect x="69" y="216" width="44" height="2" fill="#94A294"/>
+  <text x="120" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#3A453A" xml:space="preserve">METRÓN.</text>
+  <text x="120" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">OFF</text>
+  <rect x="120" y="216" width="44" height="2" fill="#94A294"/>
+  <text x="171" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#3A453A" xml:space="preserve">LARGO</text>
+  <text x="171" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">16</text>
+  <rect x="171" y="216" width="44" height="2" fill="#94A294"/>
+  <rect x="171" y="216" width="44" height="2" fill="#000000"/>
+</g>
+<g id="03-seccion" transform="translate(560 0)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">SECCIÓN</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FFFFFF"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P1</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#A59219"/>
+  <rect x="18.75" y="36.75" width="65.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Sección</text>
+  <rect x="132.75" y="36.75" width="88.50" height="20.50" rx="10.25" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <rect x="136.00" y="39.00" width="21.00" height="16.00" rx="8.00" fill="#000000"/>
+  <text x="143" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#A59219" xml:space="preserve">A</text>
+  <text x="164" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">B</text>
+  <text x="184" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">C</text>
+  <text x="204" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">D</text>
+  <circle cx="30.00" cy="84.00" r="9.00" fill="#000000"/>
+  <rect x="18.25" y="72.25" width="23.50" height="23.50" rx="11.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <rect x="47.75" y="75.75" width="16.50" height="16.50" rx="8.25" fill="none" stroke="#524D08" stroke-width="1.50"/>
+  <circle cx="82.00" cy="84.00" r="9.00" fill="#000000"/>
+  <rect x="99.75" y="75.75" width="16.50" height="16.50" rx="8.25" fill="none" stroke="#524D08" stroke-width="1.50"/>
+  <circle cx="134.00" cy="84.00" r="9.00" fill="#000000"/>
+  <rect x="151.75" y="75.75" width="16.50" height="16.50" rx="8.25" fill="none" stroke="#524D08" stroke-width="1.50"/>
+  <circle cx="186.00" cy="84.00" r="9.00" fill="#000000"/>
+  <rect x="203.75" y="75.75" width="16.50" height="16.50" rx="8.25" fill="none" stroke="#524D08" stroke-width="1.50"/>
+  <circle cx="30.00" cy="124.00" r="9.00" fill="#000000"/>
+  <circle cx="30.00" cy="124.00" r="3.50" fill="#A59219"/>
+  <rect x="47.75" y="115.75" width="16.50" height="16.50" rx="8.25" fill="none" stroke="#524D08" stroke-width="1.50"/>
+  <circle cx="82.00" cy="124.00" r="9.00" fill="#000000"/>
+  <rect x="99.75" y="115.75" width="16.50" height="16.50" rx="8.25" fill="none" stroke="#524D08" stroke-width="1.50"/>
+  <circle cx="134.00" cy="124.00" r="9.00" fill="#000000"/>
+  <rect x="151.75" y="115.75" width="16.50" height="16.50" rx="8.25" fill="none" stroke="#524D08" stroke-width="1.50"/>
+  <circle cx="186.00" cy="124.00" r="9.00" fill="#000000"/>
+  <circle cx="212.00" cy="124.00" r="9.00" fill="#000000"/>
+  <text x="18" y="164" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">PASO 1</text>
+  <text x="210" y="164" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">C4</text>
+  <text x="18" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#000000" xml:space="preserve">PASO</text>
+  <text x="18" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">1</text>
+  <rect x="18" y="216" width="44" height="2" fill="#736910"/>
+  <text x="69" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D00" xml:space="preserve">NOTE</text>
+  <text x="69" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">C4</text>
+  <rect x="69" y="216" width="44" height="2" fill="#736910"/>
+  <rect x="69" y="216" width="20" height="2" fill="#000000"/>
+  <text x="120" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D00" xml:space="preserve">VELOCITY</text>
+  <text x="120" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">100</text>
+  <rect x="120" y="216" width="44" height="2" fill="#736910"/>
+  <rect x="120" y="216" width="34" height="2" fill="#000000"/>
+  <text x="171" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D00" xml:space="preserve">LARGO</text>
+  <text x="171" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">16</text>
+  <rect x="171" y="216" width="44" height="2" fill="#736910"/>
+  <rect x="171" y="216" width="44" height="2" fill="#000000"/>
+</g>
+<g id="04-paso" transform="translate(840 0)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">PASO</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FFFFFF"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P1</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#A59219"/>
+  <rect x="18.75" y="36.75" width="57.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Paso 3</text>
+  <rect x="92.75" y="36.75" width="128.50" height="20.50" rx="10.25" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <rect x="96.00" y="39.00" width="41.00" height="16.00" rx="8.00" fill="#000000"/>
+  <text x="103" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#A59219" xml:space="preserve">NOTA</text>
+  <text x="144" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">AZAR</text>
+  <text x="184" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">COND</text>
+  <circle cx="24.00" cy="72.00" r="3.50" fill="#000000"/>
+  <rect x="34.00" y="69.00" width="6.00" height="6.00" rx="3.00" fill="none" stroke="#5A5108" stroke-width="1.00"/>
+  <rect x="45.30" y="67.30" width="9.40" height="9.40" rx="4.70" fill="none" stroke="#000000" stroke-width="1.60"/>
+  <rect x="60.00" y="69.00" width="6.00" height="6.00" rx="3.00" fill="none" stroke="#5A5108" stroke-width="1.00"/>
+  <circle cx="76.00" cy="72.00" r="3.50" fill="#000000"/>
+  <rect x="86.00" y="69.00" width="6.00" height="6.00" rx="3.00" fill="none" stroke="#5A5108" stroke-width="1.00"/>
+  <circle cx="102.00" cy="72.00" r="3.50" fill="#000000"/>
+  <rect x="112.00" y="69.00" width="6.00" height="6.00" rx="3.00" fill="none" stroke="#5A5108" stroke-width="1.00"/>
+  <circle cx="128.00" cy="72.00" r="3.50" fill="#000000"/>
+  <rect x="138.00" y="69.00" width="6.00" height="6.00" rx="3.00" fill="none" stroke="#5A5108" stroke-width="1.00"/>
+  <circle cx="154.00" cy="72.00" r="3.50" fill="#000000"/>
+  <rect x="164.00" y="69.00" width="6.00" height="6.00" rx="3.00" fill="none" stroke="#5A5108" stroke-width="1.00"/>
+  <circle cx="180.00" cy="72.00" r="3.50" fill="#000000"/>
+  <rect x="190.00" y="69.00" width="6.00" height="6.00" rx="3.00" fill="none" stroke="#5A5108" stroke-width="1.00"/>
+  <circle cx="206.00" cy="72.00" r="3.50" fill="#000000"/>
+  <circle cx="219.00" cy="72.00" r="3.50" fill="#000000"/>
+  <text x="18" y="115" font-family="Barlow Semi Condensed" font-weight="700" font-size="31" fill="#000000" xml:space="preserve">D4</text>
+  <text x="18" y="138" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">Siempre</text>
+  <rect x="164.75" y="88.75" width="56.50" height="20.50" rx="10.25" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="174" y="104" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">ACCENT</text>
+  <rect x="174.75" y="110.75" width="46.50" height="20.50" rx="10.25" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="184" y="126" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">SLIDE</text>
+  <rect x="187.75" y="132.75" width="33.50" height="20.50" rx="10.25" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="197" y="148" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">TIE</text>
+  <text x="18" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#000000" xml:space="preserve">NOTE</text>
+  <text x="18" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">D4</text>
+  <rect x="18" y="216" width="44" height="2" fill="#736910"/>
+  <rect x="18" y="216" width="21" height="2" fill="#000000"/>
+  <text x="69" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D00" xml:space="preserve">VELOCITY</text>
+  <text x="69" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">100</text>
+  <rect x="69" y="216" width="44" height="2" fill="#736910"/>
+  <rect x="69" y="216" width="34" height="2" fill="#000000"/>
+  <text x="120" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D00" xml:space="preserve">RATCH</text>
+  <text x="120" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">x1</text>
+  <rect x="120" y="216" width="44" height="2" fill="#736910"/>
+  <text x="171" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D00" xml:space="preserve">TIE</text>
+  <text x="171" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">OFF</text>
+  <rect x="171" y="216" width="44" height="2" fill="#736910"/>
+</g>
+<g id="05-paso-azar" transform="translate(1120 0)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">PASO</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FFFFFF"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P1</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#A59219"/>
+  <rect x="18.75" y="36.75" width="57.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Paso 3</text>
+  <rect x="92.75" y="36.75" width="128.50" height="20.50" rx="10.25" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="103" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">NOTA</text>
+  <rect x="137.00" y="39.00" width="40.00" height="16.00" rx="8.00" fill="#000000"/>
+  <text x="144" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#A59219" xml:space="preserve">AZAR</text>
+  <text x="184" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">COND</text>
+  <circle cx="24.00" cy="72.00" r="3.50" fill="#000000"/>
+  <rect x="34.00" y="69.00" width="6.00" height="6.00" rx="3.00" fill="none" stroke="#5A5108" stroke-width="1.00"/>
+  <rect x="45.30" y="67.30" width="9.40" height="9.40" rx="4.70" fill="none" stroke="#000000" stroke-width="1.60"/>
+  <rect x="60.00" y="69.00" width="6.00" height="6.00" rx="3.00" fill="none" stroke="#5A5108" stroke-width="1.00"/>
+  <circle cx="76.00" cy="72.00" r="3.50" fill="#000000"/>
+  <rect x="86.00" y="69.00" width="6.00" height="6.00" rx="3.00" fill="none" stroke="#5A5108" stroke-width="1.00"/>
+  <circle cx="102.00" cy="72.00" r="3.50" fill="#000000"/>
+  <rect x="112.00" y="69.00" width="6.00" height="6.00" rx="3.00" fill="none" stroke="#5A5108" stroke-width="1.00"/>
+  <circle cx="128.00" cy="72.00" r="3.50" fill="#000000"/>
+  <rect x="138.00" y="69.00" width="6.00" height="6.00" rx="3.00" fill="none" stroke="#5A5108" stroke-width="1.00"/>
+  <circle cx="154.00" cy="72.00" r="3.50" fill="#000000"/>
+  <rect x="164.00" y="69.00" width="6.00" height="6.00" rx="3.00" fill="none" stroke="#5A5108" stroke-width="1.00"/>
+  <circle cx="180.00" cy="72.00" r="3.50" fill="#000000"/>
+  <rect x="190.00" y="69.00" width="6.00" height="6.00" rx="3.00" fill="none" stroke="#5A5108" stroke-width="1.00"/>
+  <circle cx="206.00" cy="72.00" r="3.50" fill="#000000"/>
+  <circle cx="219.00" cy="72.00" r="3.50" fill="#000000"/>
+  <text x="18" y="115" font-family="Barlow Semi Condensed" font-weight="700" font-size="31" fill="#000000" xml:space="preserve">D4</text>
+  <text x="18" y="138" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">Siempre</text>
+  <rect x="164.75" y="88.75" width="56.50" height="20.50" rx="10.25" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="174" y="104" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">ACCENT</text>
+  <rect x="174.75" y="110.75" width="46.50" height="20.50" rx="10.25" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="184" y="126" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">SLIDE</text>
+  <rect x="187.75" y="132.75" width="33.50" height="20.50" rx="10.25" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="197" y="148" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">TIE</text>
+  <text x="18" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#000000" xml:space="preserve">CHANCE</text>
+  <text x="18" y="207" font-family="Barlow Semi Condensed" font-weight="700" font-size="15" fill="#000000" xml:space="preserve">100%</text>
+  <rect x="18" y="216" width="44" height="2" fill="#736910"/>
+  <rect x="18" y="216" width="44" height="2" fill="#000000"/>
+  <text x="69" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D00" xml:space="preserve">ACCENT</text>
+  <text x="69" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">OFF</text>
+  <rect x="69" y="216" width="44" height="2" fill="#736910"/>
+  <text x="120" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D00" xml:space="preserve">SLIDE</text>
+  <text x="120" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">OFF</text>
+  <rect x="120" y="216" width="44" height="2" fill="#736910"/>
+  <text x="171" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D00" xml:space="preserve">+1/32</text>
+  <text x="171" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">OFF</text>
+  <rect x="171" y="216" width="44" height="2" fill="#736910"/>
+</g>
+<g id="06-grabar" transform="translate(1400 0)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">GRABAR</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FF5929"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P1</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#FF5929"/>
+  <rect x="18.75" y="36.75" width="57.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Grabar</text>
+  <rect x="136.00" y="38.00" width="86.00" height="22.00" rx="11.00" fill="#000000"/>
+  <circle cx="151.50" cy="48.90" r="3.06" fill="#FFFFFF"/>
+  <text x="159" y="54" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">GRABANDO</text>
+  <rect x="18" y="64" width="204" height="1" fill="#D64921"/>
+  <rect x="18" y="89" width="204" height="1" fill="#D64921"/>
+  <rect x="18" y="114" width="204" height="1" fill="#D64921"/>
+  <rect x="18" y="139" width="204" height="1" fill="#D64921"/>
+  <rect x="18" y="164" width="204" height="1" fill="#D64921"/>
+  <rect x="18" y="64" width="1" height="100" fill="#000000"/>
+  <rect x="30" y="64" width="1" height="100" fill="#D64921"/>
+  <rect x="43" y="64" width="1" height="100" fill="#D64921"/>
+  <rect x="56" y="64" width="1" height="100" fill="#D64921"/>
+  <rect x="69" y="64" width="1" height="100" fill="#8C3110"/>
+  <rect x="81" y="64" width="1" height="100" fill="#D64921"/>
+  <rect x="94" y="64" width="1" height="100" fill="#D64921"/>
+  <rect x="107" y="64" width="1" height="100" fill="#D64921"/>
+  <rect x="120" y="64" width="1" height="100" fill="#8C3110"/>
+  <rect x="132" y="64" width="1" height="100" fill="#D64921"/>
+  <rect x="145" y="64" width="1" height="100" fill="#D64921"/>
+  <rect x="158" y="64" width="1" height="100" fill="#D64921"/>
+  <rect x="171" y="64" width="1" height="100" fill="#8C3110"/>
+  <rect x="183" y="64" width="1" height="100" fill="#D64921"/>
+  <rect x="196" y="64" width="1" height="100" fill="#D64921"/>
+  <rect x="209" y="64" width="1" height="100" fill="#D64921"/>
+  <rect x="221" y="64" width="1" height="100" fill="#D64921"/>
+  <rect x="19.00" y="118.14" width="10.20" height="6.00" rx="3.00" fill="#000000"/>
+  <rect x="44.50" y="103.86" width="10.20" height="6.00" rx="3.00" fill="#000000"/>
+  <rect x="70.00" y="118.14" width="10.20" height="6.00" rx="3.00" fill="#000000"/>
+  <rect x="95.50" y="103.86" width="10.20" height="6.00" rx="3.00" fill="#000000"/>
+  <rect x="121.00" y="118.14" width="10.20" height="6.00" rx="3.00" fill="#000000"/>
+  <rect x="146.50" y="103.86" width="10.20" height="6.00" rx="3.00" fill="#000000"/>
+  <rect x="172.00" y="118.14" width="10.20" height="6.00" rx="3.00" fill="#000000"/>
+  <rect x="197.50" y="103.86" width="10.20" height="6.00" rx="3.00" fill="#000000"/>
+  <rect x="210.25" y="103.86" width="10.20" height="6.00" rx="3.00" fill="#000000"/>
+  <rect x="215" y="60" width="2" height="108" fill="#000000"/>
+  <text x="18" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#000000" xml:space="preserve">METRÓN.</text>
+  <text x="18" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">OFF</text>
+  <rect x="18" y="216" width="44" height="2" fill="#B53D19"/>
+  <text x="69" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#4A1808" xml:space="preserve">BPM</text>
+  <text x="69" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">110</text>
+  <rect x="69" y="216" width="44" height="2" fill="#B53D19"/>
+  <rect x="69" y="216" width="15" height="2" fill="#000000"/>
+  <text x="120" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#4A1808" xml:space="preserve">PASO</text>
+  <text x="120" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">3</text>
+  <rect x="120" y="216" width="44" height="2" fill="#B53D19"/>
+  <rect x="120" y="216" width="5" height="2" fill="#000000"/>
+  <text x="171" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#4A1808" xml:space="preserve">GRID</text>
+  <text x="171" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">1/16</text>
+  <rect x="171" y="216" width="44" height="2" fill="#B53D19"/>
+  <rect x="171" y="216" width="29" height="2" fill="#000000"/>
+</g>
+<g id="07-escala" transform="translate(0 280)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">ESCALA</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FF5929"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P1</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#A59219"/>
+  <rect x="18.75" y="36.75" width="57.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Escala</text>
+  <text x="18" y="85" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">A Menor</text>
+  <rect x="18.00" y="100.00" width="26.00" height="62.00" rx="6.00" fill="#000000"/>
+  <rect x="47.00" y="100.00" width="26.00" height="62.00" rx="6.00" fill="#000000"/>
+  <rect x="76.00" y="100.00" width="26.00" height="62.00" rx="6.00" fill="#000000"/>
+  <rect x="105.00" y="100.00" width="26.00" height="62.00" rx="6.00" fill="#000000"/>
+  <rect x="134.00" y="100.00" width="26.00" height="62.00" rx="6.00" fill="#000000"/>
+  <rect x="163.00" y="100.00" width="26.00" height="62.00" rx="6.00" fill="#000000"/>
+  <circle cx="176.00" cy="150.00" r="4.00" fill="#A59219"/>
+  <rect x="192.00" y="100.00" width="26.00" height="62.00" rx="6.00" fill="#000000"/>
+  <rect x="36.00" y="100.00" width="18.00" height="36.00" rx="5.00" fill="#A59219"/>
+  <rect x="37.75" y="100.75" width="14.50" height="32.50" rx="4.25" fill="none" stroke="#7B6D10" stroke-width="1.50"/>
+  <rect x="65.00" y="100.00" width="18.00" height="36.00" rx="5.00" fill="#A59219"/>
+  <rect x="66.75" y="100.75" width="14.50" height="32.50" rx="4.25" fill="none" stroke="#7B6D10" stroke-width="1.50"/>
+  <rect x="123.00" y="100.00" width="18.00" height="36.00" rx="5.00" fill="#A59219"/>
+  <rect x="124.75" y="100.75" width="14.50" height="32.50" rx="4.25" fill="none" stroke="#7B6D10" stroke-width="1.50"/>
+  <rect x="152.00" y="100.00" width="18.00" height="36.00" rx="5.00" fill="#A59219"/>
+  <rect x="153.75" y="100.75" width="14.50" height="32.50" rx="4.25" fill="none" stroke="#7B6D10" stroke-width="1.50"/>
+  <rect x="181.00" y="100.00" width="18.00" height="36.00" rx="5.00" fill="#A59219"/>
+  <rect x="182.75" y="100.75" width="14.50" height="32.50" rx="4.25" fill="none" stroke="#7B6D10" stroke-width="1.50"/>
+  <text x="18" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#000000" xml:space="preserve">TÓNICA</text>
+  <text x="18" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">A</text>
+  <rect x="18" y="216" width="44" height="2" fill="#736910"/>
+  <rect x="18" y="216" width="35" height="2" fill="#000000"/>
+  <text x="69" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D00" xml:space="preserve">ESCALA</text>
+  <text x="69" y="207" font-family="Barlow Semi Condensed" font-weight="700" font-size="15" fill="#000000" xml:space="preserve">Menor</text>
+  <rect x="69" y="216" width="44" height="2" fill="#736910"/>
+  <rect x="69" y="216" width="7" height="2" fill="#000000"/>
+  <text x="120" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D00" xml:space="preserve">FIJAR</text>
+  <text x="120" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">OFF</text>
+  <rect x="120" y="216" width="44" height="2" fill="#736910"/>
+</g>
+<g id="08-arpegio" transform="translate(280 280)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">ARPEGIO</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FF5929"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P1</text>
+  <text x="138" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#A59219" xml:space="preserve">ARP</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#A59219"/>
+  <rect x="18.75" y="36.75" width="63.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Arpegio</text>
+  <text x="205" y="53" font-family="Barlow Semi Condensed" font-weight="700" font-size="15" fill="#000000" xml:space="preserve">ON</text>
+  <text x="18" y="93" font-family="Barlow Semi Condensed" font-weight="700" font-size="31" fill="#000000" xml:space="preserve">Up</text>
+  <rect x="16.00" y="154.00" width="12.80" height="8.00" rx="4.00" fill="#000000"/>
+  <rect x="42.00" y="141.00" width="12.80" height="8.00" rx="4.00" fill="#000000"/>
+  <rect x="68.00" y="128.00" width="12.80" height="8.00" rx="4.00" fill="#000000"/>
+  <rect x="94.00" y="115.00" width="12.80" height="8.00" rx="4.00" fill="#000000"/>
+  <rect x="120.00" y="154.00" width="12.80" height="8.00" rx="4.00" fill="#000000"/>
+  <rect x="146.00" y="141.00" width="12.80" height="8.00" rx="4.00" fill="#000000"/>
+  <rect x="172.00" y="128.00" width="12.80" height="8.00" rx="4.00" fill="#000000"/>
+  <rect x="198.00" y="115.00" width="12.80" height="8.00" rx="4.00" fill="#000000"/>
+  <text x="18" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#000000" xml:space="preserve">MODE</text>
+  <text x="18" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">Up</text>
+  <rect x="18" y="216" width="44" height="2" fill="#736910"/>
+  <text x="69" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D00" xml:space="preserve">RATE</text>
+  <text x="69" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">1/16</text>
+  <rect x="69" y="216" width="44" height="2" fill="#736910"/>
+  <rect x="69" y="216" width="29" height="2" fill="#000000"/>
+  <text x="120" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D00" xml:space="preserve">OCT</text>
+  <text x="120" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">1</text>
+  <rect x="120" y="216" width="44" height="2" fill="#736910"/>
+  <text x="171" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D00" xml:space="preserve">GATE</text>
+  <text x="171" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">60%</text>
+  <rect x="171" y="216" width="44" height="2" fill="#736910"/>
+  <rect x="171" y="216" width="24" height="2" fill="#000000"/>
+</g>
+<g id="09-circuito" transform="translate(560 280)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <text x="32" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#A59ACE" xml:space="preserve">LAVA</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#A59ACE"/>
+  <rect x="18.75" y="36.75" width="65.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Circuito</text>
+  <rect x="141.75" y="36.75" width="79.50" height="20.50" rx="10.25" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <rect x="145.00" y="39.00" width="33.00" height="16.00" rx="8.00" fill="#000000"/>
+  <text x="152" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#A59ACE" xml:space="preserve">OSC</text>
+  <text x="185" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">TUNE</text>
+  <text x="18" y="91" font-family="Barlow Semi Condensed" font-weight="700" font-size="31" fill="#000000" xml:space="preserve">ANALOG</text>
+  <text x="20" y="117" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Sinte · en LAVA</text>
+  <text x="18" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#000000" xml:space="preserve">SHAPE</text>
+  <text x="18" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">31</text>
+  <rect x="18" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="18" y="216" width="13" height="2" fill="#000000"/>
+  <text x="69" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">DETUNE</text>
+  <text x="69" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">15</text>
+  <rect x="69" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="69" y="216" width="6" height="2" fill="#000000"/>
+  <text x="120" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">SUB</text>
+  <text x="120" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">62</text>
+  <rect x="120" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="120" y="216" width="27" height="2" fill="#000000"/>
+  <text x="171" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">NOISE</text>
+  <text x="171" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">0</text>
+  <rect x="171" y="216" width="44" height="2" fill="#736D94"/>
+</g>
+<g id="10-filtro" transform="translate(840 280)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <text x="32" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#A59ACE" xml:space="preserve">LAVA</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#A59ACE"/>
+  <rect x="18.75" y="36.75" width="49.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Filtro</text>
+  <rect x="135.75" y="36.75" width="85.50" height="20.50" rx="10.25" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <rect x="139.00" y="39.00" width="26.00" height="16.00" rx="8.00" fill="#000000"/>
+  <text x="146" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#A59ACE" xml:space="preserve">LP</text>
+  <text x="172" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">HP</text>
+  <text x="199" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">BP</text>
+  <rect x="18" y="162" width="204" height="1" fill="#7B759C"/>
+  <line x1="18.00" y1="111.43" x2="22.25" y2="111.41" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="22.25" y1="111.41" x2="26.50" y2="111.39" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="26.50" y1="111.39" x2="30.75" y2="111.37" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="30.75" y1="111.37" x2="35.00" y2="111.34" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="35.00" y1="111.34" x2="39.25" y2="111.31" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="39.25" y1="111.31" x2="43.50" y2="111.27" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="43.50" y1="111.27" x2="47.75" y2="111.22" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="47.75" y1="111.22" x2="52.00" y2="111.16" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="52.00" y1="111.16" x2="56.25" y2="111.09" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="56.25" y1="111.09" x2="60.50" y2="110.99" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="60.50" y1="110.99" x2="64.75" y2="110.87" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="64.75" y1="110.87" x2="69.00" y2="110.71" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="69.00" y1="110.71" x2="73.25" y2="110.48" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="73.25" y1="110.48" x2="77.50" y2="110.17" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="77.50" y1="110.17" x2="81.75" y2="109.72" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="81.75" y1="109.72" x2="86.00" y2="109.03" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="86.00" y1="109.03" x2="90.25" y2="107.94" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="90.25" y1="107.94" x2="94.50" y2="106.20" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="94.50" y1="106.20" x2="98.75" y2="103.51" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="98.75" y1="103.51" x2="103.00" y2="100.36" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="103.00" y1="100.36" x2="107.25" y2="100.07" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="107.25" y1="100.07" x2="111.50" y2="106.10" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="111.50" y1="106.10" x2="115.75" y2="112.90" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="115.75" y1="112.90" x2="120.00" y2="118.85" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="120.00" y1="118.85" x2="124.25" y2="123.95" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="124.25" y1="123.95" x2="128.50" y2="128.51" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="128.50" y1="128.51" x2="132.75" y2="132.76" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="132.75" y1="132.76" x2="137.00" y2="136.82" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="137.00" y1="136.82" x2="141.25" y2="140.77" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="141.25" y1="140.77" x2="145.50" y2="144.64" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="145.50" y1="144.64" x2="149.75" y2="148.46" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="149.75" y1="148.46" x2="154.00" y2="152.24" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="154.00" y1="152.24" x2="158.25" y2="156.00" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="158.25" y1="156.00" x2="162.50" y2="159.74" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="162.50" y1="159.74" x2="166.75" y2="162.00" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="166.75" y1="162.00" x2="171.00" y2="162.00" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="171.00" y1="162.00" x2="175.25" y2="162.00" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="175.25" y1="162.00" x2="179.50" y2="162.00" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="179.50" y1="162.00" x2="183.75" y2="162.00" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="183.75" y1="162.00" x2="188.00" y2="162.00" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="188.00" y1="162.00" x2="192.25" y2="162.00" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="192.25" y1="162.00" x2="196.50" y2="162.00" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="196.50" y1="162.00" x2="200.75" y2="162.00" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="200.75" y1="162.00" x2="205.00" y2="162.00" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="205.00" y1="162.00" x2="209.25" y2="162.00" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="209.25" y1="162.00" x2="213.50" y2="162.00" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="213.50" y1="162.00" x2="217.75" y2="162.00" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="217.75" y1="162.00" x2="222.00" y2="162.00" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <text x="18" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#000000" xml:space="preserve">CUTOFF</text>
+  <text x="18" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">346</text>
+  <rect x="18" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="18" y="216" width="19" height="2" fill="#000000"/>
+  <text x="69" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">RES</text>
+  <text x="69" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">39</text>
+  <rect x="69" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="69" y="216" width="17" height="2" fill="#000000"/>
+  <text x="120" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">DRIVE</text>
+  <text x="120" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">47</text>
+  <rect x="120" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="120" y="216" width="20" height="2" fill="#000000"/>
+  <text x="171" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">ENV</text>
+  <text x="171" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">+40</text>
+  <rect x="171" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="171" y="216" width="31" height="2" fill="#000000"/>
+</g>
+<g id="11-voz" transform="translate(1120 280)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <text x="32" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#A59ACE" xml:space="preserve">LAVA</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#A59ACE"/>
+  <rect x="18.75" y="36.75" width="39.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Voz</text>
+  <text x="18" y="83" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">MODE</text>
+  <text x="18" y="115" font-family="Barlow Semi Condensed" font-weight="700" font-size="31" fill="#000000" xml:space="preserve">Mono</text>
+  <text x="18" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#000000" xml:space="preserve">MODE</text>
+  <text x="18" y="207" font-family="Barlow Semi Condensed" font-weight="700" font-size="15" fill="#000000" xml:space="preserve">Mono</text>
+  <rect x="18" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="18" y="216" width="44" height="2" fill="#000000"/>
+  <text x="69" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">GLIDE</text>
+  <text x="69" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">35</text>
+  <rect x="69" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="69" y="216" width="15" height="2" fill="#000000"/>
+  <text x="120" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">SPREAD</text>
+  <text x="120" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">23</text>
+  <rect x="120" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="120" y="216" width="10" height="2" fill="#000000"/>
+  <text x="171" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">VELOCITY</text>
+  <text x="171" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">70</text>
+  <rect x="171" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="171" y="216" width="31" height="2" fill="#000000"/>
+</g>
+<g id="12-envolventes" transform="translate(1400 280)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <text x="32" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#A59ACE" xml:space="preserve">LAVA</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#A59ACE"/>
+  <rect x="18.75" y="36.75" width="90.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Envolventes</text>
+  <rect x="138.75" y="36.75" width="82.50" height="20.50" rx="10.25" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <rect x="142.00" y="39.00" width="35.00" height="16.00" rx="8.00" fill="#000000"/>
+  <text x="149" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#A59ACE" xml:space="preserve">AMP</text>
+  <text x="184" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">ENV 2</text>
+  <rect x="18" y="162" width="204" height="1" fill="#7B759C"/>
+  <line x1="22.00" y1="162.00" x2="22.00" y2="76.00" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="22.00" y1="76.00" x2="46.09" y2="107.83" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="46.09" y1="107.83" x2="167.00" y2="107.83" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="167.00" y1="107.83" x2="178.57" y2="162.00" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <circle cx="22.00" cy="76.00" r="3.50" fill="#000000"/>
+  <circle cx="167.00" cy="107.83" r="3.50" fill="#000000"/>
+  <text x="18" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#000000" xml:space="preserve">ATTACK</text>
+  <text x="18" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">1ms</text>
+  <rect x="18" y="216" width="44" height="2" fill="#736D94"/>
+  <text x="69" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">DECAY</text>
+  <text x="69" y="207" font-family="Barlow Semi Condensed" font-weight="700" font-size="15" fill="#000000" xml:space="preserve">70ms</text>
+  <rect x="69" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="69" y="216" width="20" height="2" fill="#000000"/>
+  <text x="120" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">SUSTAIN</text>
+  <text x="120" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">62</text>
+  <rect x="120" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="120" y="216" width="27" height="2" fill="#000000"/>
+  <text x="171" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">RELEASE</text>
+  <text x="171" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">8ms</text>
+  <rect x="171" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="171" y="216" width="10" height="2" fill="#000000"/>
+</g>
+<g id="13-lfo" transform="translate(0 560)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">LFO</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FF5929"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#A59ACE"/>
+  <rect x="18.75" y="36.75" width="40.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">LFO</text>
+  <rect x="18" y="118" width="204" height="1" fill="#7B759C"/>
+  <line x1="18.00" y1="118.00" x2="21.19" y2="115.48" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="21.19" y1="115.48" x2="24.38" y2="113.09" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="24.38" y1="113.09" x2="27.56" y2="110.93" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="27.56" y1="110.93" x2="30.75" y2="109.12" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="30.75" y1="109.12" x2="33.94" y2="107.75" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="33.94" y1="107.75" x2="37.12" y2="106.88" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="37.12" y1="106.88" x2="40.31" y2="106.56" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="40.31" y1="106.56" x2="43.50" y2="106.79" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="43.50" y1="106.79" x2="46.69" y2="107.58" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="46.69" y1="107.58" x2="49.88" y2="108.87" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="49.88" y1="108.87" x2="53.06" y2="110.62" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="53.06" y1="110.62" x2="56.25" y2="112.72" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="56.25" y1="112.72" x2="59.44" y2="115.09" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="59.44" y1="115.09" x2="62.62" y2="117.59" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="62.62" y1="117.59" x2="65.81" y2="120.12" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="65.81" y1="120.12" x2="69.00" y2="122.54" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="69.00" y1="122.54" x2="72.19" y2="124.74" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="72.19" y1="124.74" x2="75.38" y2="126.61" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="75.38" y1="126.61" x2="78.56" y2="128.06" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="78.56" y1="128.06" x2="81.75" y2="129.01" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="81.75" y1="129.01" x2="84.94" y2="129.43" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="84.94" y1="129.43" x2="88.12" y2="129.28" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="88.12" y1="129.28" x2="91.31" y2="128.58" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="91.31" y1="128.58" x2="94.50" y2="127.37" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="94.50" y1="127.37" x2="97.69" y2="125.69" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="97.69" y1="125.69" x2="100.88" y2="123.64" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="100.88" y1="123.64" x2="104.06" y2="121.31" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="104.06" y1="121.31" x2="107.25" y2="118.81" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="107.25" y1="118.81" x2="110.44" y2="116.28" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="110.44" y1="116.28" x2="113.62" y2="113.83" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="113.62" y1="113.83" x2="116.81" y2="111.59" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="116.81" y1="111.59" x2="120.00" y2="109.66" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="120.00" y1="109.66" x2="123.19" y2="108.14" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="123.19" y1="108.14" x2="126.38" y2="107.10" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="126.38" y1="107.10" x2="129.56" y2="106.60" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="129.56" y1="106.60" x2="132.75" y2="106.66" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="132.75" y1="106.66" x2="135.94" y2="107.27" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="135.94" y1="107.27" x2="139.12" y2="108.41" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="139.12" y1="108.41" x2="142.31" y2="110.01" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="142.31" y1="110.01" x2="145.50" y2="112.01" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="145.50" y1="112.01" x2="148.69" y2="114.31" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="148.69" y1="114.31" x2="151.88" y2="116.78" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="151.88" y1="116.78" x2="155.06" y2="119.32" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="155.06" y1="119.32" x2="158.25" y2="121.78" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="158.25" y1="121.78" x2="161.44" y2="124.07" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="161.44" y1="124.07" x2="164.62" y2="126.06" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="164.62" y1="126.06" x2="167.81" y2="127.65" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="167.81" y1="127.65" x2="171.00" y2="128.77" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="171.00" y1="128.77" x2="174.19" y2="129.36" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="174.19" y1="129.36" x2="177.38" y2="129.39" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="177.38" y1="129.39" x2="180.56" y2="128.87" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="180.56" y1="128.87" x2="183.75" y2="127.81" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="183.75" y1="127.81" x2="186.94" y2="126.27" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="186.94" y1="126.27" x2="190.12" y2="124.33" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="190.12" y1="124.33" x2="193.31" y2="122.08" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="193.31" y1="122.08" x2="196.50" y2="119.62" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="196.50" y1="119.62" x2="199.69" y2="117.09" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="199.69" y1="117.09" x2="202.88" y2="114.60" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="202.88" y1="114.60" x2="206.06" y2="112.28" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="206.06" y1="112.28" x2="209.25" y2="110.24" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="209.25" y1="110.24" x2="212.44" y2="108.58" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="212.44" y1="108.58" x2="215.62" y2="107.38" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="215.62" y1="107.38" x2="218.81" y2="106.70" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="218.81" y1="106.70" x2="222.00" y2="106.58" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <text x="18" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">RATE</text>
+  <text x="18" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">31</text>
+  <rect x="18" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="18" y="216" width="13" height="2" fill="#000000"/>
+  <text x="69" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#000000" xml:space="preserve">DEPTH</text>
+  <text x="69" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">15</text>
+  <rect x="69" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="69" y="216" width="6" height="2" fill="#000000"/>
+  <text x="120" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">SHAPE</text>
+  <text x="120" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">Sine</text>
+  <rect x="120" y="216" width="44" height="2" fill="#736D94"/>
+  <text x="171" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">DEST</text>
+  <text x="171" y="207" font-family="Barlow Semi Condensed" font-weight="700" font-size="15" fill="#000000" xml:space="preserve">Pitch</text>
+  <rect x="171" y="216" width="44" height="2" fill="#736D94"/>
+</g>
+<g id="14-efectos" transform="translate(280 560)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">EFECTOS</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FF5929"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#EFA2B5"/>
+  <rect x="18.75" y="36.75" width="64.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Efectos</text>
+  <rect x="118.75" y="36.75" width="102.50" height="20.50" rx="10.25" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <rect x="122.00" y="39.00" width="46.00" height="16.00" rx="8.00" fill="#000000"/>
+  <text x="129" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#EFA2B5" xml:space="preserve">DELAY</text>
+  <text x="175" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">REVERB</text>
+  <text x="18" y="83" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">TIME</text>
+  <text x="18" y="115" font-family="Barlow Semi Condensed" font-weight="700" font-size="31" fill="#000000" xml:space="preserve">1/8</text>
+  <text x="18" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#000000" xml:space="preserve">TIME</text>
+  <text x="18" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">1/8</text>
+  <rect x="18" y="216" width="44" height="2" fill="#AD757B"/>
+  <rect x="18" y="216" width="16" height="2" fill="#000000"/>
+  <text x="69" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#4A3131" xml:space="preserve">FDBK</text>
+  <text x="69" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">39</text>
+  <rect x="69" y="216" width="44" height="2" fill="#AD757B"/>
+  <rect x="69" y="216" width="17" height="2" fill="#000000"/>
+  <text x="120" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#4A3131" xml:space="preserve">TONE</text>
+  <text x="120" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">47</text>
+  <rect x="120" y="216" width="44" height="2" fill="#AD757B"/>
+  <rect x="120" y="216" width="20" height="2" fill="#000000"/>
+  <text x="171" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#4A3131" xml:space="preserve">MIX</text>
+  <text x="171" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">23</text>
+  <rect x="171" y="216" width="44" height="2" fill="#AD757B"/>
+  <rect x="171" y="216" width="10" height="2" fill="#000000"/>
+</g>
+<g id="15-mezcla" transform="translate(560 560)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">MEZCLA</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FF5929"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <rect x="6.00" y="24.00" width="228.00" height="56.00" rx="14.00" fill="#EFA2B5"/>
+  <rect x="18.75" y="32.75" width="57.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="49" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Mezcla</text>
+  <text x="151" y="49" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">NEGRAS: MUTE</text>
+  <rect x="24.00" y="104.00" width="10.00" height="60.00" rx="5.00" fill="#292829"/>
+  <rect x="24.00" y="153.82" width="10.00" height="10.18" rx="5.00" fill="#848284"/>
+  <line x1="42.00" y1="164.00" x2="42.00" y2="104.00" stroke="#3A3D3A" stroke-width="1.00" stroke-linecap="round"/>
+  <circle cx="42.00" cy="116.76" r="4.50" fill="#848284"/>
+  <text x="28" y="184" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#848284" xml:space="preserve">P1</text>
+  <rect x="68.00" y="104.00" width="10.00" height="60.00" rx="5.00" fill="#292829"/>
+  <rect x="68.00" y="160.65" width="10.00" height="3.35" rx="1.68" fill="#EFA2B5"/>
+  <line x1="86.00" y1="164.00" x2="86.00" y2="104.00" stroke="#3A3D3A" stroke-width="1.00" stroke-linecap="round"/>
+  <circle cx="86.00" cy="116.76" r="4.50" fill="#EFA2B5"/>
+  <text x="72" y="184" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <rect x="112.00" y="104.00" width="10.00" height="60.00" rx="5.00" fill="#292829"/>
+  <line x1="130.00" y1="164.00" x2="130.00" y2="104.00" stroke="#3A3D3A" stroke-width="1.00" stroke-linecap="round"/>
+  <circle cx="130.00" cy="116.76" r="4.50" fill="#848284"/>
+  <text x="116" y="184" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#848284" xml:space="preserve">P3</text>
+  <rect x="156.00" y="104.00" width="10.00" height="60.00" rx="5.00" fill="#292829"/>
+  <line x1="174.00" y1="164.00" x2="174.00" y2="104.00" stroke="#3A3D3A" stroke-width="1.00" stroke-linecap="round"/>
+  <circle cx="174.00" cy="116.76" r="4.50" fill="#848284"/>
+  <text x="160" y="184" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#848284" xml:space="preserve">P4</text>
+  <rect x="200.00" y="104.00" width="10.00" height="60.00" rx="5.00" fill="#292829"/>
+  <line x1="218.00" y1="164.00" x2="218.00" y2="104.00" stroke="#3A3D3A" stroke-width="1.00" stroke-linecap="round"/>
+  <circle cx="218.00" cy="116.76" r="4.50" fill="#848284"/>
+  <text x="204" y="184" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#848284" xml:space="preserve">P5</text>
+  <text x="18" y="200" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#FFFFFF" xml:space="preserve">LEVEL</text>
+  <text x="18" y="220" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#FFFFFF" xml:space="preserve">78</text>
+  <rect x="18" y="228" width="44" height="2" fill="#424542"/>
+  <rect x="18" y="228" width="34" height="2" fill="#FFFFFF"/>
+  <text x="69" y="200" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#ADAEAD" xml:space="preserve">PAN</text>
+  <text x="69" y="220" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#FFFFFF" xml:space="preserve">C</text>
+  <rect x="69" y="228" width="44" height="2" fill="#424542"/>
+  <rect x="69" y="228" width="22" height="2" fill="#FFFFFF"/>
+  <text x="120" y="200" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#ADAEAD" xml:space="preserve">DELAY</text>
+  <text x="120" y="220" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#FFFFFF" xml:space="preserve">0</text>
+  <rect x="120" y="228" width="44" height="2" fill="#424542"/>
+  <text x="171" y="200" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#ADAEAD" xml:space="preserve">REVERB</text>
+  <text x="171" y="220" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#FFFFFF" xml:space="preserve">0</text>
+  <rect x="171" y="228" width="44" height="2" fill="#424542"/>
+</g>
+<g id="16-midi" transform="translate(840 560)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">MIDI</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FF5929"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <rect x="6.00" y="24.00" width="228.00" height="56.00" rx="14.00" fill="#E6E7E6"/>
+  <rect x="18.75" y="32.75" width="43.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="49" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">MIDI</text>
+  <text x="175" y="49" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">GLBL 2 / 4</text>
+  <text x="18" y="108" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#FFFFFF" xml:space="preserve">Notas por USB</text>
+  <text x="210" y="108" font-family="Barlow Semi Condensed" font-weight="700" font-size="15" fill="#E6E7E6" xml:space="preserve">Sí</text>
+  <text x="18" y="134" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#A5A6A5" xml:space="preserve">Canal</text>
+  <text x="215" y="134" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#A5A6A5" xml:space="preserve">1</text>
+  <rect x="8.00" y="92.00" width="4.00" height="18.00" rx="2.00" fill="#E6E7E6"/>
+  <text x="18" y="234" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#6B6D6B" xml:space="preserve">SELECT · K1 ELIGEN</text>
+  <text x="180" y="234" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#6B6D6B" xml:space="preserve">K2 CAMBIA</text>
+</g>
+<g id="17-ajustes" transform="translate(1120 560)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">AJUSTES</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FF5929"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <rect x="6.00" y="24.00" width="228.00" height="56.00" rx="14.00" fill="#E6E7E6"/>
+  <rect x="18.75" y="32.75" width="62.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="49" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Ajustes</text>
+  <text x="175" y="49" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">GLBL 3 / 4</text>
+  <text x="18" y="108" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#FFFFFF" xml:space="preserve">Metrónomo</text>
+  <text x="200" y="108" font-family="Barlow Semi Condensed" font-weight="700" font-size="15" fill="#E6E7E6" xml:space="preserve">OFF</text>
+  <text x="18" y="134" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#A5A6A5" xml:space="preserve">Velocity</text>
+  <text x="188" y="134" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#A5A6A5" xml:space="preserve">Media</text>
+  <text x="18" y="160" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#7B797B" xml:space="preserve">Colores</text>
+  <text x="145" y="160" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#7B797B" xml:space="preserve">HOME + POLY</text>
+  <text x="18" y="186" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#525552" xml:space="preserve">Borrar tema</text>
+  <text x="191" y="186" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#525552" xml:space="preserve">OCT+</text>
+  <rect x="8.00" y="92.00" width="4.00" height="18.00" rx="2.00" fill="#E6E7E6"/>
+  <text x="18" y="234" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#6B6D6B" xml:space="preserve">SELECT · K1 ELIGEN</text>
+  <text x="180" y="234" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#6B6D6B" xml:space="preserve">K2 CAMBIA</text>
+</g>
+<g id="18-guardar" transform="translate(1400 560)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">GUARDAR</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FF5929"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#E6D24A"/>
+  <rect x="18.75" y="36.75" width="64.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Guardar</text>
+  <text x="18" y="97" font-family="Barlow Semi Condensed" font-weight="700" font-size="31" fill="#000000" xml:space="preserve">Tema</text>
+  <text x="20" y="123" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">15 notas · 110 BPM</text>
+  <text x="20" y="161" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Hay cambios sin guardar</text>
+  <text x="18" y="216" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">OCT+ GUARDA  ·  OCT- VUELVE</text>
+</g>
+<g id="19-guardado" transform="translate(0 840)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">GUARDAR</text>
+  <text x="66" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#E6D24A" xml:space="preserve">VERIFICADO</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#E6D24A"/>
+  <rect x="18.75" y="36.75" width="64.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Guardar</text>
+  <text x="18" y="97" font-family="Barlow Semi Condensed" font-weight="700" font-size="31" fill="#000000" xml:space="preserve">Tema</text>
+  <text x="20" y="123" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">15 notas · 110 BPM</text>
+  <rect x="18.00" y="144.00" width="91.00" height="23.00" rx="11.50" fill="#000000"/>
+  <text x="28" y="161" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">VERIFICADO</text>
+  <text x="18" y="216" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">OCT+ GUARDA  ·  OCT- VUELVE</text>
+</g>
+<g id="20-atajos" transform="translate(280 840)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">GUARDAR</text>
+  <text x="66" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#D6E3CE" xml:space="preserve">VERIFICADO</text>
+  <rect x="15.00" y="30.00" width="13.00" height="15.00" rx="4.00" fill="#9CC2E6"/>
+  <rect x="31.00" y="30.00" width="13.00" height="15.00" rx="4.00" fill="#FF5929"/>
+  <rect x="47.00" y="30.00" width="13.00" height="15.00" rx="4.00" fill="#FF5929"/>
+  <rect x="72.00" y="30.00" width="13.00" height="15.00" rx="4.00" fill="#A59ACE"/>
+  <rect x="88.00" y="30.00" width="13.00" height="15.00" rx="4.00" fill="#A59ACE"/>
+  <rect x="113.00" y="30.00" width="13.00" height="15.00" rx="4.00" fill="#EFA2B5"/>
+  <rect x="129.00" y="30.00" width="13.00" height="15.00" rx="4.00" fill="#EFA2B5"/>
+  <rect x="145.00" y="30.00" width="13.00" height="15.00" rx="4.00" fill="#EFA2B5"/>
+  <rect x="170.00" y="30.00" width="13.00" height="15.00" rx="4.00" fill="#E6E7E6"/>
+  <rect x="186.00" y="30.00" width="13.00" height="15.00" rx="4.00" fill="#E6E7E6"/>
+  <rect x="211.75" y="30.75" width="11.50" height="13.50" rx="3.25" fill="none" stroke="#FFFFFF" stroke-width="1.50"/>
+  <circle cx="20.00" cy="60.00" r="4.00" fill="#9CC2E6"/>
+  <text x="32" y="66" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">OP1</text>
+  <text x="78" y="66" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Arreglo</text>
+  <circle cx="20.00" cy="75.00" r="4.00" fill="#FF5929"/>
+  <text x="32" y="81" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">OP2</text>
+  <text x="78" y="81" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Capas</text>
+  <circle cx="20.00" cy="90.00" r="4.00" fill="#FF5929"/>
+  <text x="32" y="96" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">OP3</text>
+  <text x="78" y="96" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Automatización</text>
+  <circle cx="20.00" cy="108.00" r="4.00" fill="#A59ACE"/>
+  <text x="32" y="114" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">OP4</text>
+  <text x="78" y="114" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Instrumento</text>
+  <circle cx="20.00" cy="123.00" r="4.00" fill="#A59ACE"/>
+  <text x="32" y="129" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">OP5</text>
+  <text x="78" y="129" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Pedales</text>
+  <circle cx="20.00" cy="141.00" r="4.00" fill="#EFA2B5"/>
+  <text x="32" y="147" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">OP6</text>
+  <text x="78" y="147" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Performance</text>
+  <circle cx="20.00" cy="156.00" r="4.00" fill="#EFA2B5"/>
+  <text x="32" y="162" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">7</text>
+  <text x="78" y="162" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Escenario</text>
+  <circle cx="20.00" cy="171.00" r="4.00" fill="#EFA2B5"/>
+  <text x="32" y="177" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">8</text>
+  <text x="78" y="177" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Mezcla</text>
+  <circle cx="20.00" cy="189.00" r="4.00" fill="#E6E7E6"/>
+  <text x="32" y="195" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">MONO</text>
+  <text x="78" y="195" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Ajustes</text>
+  <circle cx="20.00" cy="204.00" r="4.00" fill="#E6E7E6"/>
+  <text x="32" y="210" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">POLY</text>
+  <text x="78" y="210" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Colores</text>
+  <rect x="16.60" y="218.60" width="6.80" height="6.80" rx="3.40" fill="none" stroke="#FFFFFF" stroke-width="1.20"/>
+  <text x="32" y="228" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">ÚLTIMA</text>
+  <text x="78" y="228" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Pánico</text>
+</g>
+<g id="21-arreglo" transform="translate(560 840)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">GUARDAR</text>
+  <text x="66" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#9CC2E6" xml:space="preserve">VERIFICADO</text>
+  <rect x="6.00" y="24.00" width="228.00" height="56.00" rx="14.00" fill="#9CC2E6"/>
+  <rect x="18.75" y="32.75" width="60.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="49" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Arreglo</text>
+  <text x="170" y="49" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">0 BLOQUES</text>
+  <text x="20" y="71" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Modo loop</text>
+  <text x="18" y="108" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#FFFFFF" xml:space="preserve">+ agregar</text>
+  <rect x="8.00" y="92.00" width="4.00" height="18.00" rx="2.00" fill="#9CC2E6"/>
+  <text x="18" y="234" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#6B6D6B" xml:space="preserve">K2 SECCIÓN  K3 VECES  K4 MODO</text>
+  <text x="175" y="234" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#6B6D6B" xml:space="preserve">OCT- BORRA</text>
+</g>
+<g id="22-instrumento" transform="translate(840 840)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">INSTRUMENTO</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FF5929"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <rect x="6.00" y="24.00" width="228.00" height="60.00" rx="14.00" fill="#A59ACE"/>
+  <rect x="18.75" y="30.75" width="90.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="47" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Instrumento</text>
+  <text x="186" y="47" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">PISTA 2</text>
+  <rect x="18.75" y="56.75" width="202.50" height="20.50" rx="10.25" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="29" y="73" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">CIRCUITOS</text>
+  <rect x="87.00" y="59.00" width="65.00" height="16.00" rx="8.00" fill="#000000"/>
+  <text x="97" y="73" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#A59ACE" xml:space="preserve">PEDALES</text>
+  <text x="162" y="73" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">FELUCCA</text>
+  <text x="18" y="112" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#7B797B" xml:space="preserve">KOI</text>
+  <text x="179" y="112" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#7B797B" xml:space="preserve">mallets</text>
+  <text x="18" y="138" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#A5A6A5" xml:space="preserve">TWANG</text>
+  <text x="180" y="138" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#A5A6A5" xml:space="preserve">strings</text>
+  <text x="18" y="164" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#FFFFFF" xml:space="preserve">LAVA</text>
+  <text x="193" y="164" font-family="Barlow Semi Condensed" font-weight="700" font-size="15" fill="#A59ACE" xml:space="preserve">bass</text>
+  <text x="18" y="190" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#A5A6A5" xml:space="preserve">TURBO</text>
+  <text x="201" y="190" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#A5A6A5" xml:space="preserve">80s</text>
+  <text x="18" y="216" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#7B797B" xml:space="preserve">PIP</text>
+  <text x="197" y="216" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#7B797B" xml:space="preserve">chip</text>
+  <rect x="8.00" y="148.00" width="4.00" height="18.00" rx="2.00" fill="#A59ACE"/>
+  <text x="18" y="234" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#6B6D6B" xml:space="preserve">SELECT · K1 ELIGEN</text>
+  <text x="167" y="234" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#6B6D6B" xml:space="preserve">OCT -/+ LISTA</text>
+</g>
+<g id="23-instrumento-lista" transform="translate(1120 840)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">INSTRUMENTO</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FF5929"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <rect x="6.00" y="24.00" width="228.00" height="60.00" rx="14.00" fill="#A59ACE"/>
+  <rect x="18.75" y="30.75" width="90.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="47" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Instrumento</text>
+  <text x="186" y="47" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">PISTA 2</text>
+  <rect x="18.75" y="56.75" width="202.50" height="20.50" rx="10.25" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="29" y="73" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">CIRCUITOS</text>
+  <rect x="87.00" y="59.00" width="65.00" height="16.00" rx="8.00" fill="#000000"/>
+  <text x="97" y="73" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#A59ACE" xml:space="preserve">PEDALES</text>
+  <text x="162" y="73" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">FELUCCA</text>
+  <text x="18" y="112" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#525552" xml:space="preserve">TWANG</text>
+  <text x="180" y="112" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#525552" xml:space="preserve">strings</text>
+  <text x="18" y="138" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#7B797B" xml:space="preserve">LAVA</text>
+  <text x="194" y="138" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#7B797B" xml:space="preserve">bass</text>
+  <text x="18" y="164" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#A5A6A5" xml:space="preserve">TURBO</text>
+  <text x="201" y="164" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#A5A6A5" xml:space="preserve">80s</text>
+  <text x="18" y="190" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#FFFFFF" xml:space="preserve">PIP</text>
+  <text x="196" y="190" font-family="Barlow Semi Condensed" font-weight="700" font-size="15" fill="#A59ACE" xml:space="preserve">chip</text>
+  <text x="18" y="216" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#A5A6A5" xml:space="preserve">BONK</text>
+  <text x="185" y="216" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#A5A6A5" xml:space="preserve">drums</text>
+  <rect x="8.00" y="174.00" width="4.00" height="18.00" rx="2.00" fill="#A59ACE"/>
+  <text x="18" y="234" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#6B6D6B" xml:space="preserve">SELECT · K1 ELIGEN</text>
+  <text x="167" y="234" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#6B6D6B" xml:space="preserve">OCT -/+ LISTA</text>
+</g>
+<g id="24-pedales" transform="translate(1400 840)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">PEDALES</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FF5929"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <rect x="6.00" y="24.00" width="228.00" height="56.00" rx="14.00" fill="#A59ACE"/>
+  <rect x="18.75" y="32.75" width="64.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="49" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Pedales</text>
+  <rect x="112.75" y="32.75" width="108.50" height="20.50" rx="10.25" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <rect x="116.00" y="35.00" width="42.00" height="16.00" rx="8.00" fill="#000000"/>
+  <text x="123" y="49" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#A59ACE" xml:space="preserve">LISTA</text>
+  <text x="165" y="49" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">PERILLAS</text>
+  <text x="20" y="72" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">P2</text>
+  <text x="166" y="72" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">VARIANTE 1</text>
+  <text x="18" y="108" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#525552" xml:space="preserve">TWANG</text>
+  <text x="180" y="108" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#525552" xml:space="preserve">strings</text>
+  <text x="18" y="134" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#7B797B" xml:space="preserve">LAVA</text>
+  <text x="194" y="134" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#7B797B" xml:space="preserve">bass</text>
+  <text x="18" y="160" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#A5A6A5" xml:space="preserve">TURBO</text>
+  <text x="201" y="160" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#A5A6A5" xml:space="preserve">80s</text>
+  <text x="18" y="186" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#FFFFFF" xml:space="preserve">PIP</text>
+  <text x="196" y="186" font-family="Barlow Semi Condensed" font-weight="700" font-size="15" fill="#A59ACE" xml:space="preserve">chip</text>
+  <text x="18" y="212" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#A5A6A5" xml:space="preserve">BONK</text>
+  <text x="185" y="212" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#A5A6A5" xml:space="preserve">drums</text>
+  <rect x="8.00" y="170.00" width="4.00" height="18.00" rx="2.00" fill="#A59ACE"/>
+  <text x="18" y="234" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#6B6D6B" xml:space="preserve">SELECT · K1 ELIGEN  K2 VARIANTE</text>
+  <text x="162" y="234" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#6B6D6B" xml:space="preserve">OCT+ PERILLAS</text>
+</g>
+<g id="25-performance" transform="translate(0 1120)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">PERFORMANCE</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FF5929"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <rect x="6.00" y="24.00" width="228.00" height="56.00" rx="14.00" fill="#EFA2B5"/>
+  <rect x="18.75" y="32.75" width="94.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="49" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Performance</text>
+  <text x="130" y="49" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">MANTENÉ = ACTIVO</text>
+  <text x="20" y="71" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Teclas blancas</text>
+  <text x="18" y="108" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#FFFFFF" xml:space="preserve">Repeat 1/8</text>
+  <text x="207" y="108" font-family="Barlow Semi Condensed" font-weight="700" font-size="15" fill="#EFA2B5" xml:space="preserve">F3</text>
+  <text x="18" y="134" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#A5A6A5" xml:space="preserve">Repeat 1/16</text>
+  <text x="207" y="134" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#A5A6A5" xml:space="preserve">G3</text>
+  <text x="18" y="160" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#7B797B" xml:space="preserve">Repeat 1/32</text>
+  <text x="207" y="160" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#7B797B" xml:space="preserve">A3</text>
+  <text x="18" y="186" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#525552" xml:space="preserve">Reverse</text>
+  <text x="207" y="186" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#525552" xml:space="preserve">B3</text>
+  <text x="18" y="212" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#3A3D3A" xml:space="preserve">LPF sweep</text>
+  <text x="207" y="212" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#3A3D3A" xml:space="preserve">C4</text>
+  <rect x="8.00" y="92.00" width="4.00" height="18.00" rx="2.00" fill="#EFA2B5"/>
+  <text x="18" y="234" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#6B6D6B" xml:space="preserve">NEGRAS: MUTE P1-P5</text>
+  <text x="180" y="234" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#6B6D6B" xml:space="preserve">FILL EN G5</text>
+</g>
+<g id="26-escenario" transform="translate(280 1120)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">ESCENARIO</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FF5929"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <rect x="6.00" y="24.00" width="228.00" height="56.00" rx="14.00" fill="#EFA2B5"/>
+  <rect x="18.75" y="32.75" width="77.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="49" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Escenario</text>
+  <text x="185" y="49" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">EN VIVO</text>
+  <text x="18" y="108" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#FFFFFF" xml:space="preserve">Volumen máx</text>
+  <text x="206" y="108" font-family="Barlow Semi Condensed" font-weight="700" font-size="15" fill="#EFA2B5" xml:space="preserve">86</text>
+  <text x="18" y="134" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#A5A6A5" xml:space="preserve">Velocity</text>
+  <text x="188" y="134" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#A5A6A5" xml:space="preserve">Media</text>
+  <text x="18" y="160" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#7B797B" xml:space="preserve">Transponer</text>
+  <text x="215" y="160" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#7B797B" xml:space="preserve">0</text>
+  <text x="18" y="186" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#525552" xml:space="preserve">Metrónomo</text>
+  <text x="200" y="186" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#525552" xml:space="preserve">OFF</text>
+  <text x="18" y="212" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#3A3D3A" xml:space="preserve">Pánico</text>
+  <text x="139" y="212" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#3A3D3A" xml:space="preserve">HOME + última</text>
+  <rect x="8.00" y="92.00" width="4.00" height="18.00" rx="2.00" fill="#EFA2B5"/>
+  <text x="18" y="234" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#6B6D6B" xml:space="preserve">SELECT · K1 ELIGEN</text>
+  <text x="180" y="234" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#6B6D6B" xml:space="preserve">K2 CAMBIA</text>
+</g>
+<g id="27-colores" transform="translate(560 1120)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">COLORES</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FF5929"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <rect x="6.00" y="24.00" width="228.00" height="56.00" rx="14.00" fill="#E6E7E6"/>
+  <rect x="18.75" y="32.75" width="62.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="49" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Colores</text>
+  <text x="159" y="49" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">HOME + POLY</text>
+  <text x="18" y="108" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#FFFFFF" xml:space="preserve">Tema</text>
+  <text x="186" y="108" font-family="Barlow Semi Condensed" font-weight="700" font-size="15" fill="#D6E3CE" xml:space="preserve">Salvia</text>
+  <text x="18" y="134" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#A5A6A5" xml:space="preserve">Sección y notas</text>
+  <text x="193" y="134" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#A5A6A5" xml:space="preserve">Oliva</text>
+  <text x="18" y="160" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#7B797B" xml:space="preserve">Arreglo</text>
+  <text x="193" y="160" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#7B797B" xml:space="preserve">Cielo</text>
+  <text x="18" y="186" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#525552" xml:space="preserve">Grabar</text>
+  <text x="177" y="186" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#525552" xml:space="preserve">Naranja</text>
+  <text x="18" y="212" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#3A3D3A" xml:space="preserve">Sonido</text>
+  <text x="173" y="212" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#3A3D3A" xml:space="preserve">Lavanda</text>
+  <rect x="8.00" y="92.00" width="4.00" height="18.00" rx="2.00" fill="#D6E3CE"/>
+  <circle cx="176.00" cy="100.00" r="5.00" fill="#D6E3CE"/>
+  <circle cx="183.00" cy="126.00" r="5.00" fill="#A59219"/>
+  <circle cx="183.00" cy="152.00" r="5.00" fill="#9CC2E6"/>
+  <circle cx="167.00" cy="178.00" r="5.00" fill="#FF5929"/>
+  <circle cx="163.00" cy="204.00" r="5.00" fill="#A59ACE"/>
+  <text x="18" y="234" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#6B6D6B" xml:space="preserve">SELECT · K1 ELIGEN</text>
+  <text x="153" y="234" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#6B6D6B" xml:space="preserve">K2 CAMBIA COLOR</text>
+</g>
+<g id="28-capas" transform="translate(840 1120)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">CAPAS</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FF5929"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#FF5929"/>
+  <rect x="18.75" y="36.75" width="54.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Capas</text>
+  <text x="18" y="113" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">En construcción</text>
+  <text x="18" y="139" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Capas sobre el loop</text>
+  <text x="18" y="216" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">HOME VUELVE A TEMA</text>
+</g>
+<g id="29-tema-final" transform="translate(1120 1120)">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">TEMA</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FF5929"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#D6E3CE"/>
+  <rect x="18.75" y="36.75" width="51.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Tema</text>
+  <rect x="132.75" y="36.75" width="88.50" height="20.50" rx="10.25" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <rect x="136.00" y="39.00" width="21.00" height="16.00" rx="8.00" fill="#000000"/>
+  <text x="143" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#D6E3CE" xml:space="preserve">A</text>
+  <text x="164" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">B</text>
+  <text x="184" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">C</text>
+  <text x="204" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">D</text>
+  <text x="18" y="89" font-family="Barlow Semi Condensed" font-weight="700" font-size="31" fill="#000000" xml:space="preserve">110</text>
+  <text x="72" y="90" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">BPM</text>
+  <text x="196" y="90" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">LOOP</text>
+  <text x="18" y="114" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#525D52" xml:space="preserve">P1</text>
+  <text x="38" y="114" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">BONK</text>
+  <circle cx="108.00" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="115.80" cy="108.00" r="1.00" fill="#737D73"/>
+  <circle cx="123.60" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="131.40" cy="108.00" r="1.00" fill="#737D73"/>
+  <circle cx="139.20" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="147.00" cy="108.00" r="1.00" fill="#737D73"/>
+  <circle cx="154.80" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="162.60" cy="108.00" r="1.00" fill="#737D73"/>
+  <circle cx="170.40" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="178.20" cy="108.00" r="1.00" fill="#737D73"/>
+  <circle cx="186.00" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="193.80" cy="108.00" r="1.00" fill="#737D73"/>
+  <circle cx="201.60" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="209.40" cy="108.00" r="1.00" fill="#737D73"/>
+  <circle cx="217.20" cy="108.00" r="2.60" fill="#000000"/>
+  <circle cx="225.00" cy="108.00" r="2.60" fill="#000000"/>
+  <text x="18" y="128" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">P2</text>
+  <text x="38" y="128" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">PIP</text>
+  <circle cx="108.00" cy="122.00" r="2.60" fill="#000000"/>
+  <circle cx="115.80" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="123.60" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="131.40" cy="122.00" r="2.60" fill="#000000"/>
+  <circle cx="139.20" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="147.00" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="154.80" cy="122.00" r="2.60" fill="#000000"/>
+  <circle cx="162.60" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="170.40" cy="122.00" r="2.60" fill="#000000"/>
+  <circle cx="178.20" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="186.00" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="193.80" cy="122.00" r="2.60" fill="#000000"/>
+  <circle cx="201.60" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="209.40" cy="122.00" r="1.00" fill="#737D73"/>
+  <circle cx="217.20" cy="122.00" r="2.60" fill="#000000"/>
+  <circle cx="225.00" cy="122.00" r="1.00" fill="#737D73"/>
+  <text x="18" y="142" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#525D52" xml:space="preserve">P3</text>
+  <text x="38" y="142" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">COZY</text>
+  <circle cx="108.00" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="115.80" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="123.60" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="131.40" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="139.20" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="147.00" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="154.80" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="162.60" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="170.40" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="178.20" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="186.00" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="193.80" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="201.60" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="209.40" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="217.20" cy="136.00" r="1.00" fill="#737D73"/>
+  <circle cx="225.00" cy="136.00" r="1.00" fill="#737D73"/>
+  <text x="18" y="156" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#525D52" xml:space="preserve">P4</text>
+  <text x="38" y="156" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">KOI</text>
+  <circle cx="108.00" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="115.80" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="123.60" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="131.40" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="139.20" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="147.00" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="154.80" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="162.60" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="170.40" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="178.20" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="186.00" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="193.80" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="201.60" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="209.40" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="217.20" cy="150.00" r="1.00" fill="#737D73"/>
+  <circle cx="225.00" cy="150.00" r="1.00" fill="#737D73"/>
+  <text x="18" y="170" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#525D52" xml:space="preserve">P5</text>
+  <text x="38" y="170" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">SOFT PAD</text>
+  <circle cx="108.00" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="115.80" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="123.60" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="131.40" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="139.20" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="147.00" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="154.80" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="162.60" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="170.40" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="178.20" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="186.00" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="193.80" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="201.60" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="209.40" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="217.20" cy="164.00" r="1.00" fill="#737D73"/>
+  <circle cx="225.00" cy="164.00" r="1.00" fill="#737D73"/>
+  <rect x="175.30" y="100.60" width="5.80" height="69.80" rx="2.90" fill="none" stroke="#000000" stroke-width="1.20"/>
+  <text x="18" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#000000" xml:space="preserve">BPM</text>
+  <text x="18" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">110</text>
+  <rect x="18" y="216" width="44" height="2" fill="#94A294"/>
+  <rect x="18" y="216" width="15" height="2" fill="#000000"/>
+  <text x="69" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#3A453A" xml:space="preserve">SWING</text>
+  <text x="69" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">0%</text>
+  <rect x="69" y="216" width="44" height="2" fill="#94A294"/>
+  <text x="120" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#3A453A" xml:space="preserve">METRÓN.</text>
+  <text x="120" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">OFF</text>
+  <rect x="120" y="216" width="44" height="2" fill="#94A294"/>
+  <text x="171" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#3A453A" xml:space="preserve">LARGO</text>
+  <text x="171" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">16</text>
+  <rect x="171" y="216" width="44" height="2" fill="#94A294"/>
+  <rect x="171" y="216" width="44" height="2" fill="#000000"/>
+</g>
+</svg>

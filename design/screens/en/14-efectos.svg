@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">EFFECTS</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FF5929"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#EFA2B5"/>
+  <rect x="18.75" y="36.75" width="62.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Effects</text>
+  <rect x="118.75" y="36.75" width="102.50" height="20.50" rx="10.25" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <rect x="122.00" y="39.00" width="46.00" height="16.00" rx="8.00" fill="#000000"/>
+  <text x="129" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#EFA2B5" xml:space="preserve">DELAY</text>
+  <text x="175" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">REVERB</text>
+  <text x="18" y="83" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">TIME</text>
+  <text x="18" y="115" font-family="Barlow Semi Condensed" font-weight="700" font-size="31" fill="#000000" xml:space="preserve">1/8</text>
+  <text x="18" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#000000" xml:space="preserve">TIME</text>
+  <text x="18" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">1/8</text>
+  <rect x="18" y="216" width="44" height="2" fill="#AD757B"/>
+  <rect x="18" y="216" width="16" height="2" fill="#000000"/>
+  <text x="69" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#4A3131" xml:space="preserve">FDBK</text>
+  <text x="69" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">39</text>
+  <rect x="69" y="216" width="44" height="2" fill="#AD757B"/>
+  <rect x="69" y="216" width="17" height="2" fill="#000000"/>
+  <text x="120" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#4A3131" xml:space="preserve">TONE</text>
+  <text x="120" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">47</text>
+  <rect x="120" y="216" width="44" height="2" fill="#AD757B"/>
+  <rect x="120" y="216" width="20" height="2" fill="#000000"/>
+  <text x="171" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#4A3131" xml:space="preserve">MIX</text>
+  <text x="171" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">23</text>
+  <rect x="171" y="216" width="44" height="2" fill="#AD757B"/>
+  <rect x="171" y="216" width="10" height="2" fill="#000000"/>
+</svg>

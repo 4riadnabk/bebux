@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <text x="32" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#A59ACE" xml:space="preserve">LAVA</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#A59ACE"/>
+  <rect x="18.75" y="36.75" width="51.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Voice</text>
+  <text x="18" y="83" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">MODE</text>
+  <text x="18" y="115" font-family="Barlow Semi Condensed" font-weight="700" font-size="31" fill="#000000" xml:space="preserve">Mono</text>
+  <text x="18" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#000000" xml:space="preserve">MODE</text>
+  <text x="18" y="207" font-family="Barlow Semi Condensed" font-weight="700" font-size="15" fill="#000000" xml:space="preserve">Mono</text>
+  <rect x="18" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="18" y="216" width="44" height="2" fill="#000000"/>
+  <text x="69" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">GLIDE</text>
+  <text x="69" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">35</text>
+  <rect x="69" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="69" y="216" width="15" height="2" fill="#000000"/>
+  <text x="120" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">SPREAD</text>
+  <text x="120" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">23</text>
+  <rect x="120" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="120" y="216" width="10" height="2" fill="#000000"/>
+  <text x="171" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">VELOCITY</text>
+  <text x="171" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">70</text>
+  <rect x="171" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="171" y="216" width="31" height="2" fill="#000000"/>
+</svg>

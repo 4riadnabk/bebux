@@ -5,8 +5,9 @@ secciones, arreglo, grabación y una interfaz liviana para que la mayor parte de
 
 [Read in English](README.md)
 
-**Estado:** esqueleto. Por ahora es la plantilla de fm1-base con el nombre BEBUX; las pantallas del diseño se
-construyen encima. Habrá dos versiones: **bebux-es** (español) y **bebux-en** (inglés).
+**Estado:** en desarrollo. Las pantallas, la navegación, el secuenciador, la grabación y los motores de sonido
+funcionan en el simulador y en el [emulador del navegador](https://4riadnabk.github.io/bebux/); lo próximo es
+probarlo en el aparato. Hay dos versiones: **bebux-es** (español) y **bebux-en** (inglés).
 
 ## Cómo está armado
 
@@ -14,7 +15,7 @@ construyen encima. Habrá dos versiones: **bebux-es** (español) y **bebux-en** 
 | --- | --- |
 | `app/` | El firmware de Bebux: `app.c`, `app.h`, `fm1.toml` (nombre, identidad, opciones) |
 | `base/` | [fm1-base](https://github.com/charlesvestal/fm1-base) como submódulo: la plataforma del FM-1 (pantalla, teclas, audio, MIDI, memoria, actualización), el simulador y las herramientas de compilación |
-| `design/` | `v2/`: el diseño actual, 32 pantallas en `project/` y los scripts que las generan (`gen5.py`). `v1/`: la primera versión |
+| `design/` | La parte visual, independiente del firmware: `screens/` (todas las pantallas en SVG editable, para Figma, en español e inglés), `export.py` (las vuelve a exportar desde el firmware) y `concept/` (el concepto original). Ver [`design/README.es.md`](design/README.es.md) |
 | `docs/` | Plan del firmware: idiomas, pantallas, botones y atajos, reglas de dibujo, estabilidad |
 
 ## Compilar

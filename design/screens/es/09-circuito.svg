@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <text x="32" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#A59ACE" xml:space="preserve">LAVA</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#A59ACE"/>
+  <rect x="18.75" y="36.75" width="65.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Circuito</text>
+  <rect x="141.75" y="36.75" width="79.50" height="20.50" rx="10.25" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <rect x="145.00" y="39.00" width="33.00" height="16.00" rx="8.00" fill="#000000"/>
+  <text x="152" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#A59ACE" xml:space="preserve">OSC</text>
+  <text x="185" y="53" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">TUNE</text>
+  <text x="18" y="91" font-family="Barlow Semi Condensed" font-weight="700" font-size="31" fill="#000000" xml:space="preserve">ANALOG</text>
+  <text x="20" y="117" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Sinte · en LAVA</text>
+  <text x="18" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#000000" xml:space="preserve">SHAPE</text>
+  <text x="18" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">31</text>
+  <rect x="18" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="18" y="216" width="13" height="2" fill="#000000"/>
+  <text x="69" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">DETUNE</text>
+  <text x="69" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">15</text>
+  <rect x="69" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="69" y="216" width="6" height="2" fill="#000000"/>
+  <text x="120" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">SUB</text>
+  <text x="120" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">62</text>
+  <rect x="120" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="120" y="216" width="27" height="2" fill="#000000"/>
+  <text x="171" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">NOISE</text>
+  <text x="171" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">0</text>
+  <rect x="171" y="216" width="44" height="2" fill="#736D94"/>
+</svg>

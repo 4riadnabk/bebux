@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only
  * Bebux: a groovebox firmware for the M-VAVE FM-1, to sketch whole songs on the device. Five tracks, four sections
- * of sixteen steps, an arrangement, a recorder, the sound engine (engine.c) and the screens of design/v2.
+ * of sixteen steps, an arrangement, a recorder, the sound engine (engine.c) and the screens of design/ (exported to design/screens).
  * Part of the unity build (device/unity.c, host/plat_host.c), after the platform: gfx.c and announce.c are in scope.
  * Build: BEBUX_EN for the English firmware; otherwise Spanish. Sound and effect terms are English in both. */
 #pragma GCC diagnostic ignored "-Wmissing-field-initializers"   /* (the knob tables name only what they set) */
@@ -693,6 +693,77 @@ static void band_begin(int32_t top, int32_t h)
     band_y1 = top + h;
 }
 
+/* ---- the simulator only: "svg FILE" writes the screen as vector shapes and text (for Figma) ---- */
+#ifdef PLAT_HOST
+static FILE *svg_f;
+static int svg_mute;                    /* > 0: what is drawing now is already written (a letter's accent) */
+static char *svg_seen[4096];            /* each band draws the screen again: every element once */
+static int svg_nseen;
+static void svg_put(const char *el)
+{
+    int i;
+    if (!svg_f || svg_mute)
+        return;
+    for (i = 0; i < svg_nseen; i++)
+        if (!strcmp(svg_seen[i], el))
+            return;
+    if (svg_nseen < 4096)
+        svg_seen[svg_nseen++] = strdup(el);
+    fprintf(svg_f, "  %s\n", el);
+}
+static const char *svg_col(uint16_t c)
+{
+    static char b[4][8];
+    static int k;
+    unsigned r = (c >> 11) & 31u, g = (c >> 5) & 63u, bl = c & 31u;
+    k = (k + 1) & 3;
+    snprintf(b[k], 8, "#%02X%02X%02X", (r * 255u + 15u) / 31u, (g * 255u + 31u) / 63u, (bl * 255u + 15u) / 31u);
+    return b[k];
+}
+static void svg_rrect(float x, float y, float w, float h, float r, uint16_t c, float t)
+{
+    char el[256];
+    if (!svg_f || svg_mute)
+        return;
+    if (r > w * 0.5f) r = w * 0.5f;
+    if (r > h * 0.5f) r = h * 0.5f;
+    if (t > 0.0f)
+        snprintf(el, sizeof el, "<rect x=\"%.2f\" y=\"%.2f\" width=\"%.2f\" height=\"%.2f\" rx=\"%.2f\" fill=\"none\" "
+                 "stroke=\"%s\" stroke-width=\"%.2f\"/>", x + t * 0.5f, y + t * 0.5f, w - t, h - t,
+                 r > t * 0.5f ? r - t * 0.5f : 0.0f, svg_col(c), t);
+    else if (fm_fabsf(w - h) < 0.01f && r >= w * 0.5f - 0.01f)
+        snprintf(el, sizeof el, "<circle cx=\"%.2f\" cy=\"%.2f\" r=\"%.2f\" fill=\"%s\"/>", x + w * 0.5f, y + h * 0.5f,
+                 w * 0.5f, svg_col(c));
+    else
+        snprintf(el, sizeof el, "<rect x=\"%.2f\" y=\"%.2f\" width=\"%.2f\" height=\"%.2f\" rx=\"%.2f\" fill=\"%s\"/>",
+                 x, y, w, h, r, svg_col(c));
+    svg_put(el);
+}
+static void svg_line(float ax, float ay, float bx, float by, float t, uint16_t c)
+{
+    char el[256];
+    if (!svg_f || svg_mute)
+        return;
+    snprintf(el, sizeof el, "<line x1=\"%.2f\" y1=\"%.2f\" x2=\"%.2f\" y2=\"%.2f\" stroke=\"%s\" stroke-width=\"%.2f\" "
+             "stroke-linecap=\"round\"/>", ax, ay, bx, by, svg_col(c), t);
+    svg_put(el);
+}
+static void g_rect(int32_t x, int32_t y, int32_t w, int32_t h, uint16_t c)
+{
+    if (svg_f && !svg_mute && w > 0 && h > 0) {
+        char el[160];
+        snprintf(el, sizeof el, "<rect x=\"%d\" y=\"%d\" width=\"%d\" height=\"%d\" fill=\"%s\"/>", (int)x, (int)y,
+                 (int)w, (int)h, svg_col(c));
+        svg_put(el);
+    }
+    cv_rect(x, y, w, h, c);
+}
+#else
+#define svg_rrect(x, y, w, h, r, c, t) ((void)0)
+#define svg_line(ax, ay, bx, by, t, c) ((void)0)
+#define g_rect cv_rect
+#endif
+
 static inline uint16_t mix565(uint16_t a, uint16_t b, int t)   /* t 0..256: a → b */
 {
     int r = ((a >> 11) * (256 - t) + (b >> 11) * t) >> 8, g = (((a >> 5) & 63) * (256 - t) + ((b >> 5) & 63) * t) >> 8;
@@ -713,6 +784,7 @@ static void g_rrect(float x, float y, float w, float h, float r, uint16_t c, flo
 {
     int32_t y0 = (int32_t)y, y1 = (int32_t)(y + h + 1.0f), x0 = (int32_t)x, x1 = (int32_t)(x + w + 1.0f), i, j;
     float cx = x + w * 0.5f, cy = y + h * 0.5f, hw = w * 0.5f - r, hh = h * 0.5f - r;
+    svg_rrect(x, y, w, h, r, c, t);
     if (y0 < band_y0)
         y0 = band_y0;
     if (y1 > band_y1)
@@ -746,6 +818,7 @@ static void g_line(float ax, float ay, float bx, float by, float t, uint16_t c)
     int32_t x0 = (int32_t)fm_minf(ax, bx) - (int32_t)t - 1, x1 = (int32_t)fm_maxf(ax, bx) + (int32_t)t + 2;
     int32_t y0 = (int32_t)fm_minf(ay, by) - (int32_t)t - 1, y1 = (int32_t)fm_maxf(ay, by) + (int32_t)t + 2, i, j;
     float dx = bx - ax, dy = by - ay, ll = dx * dx + dy * dy, hr = t * 0.5f;
+    svg_line(ax, ay, bx, by, t, c);
     if (y0 < band_y0)
         y0 = band_y0;
     if (y1 > band_y1)
@@ -874,10 +947,95 @@ static int32_t tw(const felucca_font_t *f, const char *s)
     }
     return w;
 }
+#ifdef PLAT_HOST
+/* the text as SVG text in Barlow Semi Condensed (the faces and sizes the firmware's fonts come from); the arrow,
+ * play and rec signs, which Barlow lacks, as shapes */
+static void svg_text(int32_t x, int32_t y, const felucca_font_t *f, const char *s, uint16_t c)
+{
+    static const uint8_t BASE[6] = {10, 12, 13, 13, 19, 25}, PX[6] = {10, 12, 15, 15, 23, 31};
+    static const short WGHT[6] = {600, 600, 500, 700, 600, 700};
+    int fi = font_i(f);
+    char run[512], el[1024];
+    int n = 0;
+    int32_t rx = x;
+    if (!svg_f || svg_mute)
+        return;
+    for (;;) {
+        const char *p = s;
+        char b;
+        int m, w;
+        if (*s)
+            s = uchar(s, &b, &m);
+        if (!*p || (m >= 5 && m <= 7)) {     /* the end of a run */
+            int k = 0;
+            while (k < n && run[k] == ' ')
+                k++;
+            if (k < n) {
+                int32_t lead = 0, i;
+                char esc[700], *e = esc;
+                for (i = 0; i < k; i++)
+                    lead += adv(f, ' ');
+                for (i = k; i < n && e < esc + sizeof esc - 8; i++) {
+                    if (run[i] == '&') { memcpy(e, "&amp;", 5); e += 5; }
+                    else if (run[i] == '<') { memcpy(e, "&lt;", 4); e += 4; }
+                    else if (run[i] == '>') { memcpy(e, "&gt;", 4); e += 4; }
+                    else *e++ = run[i];
+                }
+                *e = 0;
+                snprintf(el, sizeof el, "<text x=\"%d\" y=\"%d\" font-family=\"Barlow Semi Condensed\" font-weight=\"%d\" "
+                         "font-size=\"%d\" fill=\"%s\" xml:space=\"preserve\">%s</text>", (int)(rx + lead),
+                         (int)(y + BASE[fi]), WGHT[fi], PX[fi], svg_col(c), esc);
+                svg_put(el);
+            }
+            n = 0;
+            if (!*p)
+                return;
+        }
+        w = mark_w(f, m, b);
+        if (m >= 5 && m <= 7) {
+            float cx = (float)x + (float)w * 0.5f, cy = (float)y + ((float)met[fi].cap + (float)f->h * 0.72f) * 0.5f;
+            float r = (float)f->h * 0.24f;
+            if (m == 6) {
+                snprintf(el, sizeof el, "<path d=\"M%.2f %.2fL%.2f %.2fL%.2f %.2fZ\" fill=\"%s\"/>", cx - r * 0.55f,
+                         cy - r, cx + r * 1.2f, cy, cx - r * 0.55f, cy + r, svg_col(c));
+                svg_put(el);
+            } else if (m == 7)
+                svg_rrect(cx - r * 0.85f, cy - r * 0.85f, r * 1.7f, r * 1.7f, r * 0.85f, c, 0.0f);
+            else {
+                float t = fm_maxf(1.2f, (float)f->h / 15.0f);
+                svg_line(cx - r, cy, cx + r, cy, t, c);
+                svg_line(cx + r * 0.2f, cy - r * 0.7f, cx + r, cy, t, c);
+                svg_line(cx + r * 0.2f, cy + r * 0.7f, cx + r, cy, t, c);
+            }
+            x += w;
+            rx = x;
+            continue;
+        }
+        if (n == 0)
+            rx = x;
+        if (n < (int)sizeof run - 4) {         /* the letter as it was written (UTF-8) */
+            int len = (int)(s - p);
+            memcpy(run + n, p, (size_t)len);
+            n += len;
+        }
+        x += w;
+    }
+}
+#endif
 static int32_t tx(int32_t x, int32_t y, const felucca_font_t *f, const char *s, uint16_t c)
 {
     int fi = font_i(f);
     float sc = (float)f->h / 15.0f;
+#ifdef PLAT_HOST
+    int32_t end;
+    if (svg_f && !svg_mute) {
+        svg_text(x, y, f, s, c);
+        svg_mute++;
+        end = tx(x, y, f, s, c);
+        svg_mute--;
+        return end;
+    }
+#endif
     if (y + (int32_t)f->h <= band_y0 || y >= band_y1)
         return x + tw(f, s);
     while (*s) {
@@ -902,7 +1060,7 @@ static int32_t tx(int32_t x, int32_t y, const felucca_font_t *f, const char *s, 
                 for (j = (int32_t)(cy - r); j <= (int32_t)(cy + r); j++) {
                     float half = (r - fm_fabsf((float)j + 0.5f - cy)) * 1.1f;
                     if (half > 0.0f)
-                        cv_rect((int32_t)(cx - r * 0.55f), j, (int32_t)(half * 1.6f) + 1, 1, c);
+                        g_rect((int32_t)(cx - r * 0.55f), j, (int32_t)(half * 1.6f) + 1, 1, c);
                 }
             } else
                 g_disc(cx, cy, r * 0.85f, c);
@@ -1088,8 +1246,8 @@ static void knobs_draw(int32_t y, const kcol_t *k, uint16_t ink, uint16_t dim)
             tx(x, y + 16, &FONT_B, k[i].val, ink);
         else
             txf(x, y + 17, &FONT_XS, k[i].val, ink, w);
-        cv_rect(x, y + 38, w - 2, 2, dim);
-        cv_rect(x, y + 38, (w - 2) * k[i].frac / 127, 2, ink);
+        g_rect(x, y + 38, w - 2, 2, dim);
+        g_rect(x, y + 38, (w - 2) * k[i].frac / 127, 2, ink);
     }
 }
 
@@ -1169,6 +1327,10 @@ static int list_draw(list_t *l, int32_t y0, item_fn item, uint16_t valc)
             c = GREY(DIST_GREY[d > 4 ? 4 : d]);
             lab[0] = val[0] = 0;
             item(i, lab, val);
+#ifdef PLAT_HOST
+            if (y + LIST_PITCH <= clip0 || y >= clip1)   /* (the SVG: the rows the window hides are left out) */
+                svg_mute++;
+#endif
             {
                 const felucca_font_t *vf = i == l->sel ? &FONT_B : &FONT_S;
                 int32_t vw = val[0] ? tw(vf, val) : 0;
@@ -1178,6 +1340,10 @@ static int list_draw(list_t *l, int32_t y0, item_fn item, uint16_t valc)
                 if (val[0])
                     txrf(GX1, y + 7, vf, val, i == l->sel ? valc : c, 96);
             }
+#ifdef PLAT_HOST
+            if (y + LIST_PITCH <= clip0 || y >= clip1)
+                svg_mute--;
+#endif
         }
         {
             float my = (float)y0 + (l->mark - top) * LIST_PITCH + 4.0f;
@@ -1830,12 +1996,12 @@ static void draw_grabar(void)
         int32_t gx = GX0, gy = ROW_BODY - 2, gw = GW, gh = 100, u64 = GRID_64[song.qgrid & 3u], p64;
         float sw = (float)gw / (float)NSTEP;
         for (i = 0; i <= 4; i++)
-            cv_rect(gx, gy + i * gh / 4, gw, 1, faint);
+            g_rect(gx, gy + i * gh / 4, gw, 1, faint);
         for (p64 = 0; p64 < NSTEP * 4; p64 += u64) {
             int32_t x = gx + (int32_t)((float)p64 * sw / 4.0f);
-            cv_rect(x, gy, 1, gh, p64 == 0 ? C_INK : p64 % 16 == 0 ? mid : faint);
+            g_rect(x, gy, 1, gh, p64 == 0 ? C_INK : p64 % 16 == 0 ? mid : faint);
         }
-        cv_rect(gx + gw - 1, gy, 1, gh, faint);
+        g_rect(gx + gw - 1, gy, 1, gh, faint);
         if (len < NSTEP)                 /* past the section's length: shaded */
             g_rrect((float)gx + (float)len * sw, (float)gy, (float)(NSTEP - len) * sw, (float)gh, 0.0f, faint, 0.0f);
         for (i = 0; i < NSTEP; i++) {
@@ -1850,7 +2016,7 @@ static void draw_grabar(void)
         }
         if (sq.playing) {
             int32_t x = gx + (int32_t)(((float)sq.step + (float)sq.sub / 4.0f) * sw);
-            cv_rect(x, gy - 4, 2, gh + 8, C_INK);
+            g_rect(x, gy - 4, 2, gh + 8, C_INK);
         } else {
             g_rrect((float)gx + (float)ui.cur * sw, (float)gy - 4, sw, (float)gh + 8, 3.0f, C_INK, 1.2f);
         }
@@ -1883,7 +2049,7 @@ static void draw_env(void)
     dx = ax + d / 127.0f * (float)w * 0.25f;
     sx = (float)(x + w) - 4.0f - (float)w * 0.25f;
     rx = sx + r / 127.0f * (float)w * 0.24f;
-    cv_rect(x, (int32_t)bot, w, 1, mix565(bg, C_INK, 60));
+    g_rect(x, (int32_t)bot, w, 1, mix565(bg, C_INK, 60));
     g_line((float)x + 4.0f, bot, ax, top, 2.2f, C_INK);
     g_line(ax, top, dx, sy, 2.2f, C_INK);
     g_line(dx, sy, sx, sy, 2.2f, C_INK);
@@ -1902,7 +2068,7 @@ static void draw_filtro(void)
     ui.page[S_FILTRO] = s->ftype;
     card_head(TR("Filtro", "Filter"), bg);
     plot_frame(&x, &y, &w, &h);
-    cv_rect(x, y + h - 4, w, 1, mix565(bg, C_INK, 60));
+    g_rect(x, y + h - 4, w, 1, mix565(bg, C_INK, 60));
     for (i = 0; i <= 48; i++) {          /* the response, roughly: a corner at the cutoff and a peak for RES */
         float f = (float)i / 48.0f, c = (float)s->cutoff / 127.0f, q = (float)s->res / 127.0f, dist = (f - c) * 8.0f, mag;
         if (s->ftype == 0)
@@ -1933,7 +2099,7 @@ static void draw_lfo(void)
     card_begin(&bg);
     card_head("LFO", bg);
     plot_frame(&x, &y, &w, &h);
-    cv_rect(x, y + h / 2, w, 1, mix565(bg, C_INK, 60));
+    g_rect(x, y + h / 2, w, 1, mix565(bg, C_INK, 60));
     for (i = 0; i <= 64; i++) {
         float ph = (float)i / 64.0f * cyc, f = ph - fm_floorf(ph), v;
         switch (s->lshape) {
@@ -3106,6 +3272,31 @@ void app_file_changed(uint32_t obj)
 }
 
 #ifdef PLAT_HOST
+#ifdef PLAT_HOST
+/* svg FILE: the screen as it is now, as an SVG of 240 x 240 (rectangles, circles, lines and text) */
+int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, const char *d)
+{
+    char path[512];
+    int i;
+    (void)b, (void)c, (void)d;
+    if (strcmp(cmd, "svg"))
+        return 0;
+    snprintf(path, sizeof path, "%s/%s", plat_host_dir, a);
+    svg_f = fopen(path, "w");
+    if (!svg_f)
+        return 1;
+    fprintf(svg_f, "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"240\" viewBox=\"0 0 240 240\">\n"
+            "  <rect x=\"0\" y=\"0\" width=\"240\" height=\"240\" fill=\"#000000\"/>\n");
+    ui_redraw(0, 240);
+    fprintf(svg_f, "</svg>\n");
+    fclose(svg_f);
+    svg_f = 0;
+    for (i = 0; i < svg_nseen; i++)
+        free(svg_seen[i]);
+    svg_nseen = 0;
+    return 1;
+}
+#endif
 int app_expect(const char *what, int *got)
 {
     if (!strcmp(what, "screen"))

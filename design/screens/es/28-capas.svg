@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">CAPAS</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FF5929"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#FF5929"/>
+  <rect x="18.75" y="36.75" width="54.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Capas</text>
+  <text x="18" y="113" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">En construcción</text>
+  <text x="18" y="139" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">Capas sobre el loop</text>
+  <text x="18" y="216" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#000000" xml:space="preserve">HOME VUELVE A TEMA</text>
+</svg>

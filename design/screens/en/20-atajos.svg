@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">SAVE</text>
+  <text x="45" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#D6E3CE" xml:space="preserve">VERIFIED</text>
+  <rect x="15.00" y="30.00" width="13.00" height="15.00" rx="4.00" fill="#9CC2E6"/>
+  <rect x="31.00" y="30.00" width="13.00" height="15.00" rx="4.00" fill="#FF5929"/>
+  <rect x="47.00" y="30.00" width="13.00" height="15.00" rx="4.00" fill="#FF5929"/>
+  <rect x="72.00" y="30.00" width="13.00" height="15.00" rx="4.00" fill="#A59ACE"/>
+  <rect x="88.00" y="30.00" width="13.00" height="15.00" rx="4.00" fill="#A59ACE"/>
+  <rect x="113.00" y="30.00" width="13.00" height="15.00" rx="4.00" fill="#EFA2B5"/>
+  <rect x="129.00" y="30.00" width="13.00" height="15.00" rx="4.00" fill="#EFA2B5"/>
+  <rect x="145.00" y="30.00" width="13.00" height="15.00" rx="4.00" fill="#EFA2B5"/>
+  <rect x="170.00" y="30.00" width="13.00" height="15.00" rx="4.00" fill="#E6E7E6"/>
+  <rect x="186.00" y="30.00" width="13.00" height="15.00" rx="4.00" fill="#E6E7E6"/>
+  <rect x="211.75" y="30.75" width="11.50" height="13.50" rx="3.25" fill="none" stroke="#FFFFFF" stroke-width="1.50"/>
+  <circle cx="20.00" cy="60.00" r="4.00" fill="#9CC2E6"/>
+  <text x="32" y="66" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">OP1</text>
+  <text x="78" y="66" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Arrangement</text>
+  <circle cx="20.00" cy="75.00" r="4.00" fill="#FF5929"/>
+  <text x="32" y="81" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">OP2</text>
+  <text x="78" y="81" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Layers</text>
+  <circle cx="20.00" cy="90.00" r="4.00" fill="#FF5929"/>
+  <text x="32" y="96" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">OP3</text>
+  <text x="78" y="96" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Automation</text>
+  <circle cx="20.00" cy="108.00" r="4.00" fill="#A59ACE"/>
+  <text x="32" y="114" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">OP4</text>
+  <text x="78" y="114" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Instrument</text>
+  <circle cx="20.00" cy="123.00" r="4.00" fill="#A59ACE"/>
+  <text x="32" y="129" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">OP5</text>
+  <text x="78" y="129" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Pedals</text>
+  <circle cx="20.00" cy="141.00" r="4.00" fill="#EFA2B5"/>
+  <text x="32" y="147" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">OP6</text>
+  <text x="78" y="147" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Performance</text>
+  <circle cx="20.00" cy="156.00" r="4.00" fill="#EFA2B5"/>
+  <text x="32" y="162" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">7</text>
+  <text x="78" y="162" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Stage</text>
+  <circle cx="20.00" cy="171.00" r="4.00" fill="#EFA2B5"/>
+  <text x="32" y="177" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">8</text>
+  <text x="78" y="177" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Mix</text>
+  <circle cx="20.00" cy="189.00" r="4.00" fill="#E6E7E6"/>
+  <text x="32" y="195" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">MONO</text>
+  <text x="78" y="195" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Settings</text>
+  <circle cx="20.00" cy="204.00" r="4.00" fill="#E6E7E6"/>
+  <text x="32" y="210" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">POLY</text>
+  <text x="78" y="210" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Colours</text>
+  <rect x="16.60" y="218.60" width="6.80" height="6.80" rx="3.40" fill="none" stroke="#FFFFFF" stroke-width="1.20"/>
+  <text x="32" y="228" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#8C8E8C" xml:space="preserve">LAST</text>
+  <text x="78" y="228" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#FFFFFF" xml:space="preserve">Panic</text>
+</svg>

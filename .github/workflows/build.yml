@@ -49,6 +49,13 @@ jobs:
             app/build/host/bebux_host "$s" build/screens
           done
 
+      - name: Design export (design/screens, SVG for Figma)
+        run: |
+          base/.venv/bin/python design/export.py
+          if ! git diff --quiet -- 'design/screens/*.svg'; then
+            echo "::warning::design/screens is out of date: run python3 design/export.py and commit it"
+          fi
+
       - name: Tests (simulator)
         run: python3 app/tests/run_tests.py build/tests
 
@@ -72,3 +79,4 @@ jobs:
           path: |
             build/screens/*.png
             build/tests/report.txt
+            design/screens/**/*.svg

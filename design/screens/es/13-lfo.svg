@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <rect x="0" y="0" width="240" height="240" fill="#000000"/>
+  <text x="12" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#949694" xml:space="preserve">LFO</text>
+  <text x="210" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">110</text>
+  <path d="M198.52 8.30L204.82 11.90L198.52 15.50Z" fill="#FF5929"/>
+  <rect x="163.60" y="3.60" width="22.80" height="15.80" rx="7.90" fill="none" stroke="#5A595A" stroke-width="1.20"/>
+  <text x="169" y="17" font-family="Barlow Semi Condensed" font-weight="600" font-size="12" fill="#FFFFFF" xml:space="preserve">P2</text>
+  <rect x="6.00" y="24.00" width="228.00" height="210.00" rx="14.00" fill="#A59ACE"/>
+  <rect x="18.75" y="36.75" width="40.50" height="21.50" rx="10.75" fill="none" stroke="#000000" stroke-width="1.50"/>
+  <text x="28" y="53" font-family="Barlow Semi Condensed" font-weight="500" font-size="15" fill="#000000" xml:space="preserve">LFO</text>
+  <rect x="18" y="118" width="204" height="1" fill="#7B759C"/>
+  <line x1="18.00" y1="118.00" x2="21.19" y2="115.48" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="21.19" y1="115.48" x2="24.38" y2="113.09" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="24.38" y1="113.09" x2="27.56" y2="110.93" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="27.56" y1="110.93" x2="30.75" y2="109.12" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="30.75" y1="109.12" x2="33.94" y2="107.75" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="33.94" y1="107.75" x2="37.12" y2="106.88" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="37.12" y1="106.88" x2="40.31" y2="106.56" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="40.31" y1="106.56" x2="43.50" y2="106.79" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="43.50" y1="106.79" x2="46.69" y2="107.58" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="46.69" y1="107.58" x2="49.88" y2="108.87" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="49.88" y1="108.87" x2="53.06" y2="110.62" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="53.06" y1="110.62" x2="56.25" y2="112.72" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="56.25" y1="112.72" x2="59.44" y2="115.09" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="59.44" y1="115.09" x2="62.62" y2="117.59" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="62.62" y1="117.59" x2="65.81" y2="120.12" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="65.81" y1="120.12" x2="69.00" y2="122.54" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="69.00" y1="122.54" x2="72.19" y2="124.74" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="72.19" y1="124.74" x2="75.38" y2="126.61" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="75.38" y1="126.61" x2="78.56" y2="128.06" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="78.56" y1="128.06" x2="81.75" y2="129.01" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="81.75" y1="129.01" x2="84.94" y2="129.43" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="84.94" y1="129.43" x2="88.12" y2="129.28" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="88.12" y1="129.28" x2="91.31" y2="128.58" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="91.31" y1="128.58" x2="94.50" y2="127.37" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="94.50" y1="127.37" x2="97.69" y2="125.69" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="97.69" y1="125.69" x2="100.88" y2="123.64" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="100.88" y1="123.64" x2="104.06" y2="121.31" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="104.06" y1="121.31" x2="107.25" y2="118.81" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="107.25" y1="118.81" x2="110.44" y2="116.28" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="110.44" y1="116.28" x2="113.62" y2="113.83" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="113.62" y1="113.83" x2="116.81" y2="111.59" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="116.81" y1="111.59" x2="120.00" y2="109.66" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="120.00" y1="109.66" x2="123.19" y2="108.14" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="123.19" y1="108.14" x2="126.38" y2="107.10" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="126.38" y1="107.10" x2="129.56" y2="106.60" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="129.56" y1="106.60" x2="132.75" y2="106.66" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="132.75" y1="106.66" x2="135.94" y2="107.27" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="135.94" y1="107.27" x2="139.12" y2="108.41" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="139.12" y1="108.41" x2="142.31" y2="110.01" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="142.31" y1="110.01" x2="145.50" y2="112.01" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="145.50" y1="112.01" x2="148.69" y2="114.31" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="148.69" y1="114.31" x2="151.88" y2="116.78" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="151.88" y1="116.78" x2="155.06" y2="119.32" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="155.06" y1="119.32" x2="158.25" y2="121.78" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="158.25" y1="121.78" x2="161.44" y2="124.07" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="161.44" y1="124.07" x2="164.62" y2="126.06" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="164.62" y1="126.06" x2="167.81" y2="127.65" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="167.81" y1="127.65" x2="171.00" y2="128.77" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="171.00" y1="128.77" x2="174.19" y2="129.36" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="174.19" y1="129.36" x2="177.38" y2="129.39" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="177.38" y1="129.39" x2="180.56" y2="128.87" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="180.56" y1="128.87" x2="183.75" y2="127.81" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="183.75" y1="127.81" x2="186.94" y2="126.27" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="186.94" y1="126.27" x2="190.12" y2="124.33" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="190.12" y1="124.33" x2="193.31" y2="122.08" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="193.31" y1="122.08" x2="196.50" y2="119.62" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="196.50" y1="119.62" x2="199.69" y2="117.09" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="199.69" y1="117.09" x2="202.88" y2="114.60" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="202.88" y1="114.60" x2="206.06" y2="112.28" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="206.06" y1="112.28" x2="209.25" y2="110.24" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="209.25" y1="110.24" x2="212.44" y2="108.58" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="212.44" y1="108.58" x2="215.62" y2="107.38" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="215.62" y1="107.38" x2="218.81" y2="106.70" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <line x1="218.81" y1="106.70" x2="222.00" y2="106.58" stroke="#000000" stroke-width="2.20" stroke-linecap="round"/>
+  <text x="18" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">RATE</text>
+  <text x="18" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">31</text>
+  <rect x="18" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="18" y="216" width="13" height="2" fill="#000000"/>
+  <text x="69" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#000000" xml:space="preserve">DEPTH</text>
+  <text x="69" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">15</text>
+  <rect x="69" y="216" width="44" height="2" fill="#736D94"/>
+  <rect x="69" y="216" width="6" height="2" fill="#000000"/>
+  <text x="120" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">SHAPE</text>
+  <text x="120" y="208" font-family="Barlow Semi Condensed" font-weight="600" font-size="23" fill="#000000" xml:space="preserve">Sine</text>
+  <rect x="120" y="216" width="44" height="2" fill="#736D94"/>
+  <text x="171" y="188" font-family="Barlow Semi Condensed" font-weight="600" font-size="10" fill="#312D3A" xml:space="preserve">DEST</text>
+  <text x="171" y="207" font-family="Barlow Semi Condensed" font-weight="700" font-size="15" fill="#000000" xml:space="preserve">Pitch</text>
+  <rect x="171" y="216" width="44" height="2" fill="#736D94"/>
+</svg>

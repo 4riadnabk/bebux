@@ -1,8 +1,8 @@
 # Plan de Bebux
 
-Diseño de referencia: `design/v2/project/` (un archivo por pantalla, generados por `design/v2/gen5.py`). Cada
+Diseño de referencia: `design/concept/v2/project/` (un archivo por pantalla, generados por `design/concept/v2/gen5.py`). Cada
 pantalla mide 240×240 en el FM-1; los archivos la muestran al doble (480×480). La primera versión del diseño
-quedó en `design/v1/` solo como historia.
+quedó en `design/concept/v1/` solo como historia.
 
 ## Idiomas
 
@@ -48,7 +48,7 @@ Se cambian en **Colores** (HOME + POLY).
 Variante **B**: el renglón elegido queda fijo en el centro y la lista se desliza (se frena en los extremos). El
 elegido crece 1–2 pt y se ve más claro (blanco sobre negro) o más oscuro y en negrita (sobre las tarjetas de
 color). Los demás se aclaran según la distancia. Animación tipo iPod viejo: ~180 ms, con tamaños de letra
-intermedios pre-dibujados al compilar. Prototipo interactivo: `design/v2/project/V2-SelectorB.dc.html`.
+intermedios pre-dibujados al compilar. Prototipo interactivo: `design/concept/v2/project/V2-SelectorB.dc.html`.
 
 ## Sonido: Circuitos y Pedales
 
