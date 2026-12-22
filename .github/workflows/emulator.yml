@@ -36,7 +36,9 @@ jobs:
           actions-cache-folder: emsdk-cache
 
       - name: Emulator (WebAssembly)
-        run: base/.venv/bin/python base/tools/build.py app --web
+        run: |
+          base/.venv/bin/python base/tools/build.py app --web
+          python3 app/web/device_colors.py app/build/emu/index.html
 
       - uses: actions/upload-pages-artifact@v3
         with:

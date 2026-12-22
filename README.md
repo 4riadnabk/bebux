@@ -6,6 +6,13 @@ of the chip for sound.
 
 [Leer en español](README.es.md)
 
+<p align="center">
+  <a href="https://4riadnabk.github.io/bebux/"><img src="docs/img/fm1.png" width="392" alt="The M-VAVE FM-1: an off-white body with black knobs, a small screen, two rows of blue buttons and a blue keyboard"></a>
+</p>
+
+**[Try Bebux in your browser →](https://4riadnabk.github.io/bebux/)** The emulator shows this same panel: click
+the knobs, buttons and keys, or play it from your computer's keyboard or a MIDI keyboard.
+
 **Status: in progress.** The screens, navigation, sequencer, recorder and sound engines run on the simulator
 and in the [browser emulator](https://4riadnabk.github.io/bebux/); testing on the device is next. The plan is in
 [`docs/plan.md`](docs/plan.md) (in Spanish).

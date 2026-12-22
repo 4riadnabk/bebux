@@ -5,6 +5,13 @@ secciones, arreglo, grabación y una interfaz liviana para que la mayor parte de
 
 [Read in English](README.md)
 
+<p align="center">
+  <a href="https://4riadnabk.github.io/bebux/"><img src="docs/img/fm1.png" width="392" alt="El M-VAVE FM-1: cuerpo blanco con perillas negras, una pantalla chica, dos filas de botones azules y un teclado azul"></a>
+</p>
+
+**[Probá Bebux en el navegador →](https://4riadnabk.github.io/bebux/)** El emulador muestra este mismo panel: hacé
+clic en las perillas, los botones y las teclas, o tocalo con el teclado de la compu o con un teclado MIDI.
+
 **Estado:** en desarrollo. Las pantallas, la navegación, el secuenciador, la grabación y los motores de sonido
 funcionan en el simulador y en el [emulador del navegador](https://4riadnabk.github.io/bebux/); lo próximo es
 probarlo en el aparato. Hay dos versiones: **bebux-es** (español) y **bebux-en** (inglés).
