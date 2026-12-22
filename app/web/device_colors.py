@@ -14,6 +14,7 @@ CSS = """<style id="bebux-device">
         --panel-dim-black: #7a99b9; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ground: #161a20; --accent: #8fb3da; --card: #20262e; } }
 :root[data-theme="dark"] { --ground: #161a20; --accent: #8fb3da; --card: #20262e; }
+.start { background: rgba(30, 45, 65, .16); }
 .start button { background: #3f6082; color: #ffffff; }
 </style>
 """
