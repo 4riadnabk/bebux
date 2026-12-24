@@ -1,0 +1,103 @@
+# Bebux's site on GitHub Pages, https://4riadnabk.github.io/bebux/ (fm1-base's tools/make_site.py):
+#
+#   /            what Bebux is, and the ways in (app/site/landing.md)
+#   /emu/        Bebux in the browser, in the FM-1's colours (app/web/device_colors.py), from this commit
+#   /install/    the web installer (Chrome or Edge): the latest release's package, M-VAVE's firmware back,
+#                Report a problem (the crash records), recovering an FM-1 that won't start
+#   /backup/     the song to a .bebux file and back
+#   /manual/     docs/MANUAL.md, once there is one
+#   /firmware/   the latest release's package, to download
+#
+# Every push builds the emulator (a check); main and every release publish. Pages: Settings → Pages → Source:
+# GitHub Actions (once).
+name: site
+
+on:
+  push:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [release]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Emulator and site
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: recursive
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.ref }}
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Python packages (fm1-base's uv.lock, hash-checked)
+        run: uv sync --frozen --project base
+
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 3.1.74
+          actions-cache-folder: emsdk-cache
+
+      - name: The latest release's package
+        id: rel
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=$(gh release view --json tagName --jq .tagName 2>/dev/null || true)
+          if [ -z "$tag" ]; then echo "no release yet: the emulator alone"; echo "version=" >> "$GITHUB_OUTPUT"; exit 0; fi
+          v=${tag#v}
+          mkdir -p build/pkg
+          gh release download "$tag" --dir build/pkg --pattern "bebux-$v.fwsc"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      - name: Emulator (WebAssembly), in the FM-1's colours
+        run: |
+          if [ -n "${{ steps.rel.outputs.version }}" ]; then
+            base/.venv/bin/python base/tools/build.py app --web --release "${{ steps.rel.outputs.version }}"
+          else
+            base/.venv/bin/python base/tools/build.py app --web
+          fi
+          python3 app/web/device_colors.py app/build/emu/index.html
+
+      - name: The site
+        run: |
+          set -euo pipefail
+          v="${{ steps.rel.outputs.version }}"
+          if [ -n "$v" ]; then
+            base/.venv/bin/python base/tools/make_site.py app "build/pkg/bebux-$v.fwsc" "$v" build/site
+            python3 app/web/device_colors.py build/site/emu/index.html
+          else
+            mkdir -p build/site && cp -R app/build/emu/. build/site/
+          fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/site
+
+  deploy:
+    name: Publish on GitHub Pages
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_run'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

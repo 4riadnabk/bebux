@@ -7,14 +7,17 @@ of the chip for sound.
 [Leer en español](README.es.md)
 
 <p align="center">
-  <a href="https://4riadnabk.github.io/bebux/"><img src="docs/img/fm1.png" width="392" alt="The M-VAVE FM-1: an off-white body with black knobs, a small screen, two rows of blue buttons and a blue keyboard"></a>
+  <a href="https://4riadnabk.github.io/bebux/emu/"><img src="docs/img/fm1.png" width="392" alt="The M-VAVE FM-1: an off-white body with black knobs, a small screen, two rows of blue buttons and a blue keyboard"></a>
 </p>
 
-**[Try Bebux in your browser →](https://4riadnabk.github.io/bebux/)** The emulator shows this same panel: click
+**[Try Bebux in your browser →](https://4riadnabk.github.io/bebux/emu/)** The emulator shows this same panel: click
 the knobs, buttons and keys, or play it from your computer's keyboard or a MIDI keyboard.
 
+**[Install it on your FM-1 →](https://4riadnabk.github.io/bebux/install/)** from Chrome or Edge, over USB. Everything else (backing up your
+song, going back to M-VAVE's firmware, reporting a problem) is on [Bebux's site](https://4riadnabk.github.io/bebux/).
+
 **Status: in progress.** The screens, navigation, sequencer, recorder and sound engines run on the simulator
-and in the [browser emulator](https://4riadnabk.github.io/bebux/); testing on the device is next. The plan is in
+and in the [browser emulator](https://4riadnabk.github.io/bebux/emu/); testing on the device is next. The plan is in
 [`docs/plan.md`](docs/plan.md) (in Spanish).
 
 ## What it is for
@@ -93,10 +96,12 @@ Sound and effect terms (Cutoff, Attack, Delay, Reverb, Mix…) are in English in
 
 ## Build
 
-Every push builds on GitHub Actions (`.github/workflows/build.yml`) and leaves two downloads:
-
-- **bebux-firmware**: the `.fwsc` package that installs on the FM-1.
-- **bebux-screens**: screenshots from the simulator.
+Every push builds and tests on GitHub Actions (`.github/workflows/build.yml`), and `site.yml` publishes the
+emulator and the site. A release is a tag: `git tag v0.1.0 && git push origin v0.1.0` builds both languages on
+GitHub with the shared FM-1 builder (`release.yml`, [zvenson/fm1-build](https://github.com/zvenson/fm1-build)),
+runs the tests, signs where every package came from, and publishes them on the
+[releases page](https://github.com/4riadnabk/bebux/releases); the site's installer then installs that version.
+To check a package: `gh attestation verify bebux-0.1.0.fwsc --repo 4riadnabk/bebux`.
 
 On Linux or macOS:
 
@@ -111,8 +116,10 @@ The simulator runs the same app as the device. A command script (`app/tests/*.tx
 
 ## Install
 
-Install the `.fwsc` with fm1-base's web installer, from Chrome or Edge on a computer, over a USB data cable.
-Back up your FM-1 first. To go back to the factory firmware, use M-VAVE's official updater.
+Use the [installer](https://4riadnabk.github.io/bebux/install/) on Bebux's site, from Chrome or Edge on a computer, over a USB data cable. Back
+up first on the [Backup page](https://4riadnabk.github.io/bebux/backup/): it saves the song to a `.bebux` file and puts it back. The installer
+also puts M-VAVE's firmware back, and reads the FM-1's crash records to report a problem. Every version, in Spanish
+(`bebux-X.Y.fwsc`) and English (`bebux-en-X.Y.fwsc`), is on the [releases page](https://github.com/4riadnabk/bebux/releases).
 
 ## Roadmap
 

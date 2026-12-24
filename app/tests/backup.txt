@@ -1,0 +1,31 @@
+# Backup and restore (fm1.toml backup = true): a backup holds the song; a restore puts it back, and only stopped
+wait 600
+expect bpm 110
+turn K1 10
+wait 100
+expect bpm 120
+expect dirty 1
+# a backup while stopped saves the unsaved song first, then takes it
+backup out:b1.bebux
+expect dirty 0
+turn K1 -30
+wait 100
+expect bpm 90
+restore out:b1.bebux
+wait 200
+expect restore_rc 0
+expect bpm 120
+expect dirty 0
+# refused while playing: nothing changes
+turn K1 5
+tap PLAY
+wait 300
+restore out:b1.bebux
+expect restore_rc 10
+expect bpm 125
+tap PLAY
+wait 100
+# a damaged file changes nothing
+backup_damage out:b1.bebux
+restore out:b1.bebux
+expect bpm 125

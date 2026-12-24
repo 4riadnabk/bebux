@@ -1,17 +1,20 @@
 {
   "schema": 1,
   "id": "bebux",
-  "name": "bebux",
+  "name": "Bebux",
   "author": "Ari",
   "license": "GPL-3.0-only",
   "tagline": "a groovebox firmware for sketching whole songs on the FM-1",
-  "description": "Bebux: five tracks, sections, an arrangement and a recorder, to sketch whole songs on the FM-1 away from the computer.",
-  "tags": ["synth", "utility"],
+  "description": "Bebux turns the FM-1 into a small studio for sketching whole songs away from the computer: five tracks (drums and four instruments) on 78 sounds, from its own eight circuits to Felucca's FM, physical models and choirs; sections of sixteen steps arranged into a song; a recorder that quantises live playing to 1/4 up to 1/32; pedals, performance effects, scenes and a mixer. Every screen is designed for the FM-1, in Spanish or English.",
+  "tags": ["groovebox", "sequencer", "synth", "drum-machine", "arranger"],
+  "install": "https://4riadnabk.github.io/bebux/install/",
+  "site": "https://4riadnabk.github.io/bebux/",
   "source": "https://github.com/4riadnabk/bebux",
+  "screenshot": "docs/img/screen-playing.png",
   "hardware": {
     "models": ["FM-1"],
     "flash": ["856014", "B36014"],
-    "features": ["usb-audio-in", "usb-audio-out", "velocity", "pressure", "screen-reader", "companion"]
+    "features": ["usb-audio-in", "usb-audio-out", "velocity", "pressure", "screen-reader", "backup", "companion"]
   },
-  "credits": "Built on fm1-base (Charles Vestal) and felucca-bsp (Hügelton Instruments)."
+  "credits": "Built on fm1-base (Charles Vestal) and felucca-bsp, with sounds from Felucca and Felucca-Engines (Leo Kuroshita, Hügelton Instruments)."
 }

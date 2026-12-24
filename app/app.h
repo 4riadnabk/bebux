@@ -17,6 +17,19 @@ enum { OBJ_SETTINGS, OBJ_PANEL, OBJ_BLE, OBJ_NOBJ };
 
 /* the song can be kept as a file on a computer (fm1.toml companion = true) */
 #define APP_FILE_OBJS {{OBJ_SETTINGS, PLAT_FK_SETTINGS, PLAT_FF_READ | PLAT_FF_WRITE, "song"}}
+/* backup and restore over USB (fm1.toml backup = true; the site's Backup page): the saved song */
+#define APP_BACKUP_OBJS {OBJ_SETTINGS}
+#define APP_BACKUP_MAGIC 0x42584242u     /* "BBXB" */
+#define APP_BACKUP_VERSION 1u
+#ifdef BEBUX_EN
+#define APP_BACKUP_WHAT "replaces the song"
+#else
+#define APP_BACKUP_WHAT "reemplaza la cancion"
+#endif
+int app_backup_playing(void);            /* 1: playing, no restore now */
+void app_backup_flush(void);
+void app_backup_hold(int on);            /* no saving while a backup streams */
+void app_backup_restored(void);          /* the song from the flash again */
 int app_file_busy(void);                 /* 1: no file written now (playing) */
 void app_file_changed(uint32_t obj);     /* the computer wrote obj: load it again */
 

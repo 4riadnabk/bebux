@@ -400,12 +400,16 @@ static void song_load(void)
     eng_fx = song.fx;
 }
 
+static volatile uint8_t backup_held;    /* a backup streams the flash (app_backup_hold) */
+
 /* save, then read it back and compare: "verified" means the flash holds this song */
 static int song_save(void)
 {
     static song_t back;
     const uint8_t *a = (const uint8_t *)&song, *b = (const uint8_t *)&back;
     int i;
+    if (backup_held)                     /* a backup is streaming from the flash: SAVE after it */
+        return -1;
     song_to_store();
     if (plat_store_save(OBJ_SETTINGS, &song, sizeof song) != 0)
         return -1;
@@ -3259,6 +3263,25 @@ void app_frame(void)
     }
 }
 
+/* ------------------------------------------------------------ backup --- */
+/* a backup holds the saved song (what SAVE wrote); the song being edited stays as it is until a restore */
+int app_backup_playing(void) { return sq.playing; }
+void app_backup_flush(void)              /* stopped, a backup takes the song as it is now: saved first */
+{
+    if (song_dirty && !sq.playing && !backup_held)
+        song_save();
+}
+void app_backup_hold(int on) { backup_held = (uint8_t)(on != 0); }
+void app_backup_restored(void)
+{
+    seq_stop();
+    song_load();
+    eng_maxvol = song.maxvol;
+    eng_spb = SR * 60.0f / (float)song.bpm;
+    song_dirty = 0;
+    ui_dirty_all();
+}
+
 /* ------------------------------------------------------------ companion --- */
 int app_file_busy(void) { return sq.playing; }
 void app_file_changed(uint32_t obj)
@@ -3271,7 +3294,6 @@ void app_file_changed(uint32_t obj)
     ui_dirty_all();
 }
 
-#ifdef PLAT_HOST
 #ifdef PLAT_HOST
 /* svg FILE: the screen as it is now, as an SVG of 240 x 240 (rectangles, circles, lines and text) */
 int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, const char *d)
@@ -3296,11 +3318,12 @@ int app_host_cmd(const char *cmd, const char *a, const char *b, const char *c, c
     svg_nseen = 0;
     return 1;
 }
-#endif
 int app_expect(const char *what, int *got)
 {
     if (!strcmp(what, "screen"))
         *got = ui.scr;
+    else if (!strcmp(what, "bpm"))
+        *got = song.bpm;
     else if (!strcmp(what, "playing"))
         *got = sq.playing;
     else if (!strcmp(what, "track"))

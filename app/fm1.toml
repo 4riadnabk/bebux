@@ -1,6 +1,6 @@
 # The template's build settings (tools/build.py)
 name = "BEBUX"              # APP_NAME is in app.h; this names the build's files
-id_prefix = "FM-1_82"             # package identity (each firmware its own): dev FM-1_1100, releases FM-1_11XXYYZZ
+id_prefix = "FM-1_23289"          # package identity, its own (23289: B E B U X on a phone's keys): dev FM-1_2328900, releases FM-1_23289XXYYZZ
 usb_manufacturer = "bebux"
 usb_product = "BEBUX FM-1"
 o2 = ["engine.c", "fe.c"]        # the sound engines, compiled at -O2
@@ -9,14 +9,22 @@ vendored = ["fe/"]               # Felucca-Engines (MIT), as they come: not held
 words = "words.tsv"
 ble = false                    # Bluetooth MIDI (--no-ble builds without it)
 ble_central = false            # and the FM-1 connects to Bluetooth MIDI devices too
+backup = true                  # backup and restore of the song over USB (base/tools/fm1_backup.py; the site's Backup page)
+backup_ext = "bebux"            # the backup files: NAME.bebux
+backup_holds = "the song and its settings"
+emu = ["backup"]               # the emulator's Save backup and Load backup: the same files as the FM-1's
+crash_history = true           # the crash records kept in flash across power-offs (the site's Report a problem page reads them)
 companion = true               # the companion services: the saved settings as a file for a page (app.h APP_FILE_OBJS)
 # the site (tools/make_site.py, tools/publish_site.sh)
 tagline = "a groovebox firmware for sketching whole songs on the FM-1"
 repo = "https://github.com/4riadnabk/bebux"
 licence = "GPL-3.0-only"
-credits = "Built on fm1-base (Charles Vestal) and felucca-bsp (Hügelton Instruments)."                   # a sentence for the installer's footer: what your firmware is built from
+credits = "Built on fm1-base (Charles Vestal) and felucca-bsp, with sounds from Felucca and Felucca-Engines (Leo Kuroshita, Hügelton Instruments)."                   # a sentence for the installer's footer: what your firmware is built from
 # firmware.json, for firmware hubs (docs/FIRMWARE-JSON.md): the build writes it from these and the keys above
 author = "Ari"      # who made it
-description = "Bebux: five tracks, sections, an arrangement and a recorder, to sketch whole songs on the FM-1 away from the computer."
-tags = ["synth", "utility"]    # from the list in docs/FIRMWARE-JSON.md; the build refuses another
+title = "Bebux"
+description = "Bebux turns the FM-1 into a small studio for sketching whole songs away from the computer: five tracks (drums and four instruments) on 78 sounds, from its own eight circuits to Felucca's FM, physical models and choirs; sections of sixteen steps arranged into a song; a recorder that quantises live playing to 1/4 up to 1/32; pedals, performance effects, scenes and a mixer. Every screen is designed for the FM-1, in Spanish or English."
+tags = ["groovebox", "sequencer", "synth", "drum-machine", "arranger"]    # from the list in docs/FIRMWARE-JSON.md; the build refuses another
 screenshot = "docs/img/screen-playing.png"   # for the hubs' cards: a square PNG, at least 240 x 240, in your repository
+install = "https://4riadnabk.github.io/bebux/install/"
+site = "https://4riadnabk.github.io/bebux/"

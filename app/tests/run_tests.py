@@ -256,8 +256,19 @@ def test_screen():
             say('     %-36s %6d px  %5.1f ms' % (name, px, px * SPI_US_PER_PX / 1000))
 
 
+def test_backup():
+    """backup and restore (app/tests/backup.txt): the song to a file and back, refused while playing or damaged"""
+    say('6. Backup and restore')
+    here = os.path.dirname(os.path.abspath(__file__))
+    r = subprocess.run([HOST, os.path.join(here, 'backup.txt'), OUT], capture_output=True, text=True, timeout=600)
+    out = r.stdout + r.stderr
+    n_ok, n_fail = len(re.findall(r'^\s+ok ', out, re.M)), len(re.findall(r'FAIL', out))
+    check(n_fail == 0 and n_ok == 11, 'backup, restore, refused while playing, a damaged file changes nothing '
+                                      '(%d of 11 checks)' % n_ok)
+
+
 if __name__ == '__main__':
-    for t in (test_sounds, test_recording, test_song, test_tempo, test_screen):
+    for t in (test_sounds, test_recording, test_song, test_tempo, test_screen, test_backup):
         try:
             t()
         except Exception as e:

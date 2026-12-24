@@ -1,0 +1,99 @@
+# Bebux's releases: a tag vX.Y[.Z] builds the firmware on GitHub, from this source, with the shared FM-1 builder
+# (zvenson/fm1-build, which the Firmware Hub recognises), runs the tests (a failing test stops the release), signs
+# build provenance for every package, checks the signatures and publishes the release. After LOOM-8's.
+#
+#   git tag v0.1.0 && git push origin v0.1.0
+#
+# Then the site (site.yml) installs that version.
+name: release
+
+on:
+  push:
+    tags: ['v[0-9]*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bebux-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: A draft release, never over a published one
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" != refs/tags/* ]]; then exit 0; fi
+          version=${GITHUB_REF_NAME#v}
+          [[ "$version" =~ ^[0-9]{1,2}\.[0-9]{1,2}(\.[0-9]{1,2})?(-[A-Za-z0-9]+)?$ ]]
+          flags=(--prerelease=false)
+          if [[ "$version" == *-* ]]; then flags=(--prerelease --latest=false); fi
+          if draft=$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft); then
+            [[ "$draft" == true ]] || { echo 'A published release is never rebuilt: make a new tag'; exit 1; }
+          else
+            gh release create "$GITHUB_REF_NAME" --verify-tag --draft \
+              --title "Bebux $version" --generate-notes "${flags[@]}"
+          fi
+
+  firmware:
+    needs: prepare
+    uses: zvenson/fm1-build/.github/workflows/build.yml@v1
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    with:
+      sdk: false                       # (fm1-base's setup_toolchain.sh fetches the SDK's files, pinned and hash-checked)
+      tests-block: true
+      build: |
+        set -euo pipefail
+        git submodule update --init --recursive        # fm1-base (base/), its felucca-bsp, Felucca-Engines (app/fe)
+        python3 -m pip install --quiet uv
+        uv sync --frozen --project base
+        base/tools/setup_toolchain.sh --only jieli,ac79-sdk
+        if [[ "$GITHUB_REF" == refs/tags/* ]]; then version=${GITHUB_REF_NAME#v}; else version=0.0-dev; fi
+        sh tools/build_release.sh "$version"
+      test: |
+        set -euo pipefail
+        base/.venv/bin/python base/tools/build.py app --host
+        python3 app/tests/run_tests.py build/tests
+      packages: build/release-assets/*
+
+  verify:
+    needs: firmware
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      attestations: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: attested
+      - name: Checksums and signed provenance
+        working-directory: attested
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum --check SHA256SUMS
+          ref="$GITHUB_REF"
+          for package in build/release-assets/*; do
+            gh attestation verify "$package" --repo "$GITHUB_REPOSITORY" \
+              --signer-workflow zvenson/fm1-build/.github/workflows/build.yml \
+              --source-ref "$ref" --source-digest "$GITHUB_SHA"
+          done
+      - name: Publish the checked draft
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release edit "$GITHUB_REF_NAME" --draft=false
