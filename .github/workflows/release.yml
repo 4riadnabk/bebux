@@ -10,6 +10,7 @@ name: release
 on:
   push:
     tags: ['v[0-9]*']
+    branches: [release-test]          # (a trial run: builds, tests, signs and checks, publishes nothing)
   workflow_dispatch:
 
 permissions:
