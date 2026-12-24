@@ -20,6 +20,7 @@ EN="$ROOT/build/en"
 rm -rf "$EN" && mkdir -p "$EN"
 cp -R "$ROOT/app" "$EN/app"
 rm -rf "$EN/app/build"
+mkdir -p "$EN/docs/img" && cp "$ROOT/docs/img/screen-playing.png" "$EN/docs/img/"   # (the hub's screenshot, from the copy's root)
 { echo "#define BEBUX_EN"; cat "$ROOT/app/app.c"; } > "$EN/app/app.c"
 "$PY" "$ROOT/base/tools/build.py" "$EN/app" --release "$V"
 cp "$EN/app/build/bebux-$V.fwsc" "$OUT/bebux-en-$V.fwsc"
